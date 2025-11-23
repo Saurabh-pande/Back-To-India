@@ -1,0 +1,659 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= pageTitle || "Demo Community - Back To India" %></title>
+  <link rel="stylesheet" href="/css/forumstyle.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet" />
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+      <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Trajan+Pro&display=swap" rel="stylesheet" />
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+  <style>
+    .forum-header {
+    background-image: url('<%= headerImage || "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1500&q=80" %>'); /* New background image */
+      background-position: center;
+      height: 40vh;
+  }
+
+    .forum-section { display:flex; flex-wrap:wrap; justify-content:center; padding:30px 20px; gap:30px; }
+    .forum-posts { flex:1 1 600px; max-width:800px; }
+    .post-form { flex:1 1 300px; max-width:400px; background:#fff; padding:20px; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.08); }
+    .post-form h3 { margin-top:0; margin-bottom:15px; font-size:1.2rem; }
+
+    .post-card { background:#fff; border-radius:10px; padding:20px; margin-bottom:20px; box-shadow:0 4px 15px rgba(0,0,0,0.08); transition:transform 0.2s, box-shadow 0.2s; }
+    .post-card:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,0,0,0.12); }
+    .post-card h4 { margin:0 0 10px; font-size:1.2rem; color:#111827; }
+
+  /* Post Card Styling */
+  .post-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+      max-width: 100%;
+      box-sizing: border-box; /* include padding in width */
+      word-wrap: break-word;   /* prevent overflow of long words */
+      overflow-wrap: break-word;
+  }
+
+  .post-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+  }
+
+  .post-card h4 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      color: #111827;
+      word-wrap: break-word;
+  }
+
+  .post-card p, .reply-card p {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+
+      -webkit-line-clamp: 5; /* Chrome/Safari */
+      line-clamp: 5;         /* Standard (future browsers) */
+
+      overflow: hidden;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      white-space: normal;
+      line-height: 1.4rem;
+  }
+
+  .see-more-less {
+      color: #0d6efd;
+      cursor: pointer;
+      font-size: 0.9rem;
+      margin-top: 5px;
+      display: inline-block;
+  }
+
+  .post-meta {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-bottom: 10px;
+  }
+
+  .post-actions {
+      text-align: right;
+  }
+
+  .post-actions button, .post-actions a.btn {
+      background: #4f46e5;
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      margin-left: 5px;
+  }
+
+  .post-actions button:hover, .post-actions a.btn:hover {
+      background: #3730a3;
+  }
+
+  /* Replies */
+  .replies {
+      margin-top: 10px;
+      border-left: 3px solid #4f46e5;
+      padding-left: 10px;
+      display: none;
+  }
+
+  .reply-card {
+      background: #f3f4f6;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      max-width: 100%;
+      box-sizing: border-box;
+  }
+
+  .reply-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      white-space: normal;
+      line-height: 1.3rem;
+  }
+
+    .post-meta { font-size:0.8rem; color:#6b7280; margin-bottom:10px; }
+    .post-actions { text-align:right; }
+    .post-actions button { background:#4f46e5; color:#fff; border:none; padding:6px 14px; border-radius:6px; cursor:pointer; font-size:0.9rem; transition:0.2s; margin-left:5px; }
+    .post-actions button:hover { background:#3730a3; }
+
+    .replies { margin-top:10px; border-left:3px solid #4f46e5; padding-left:10px; display:none; }
+    .reply-card { background:#f3f4f6; border-radius:8px; padding:10px 12px; margin-bottom:8px; }
+    .reply-card p { margin:0; font-size:0.9rem; }
+
+    input, textarea { width:100%; padding:10px; margin-bottom:12px; border:1px solid #d1d5db; border-radius:6px; font-size:0.95rem; }
+    button[type="submit"] { background:#4f46e5; color:#fff; border:none; padding:10px; border-radius:6px; cursor:pointer; font-size:1rem; transition:0.2s; }
+    button[type="submit"]:hover { background:#3730a3; }
+
+    .modal { display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.5); overflow:auto; }
+    .modal-content { background:#fff; margin:10% auto; padding:20px; border-radius:10px; width:90%; max-width:500px; position:relative; animation:slideDown 0.3s ease-out; }
+    @keyframes slideDown { from{ transform:translateY(-50px); opacity:0; } to{ transform:translateY(0); opacity:1; } }
+    .close-modal { position:absolute; top:10px; right:15px; font-size:24px; cursor:pointer; color:#6b7280; transition:0.2s; }
+    .close-modal:hover { color:#111827; }
+
+    @media(max-width:900px) { .forum-section { flex-direction:column; align-items:center; } .forum-posts,.post-form { max-width:100%; } }
+  </style>
+  </head>
+  <body>
+  <%- include('partials/navbar') %>
+
+  <header class="forum-header">
+    <h2 style="margin-top: 50px;"><%= pageHeader || "Demo Community" %></h2>
+    <p class="forum-description"><%= pageDescription || "demo" %></p>
+  </header>
+
+  <section class="forum-section">
+    <!-- Questions Column -->
+    <div class="forum-posts" style="flex:2; min-width:60%;">
+    <% posts.forEach(post => { %>
+      <div class="post-card" data-postid="<%= post.post_id %>">
+        <h4><%= post.title %></h4>
+        <p class="post-content"><%= post.content %></p>
+        <% if(post.content.length > 300) { %>
+          <span class="see-more-less">See more</span>
+        <% } %>
+        <div class="post-meta">
+          Posted by <%= post.author_name %> | <%= new Date(post.created_at).toLocaleString() %>
+        </div>
+        <div class="post-actions">
+          <button class="reply-btn">Reply</button>
+          <% if(post.replies.length) { %>
+            <button class="view-replies-btn">View Replies (<%= post.replies.length %>)</button>
+          <% } %>
+        </div>
+        <div class="replies">
+          <% post.replies.forEach(r => { %>
+            <div class="reply-card">
+              <p><strong><%= r.replier_name %>:</strong> <%= r.reply_content %></p>
+              <div class="post-meta"><%= new Date(r.created_at).toLocaleString() %></div>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+
+
+    <!-- Post Your Question Form Column -->
+    <div class="post-form" style="flex:1; min-width:300px; margin-left:30px;">
+      <h3>Post Your Question</h3>
+      <form id="questionForm">
+        <input type="text" name="name" placeholder="Enter name" required>
+        <input type="email" name="email" placeholder="Enter email">
+        <textarea name="question" placeholder="Post your question" required></textarea>
+        <button type="submit">Post</button>
+      </form>
+    </div>
+    <div id="pagination" class="d-flex justify-content-end mt-3"></div>
+  </section>
+
+
+  <!-- Reply Modal -->
+  <div id="replyModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <h3>Reply to Post</h3>
+      <div id="modalReplies" style="max-height:250px; overflow-y:auto; margin-bottom:15px;"></div>
+      <form id="replyForm">
+        <input type="hidden" name="post_id" id="modalPostId">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email">
+        <textarea name="reply" placeholder="Type your reply" required></textarea>
+        <button type="submit">Submit Reply</button>
+      </form>
+    </div>
+  </div>
+
+
+  <%- include('partials/footer') %>
+  <style>
+  .feedback-section {
+    padding: 50px 20px;
+    background: #f9f9f9;
+    text-align: center;
+  }
+
+  .feedback-section h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: #333;
+  }
+
+  .feedback-container {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scroll-behavior: smooth;
+  }
+
+  .feedback-container::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .feedback-container::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+  }
+
+  .feedback-container::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+
+  .feedback-item {
+    flex: 0 0 300px;
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .feedback-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  }
+
+  .feedback-message {
+    font-style: italic;
+    font-size: 1rem;
+    color: #444;
+    margin-bottom: 15px;
+  }
+
+  .feedback-rating {
+    color: #f5b50a; /* gold star color */
+    margin-bottom: 10px;
+  }
+
+  .feedback-rating i {
+    margin-right: 2px;
+  }
+
+  .feedback-author {
+    font-weight: bold;
+    color: #222;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 768px) {
+    .feedback-item {
+      flex: 0 0 250px;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .feedback-item {
+      flex: 0 0 200px;
+    }
+  }
+
+  </style><script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const postsContainer = document.querySelector('.forum-posts');
+    let posts = Array.from(postsContainer.querySelectorAll('.post-card'));
+    const postsPerPage = 5;
+    let currentPage = 1;
+    const paginationContainer = document.getElementById('pagination');
+
+    // ----- Show posts for a page -----
+    function showPage(page) {
+      currentPage = page;
+      const start = (page - 1) * postsPerPage;
+      const end = start + postsPerPage;
+
+      posts.forEach((post, index) => {
+        post.style.display = (index >= start && index < end) ? 'block' : 'none';
+      });
+
+      renderPagination();
+    }
+
+    // ----- Render pagination buttons -----
+    function renderPagination() {
+      const totalPages = Math.ceil(posts.length / postsPerPage);
+      if (totalPages <= 1) {
+        paginationContainer.innerHTML = '';
+        return;
+      }
+
+      let html = '';
+      html += `<button class="btn btn-sm btn-outline-primary me-1" ${currentPage === 1 ? 'disabled' : ''} data-page="${currentPage - 1}">Prev</button>`;
+
+      // Show max 5 pages, center around currentPage
+      const maxVisible = 5;
+      let startPage = Math.max(currentPage - 2, 1);
+      let endPage = Math.min(startPage + maxVisible - 1, totalPages);
+      if (endPage - startPage < maxVisible - 1) startPage = Math.max(endPage - maxVisible + 1, 1);
+
+      for (let i = startPage; i <= endPage; i++) {
+        html += `<button class="btn btn-sm me-1 ${i === currentPage ? 'btn-primary' : 'btn-outline-primary'}" data-page="${i}">${i}</button>`;
+      }
+
+      html += `<button class="btn btn-sm btn-outline-primary" ${currentPage === totalPages ? 'disabled' : ''} data-page="${currentPage + 1}">Next</button>`;
+
+      paginationContainer.innerHTML = html;
+
+      // Event delegation for pagination buttons
+      paginationContainer.querySelectorAll('button').forEach(btn => {
+        btn.onclick = (e) => {
+          const page = parseInt(e.target.dataset.page);
+          if (!isNaN(page) && page >= 1 && page <= totalPages) showPage(page);
+        };
+      });
+    }
+
+    // ----- Refresh posts and pagination -----
+    function refreshPosts() {
+      posts = Array.from(postsContainer.querySelectorAll('.post-card'));
+      const totalPages = Math.ceil(posts.length / postsPerPage);
+      if (currentPage > totalPages) currentPage = totalPages || 1;
+      showPage(currentPage);
+    }
+
+    // ----- Initialize first page -----
+    showPage(1);
+
+  // ----- Toast container -----
+  let toastContainer = document.getElementById("toastContainer");
+  if (!toastContainer) {
+    toastContainer = document.createElement("div");
+    toastContainer.id = "toastContainer";
+    toastContainer.style.position = "fixed";
+    toastContainer.style.top = "20px";
+    toastContainer.style.right = "20px";
+    toastContainer.style.zIndex = "20000";
+    document.body.appendChild(toastContainer);
+  }
+
+  function showToast(msg, type = "success") {
+    const toast = document.createElement("div");
+    toast.textContent = msg;
+    toast.style.background = type === "success" ? "#28a745" : "#dc3545";
+    toast.style.color = "#fff";
+    toast.style.padding = "10px 18px";
+    toast.style.marginTop = "8px";
+    toast.style.borderRadius = "6px";
+    toast.style.fontWeight = "500";
+    toast.style.boxShadow = "0 4px 12px rgba(0,0,0,0.15)";
+    toast.style.transition = "opacity 0.3s ease";
+    toastContainer.appendChild(toast);
+    setTimeout(() => toast.style.opacity = "0", 2500);
+    setTimeout(() => toast.remove(), 3000);
+  }
+
+  // ----- Add new post dynamically -----
+  const questionForm = document.getElementById('questionForm');
+  questionForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = {
+      name: questionForm.name.value.trim(),
+      email: questionForm.email.value.trim(),
+      question: questionForm.question.value.trim()
+    };
+    if (!formData.name || !formData.question) return alert("Name and Question required");
+
+    try {
+      const res = await fetch('/submit-community-question', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+      const data = await res.json();
+      if (data.success) {
+        const post = data.question;
+        const postCard = document.createElement('div');
+        postCard.classList.add('post-card');
+        postCard.dataset.postid = post.post_id;
+        postCard.innerHTML = `
+          <h4>${post.title}</h4>
+          <p class="post-content">${post.content}</p>
+          ${post.content.length > 300 ? '<span class="see-more-less">See more</span>' : ''}
+          <div class="post-meta">Posted by ${post.author_name} | Just now</div>
+          <div class="post-actions">
+            <button class="reply-btn" data-postid="${post.post_id}">Reply</button>
+          </div>
+          <div class="replies"></div>
+        `;
+        postsContainer.prepend(postCard);
+        questionForm.reset();
+        refreshPosts(); // update pagination
+
+        // ----- Show success message -----
+        showToast("✅ Question submitted successfully!", "success");
+      } else {
+        showToast(data.error || "Failed to submit question", "error");
+      }
+    } catch (err) {
+      console.error(err);
+      showToast("Server error while submitting question", "error");
+    }
+  });
+  });
+  </script>
+
+  <script>
+    const feedbackModal = document.getElementById("feedbackModal");
+    const feedbackBtn = document.getElementById("feedbackBtn"); // make sure you have a button with this ID
+    const closeBtn = feedbackModal.querySelector(".close-feedback");
+    const feedbackForm = document.getElementById("feedbackForm");
+
+    feedbackBtn.onclick = () => feedbackModal.style.display = "block";
+    closeBtn.onclick = () => feedbackModal.style.display = "none";
+    window.onclick = (e) => { if (e.target === feedbackModal) feedbackModal.style.display = "none"; }
+
+    feedbackForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("feedbackName").value.trim();
+      const email = document.getElementById("feedbackEmail").value.trim();
+      const message = document.getElementById("feedbackMessage").value.trim();
+
+      if (!name || !email || !message) {
+        alert("Please fill in all fields!");
+        return;
+      }
+
+      try {
+        const res = await fetch("/feedback", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, message })
+        });
+
+        const data = await res.json();
+        if (data.success) {
+          alert(data.message);
+          feedbackForm.reset();
+          feedbackModal.style.display = "none";
+        } else {
+          alert("Error: " + data.error);
+        }
+      } catch (err) {
+        console.error(err);
+      
+      }
+    });
+  </script>
+
+
+  <script>
+    
+  const postsContainer = document.querySelector('.forum-posts');
+  const questionForm = document.getElementById('questionForm');
+  const replyModal = document.getElementById('replyModal');
+  const replyForm = document.getElementById('replyForm');
+  const modalPostId = document.getElementById('modalPostId');
+  const closeModalBtn = document.querySelector('.close-modal');
+  const modalReplies = document.getElementById('modalReplies');
+
+  // See more / See less
+  document.addEventListener('click', e => {
+    if(e.target.classList.contains('see-more-less')){
+      const p = e.target.previousElementSibling;
+      if(e.target.textContent === 'See more'){
+        p.style.webkitLineClamp = 'unset';
+        p.style.overflow = 'visible';
+        e.target.textContent = 'See less';
+      } else {
+        p.style.webkitLineClamp = '5';
+        p.style.overflow = 'hidden';
+        e.target.textContent = 'See more';
+      }
+    }
+  });
+
+  // Open reply modal & show previous replies
+  postsContainer.addEventListener('click', e => {
+    const postCard = e.target.closest('.post-card');
+    if(!postCard) return;
+
+    const postId = postCard.dataset.postid;
+
+    // Reply button clicked
+    if (e.target.classList.contains('reply-btn')) {
+      modalPostId.value = postId; // set hidden input
+      replyModal.style.display = 'block';
+
+      const replies = postCard.querySelectorAll('.replies .reply-card');
+      modalReplies.innerHTML = replies.length
+        ? Array.from(replies).map(r => r.outerHTML).join('')
+        : '<p>No replies yet.</p>';
+    }
+
+    // View/hide replies
+    if (e.target.classList.contains('view-replies-btn')) {
+      const repliesDiv = postCard.querySelector('.replies');
+      if (repliesDiv.style.display === 'none' || repliesDiv.style.display === '') {
+        repliesDiv.style.display = 'block';
+        e.target.textContent = `Hide Replies (${repliesDiv.children.length})`;
+      } else {
+        repliesDiv.style.display = 'none';
+        e.target.textContent = `View Replies (${repliesDiv.children.length})`;
+      }
+    }
+  });
+
+
+  // Close modal
+  closeModalBtn.addEventListener('click', () => replyModal.style.display = 'none');
+  window.addEventListener('click', e => { if (e.target === replyModal) replyModal.style.display = 'none'; });
+
+
+  // ----- Toast container (if not already defined) -----
+  let toastContainer = document.getElementById("toastContainer");
+  if (!toastContainer) {
+    toastContainer = document.createElement("div");
+    toastContainer.id = "toastContainer";
+    toastContainer.style.position = "fixed";
+    toastContainer.style.top = "20px";
+    toastContainer.style.right = "20px";
+    toastContainer.style.zIndex = "20000";
+    document.body.appendChild(toastContainer);
+  }
+
+  function showToast(msg, type = "success") {
+    const toast = document.createElement("div");
+    toast.textContent = msg;
+    toast.style.background = type === "success" ? "#28a745" : "#dc3545";
+    toast.style.color = "#fff";
+    toast.style.padding = "10px 18px";
+    toast.style.marginTop = "8px";
+    toast.style.borderRadius = "6px";
+    toast.style.fontWeight = "500";
+    toast.style.boxShadow = "0 4px 12px rgba(0,0,0,0.15)";
+    toast.style.transition = "opacity 0.3s ease";
+    toastContainer.appendChild(toast);
+    setTimeout(() => toast.style.opacity = "0", 2500);
+    setTimeout(() => toast.remove(), 3000);
+  }
+
+  // ----- Submit reply -----
+  replyForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const formData = {
+      post_id: modalPostId.value,
+      name: replyForm.name.value.trim(),
+      email: replyForm.email.value.trim(),
+      reply: replyForm.reply.value.trim()
+    };
+    if(!formData.name || !formData.reply) return alert("Name and Reply required");
+
+    try {
+      const res = await fetch('/submit-forum-reply', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify(formData)
+      });
+      const data = await res.json();
+      if(data.success){
+        const reply = data.reply;
+        const replyCardHTML = `<div class="reply-card">
+          <p class="reply-content"><strong>${reply.replier_name}:</strong> ${reply.reply_content}</p>
+          ${reply.reply_content.length>200?'<span class="see-more-less">See more</span>':''}
+          <div class="post-meta">Just now</div>
+        </div>`;
+        if(modalReplies.innerHTML.includes('No replies yet.')) modalReplies.innerHTML = '';
+        modalReplies.insertAdjacentHTML('beforeend', replyCardHTML);
+
+        const postReplies = document.querySelector(`.post-card[data-postid="${reply.post_id}"] .replies`);
+        const tempDiv = document.createElement('div');
+        tempDiv.innerHTML = replyCardHTML;
+        postReplies.appendChild(tempDiv.firstElementChild);
+        postReplies.style.display = 'block';
+
+        let btn = document.querySelector(`.post-card[data-postid="${reply.post_id}"] .view-replies-btn`);
+        if(!btn){
+          const actionsDiv = document.querySelector(`.post-card[data-postid="${reply.post_id}"] .post-actions`);
+          btn = document.createElement('button');
+          btn.classList.add('view-replies-btn');
+          btn.dataset.postid = reply.post_id;
+          actionsDiv.appendChild(btn);
+        }
+        btn.textContent = `Hide Replies (${postReplies.children.length})`;
+
+        replyForm.reset();
+        replyModal.style.display = 'none';
+
+        // ----- Show success toast -----
+        showToast("✅ Reply submitted successfully!", "success");
+      } else {
+        showToast(data.error || "Failed to submit reply", "error");
+      }
+    } catch(err){
+      console.error(err);
+      showToast("Server error while submitting reply", "error");
+    }
+  });
+
+
+  </script>
+  </body>
+  </html>

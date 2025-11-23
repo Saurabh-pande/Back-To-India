@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin / CMS - Back To India</title>
+
+  <!-- Bootstrap & Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/cms.css" />
+</head>
+<body>
+  <style>
+   
+  </style>  
+    <%- include('partials/adminnavbar') %>
+
+  <div class="admin-container d-flex mt-5">
+
+   <!-- Sidebar -->
+  <nav class="container sidebar bg-dark text-light p-3" style="z-index: 1000;">
+      <ul class="nav flex-column">
+        <li class="nav-item mb-2">
+          <a href="/admin" class="nav-link active">
+            <i class="fa-solid fa-gauge"></i> Dashboard
+          </a>
+        </li>
+        <li class="nav-item mb-2"><a href="/admincommunity" class="nav-link"><i class="fa-solid fa-crown"></i> Master</a></li>
+        <li class="nav-item mb-2">
+          <a href="/adminmanage" class="nav-link">
+            <i class="fa-solid fa-users"></i> Users
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="/adminquestions" class="nav-link">
+            <i class="fa-solid fa-question"></i> Questions
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="/admincategories" class="nav-link">
+            <i class="fa-solid fa-tags"></i> Categories
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+  <a href="/updatecategory" class="nav-link active">
+    <i class="fa-solid fa-pen-to-square"></i> Update Category
+  </a>
+</li>
+        <li class="nav-item mb-2">
+          <a href="/addmentor" class="nav-link active">
+            <i class="fas fa-chalkboard-teacher"></i>   Add Mentor
+          </a>
+        </li>
+        <li class="nav-item mb-2 position-relative">
+  <a href="/adminfeedback" class="nav-link <%= (typeof feedbackCount !== 'undefined' && feedbackCount > 0) ? 'active' : '' %>">
+  <i class="fa-solid fa-comments"></i> Feedback
+  <% if (typeof feedbackCount !== 'undefined' && feedbackCount > 0) { %>
+    <span id="feedbackBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="left: 90% !important;">
+      <%= feedbackCount %>
+    </span>
+  <% } %>
+</a>
+</li>
+          <li class="nav-item mb-2">
+          <a href="/cmscommunity" class="nav-link">
+            <i class="fa-solid fa-users-gear"></i> Community
+          </a>
+        </li>
+        <li class="nav-item mb-2 position-relative">
+  <a href="/adminmentor" id="mentorLink" class="nav-link">
+    <i class="fa-solid fa-handshake"></i> Mentor Requests
+    <% if (typeof requestsCount !== 'undefined' && requestsCount > 0) { %>
+      <span id="mentorBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="left: 90% !important;">
+        <%= requestsCount %>
+      </span>
+    <% } %>
+  </a>
+</li>
+        <li class="nav-item mb-2 position-relative">
+          <a href="/admincontact" class="nav-link ">
+            <i class="fa-solid fa-envelope"></i> Contact Requests
+            <% if (typeof unacceptedCount !== 'undefined' && unacceptedCount > 0) { %>
+              <span id="contactBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="left: 90% !important;">
+                <%= unacceptedCount %>
+              </span>
+            <% } %>
+          </a>
+        </li>
+         <!-- Support Menu with Badge -->
+        <li class="nav-item mb-2 position-relative">
+          <a href="/adminsupport" class="nav-link">
+            <i class="fa-solid fa-headset"></i> Support
+            <% if (supportCount > 0) { %>
+              <span id="supportBadge" class="position-absolute badge rounded-pill bg-danger badge-position" style="left: 82% !important; top: -21%;">
+                <%= supportCount %>
+              </span>
+            <% } %>
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="/cms" class="nav-link">
+            <i class="fa-solid fa-house"></i> Cms
+          </a>
+        </li>
+        <li class="nav-item mt-auto">
+          <a href="/adminlogout" class="nav-link">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </a>
+        </li>
+      </ul>
+    </nav>
+    
+
+    <!-- Content -->
+    <div class="content p-4 flex-grow-1" style="margin-bottom: 50px;">
+
+<!-- Hero Section -->
+<div class="cms-section hero-content-edit" id="heroSection">
+  <h3>Hero Section Content</h3>
+
+  <!-- Main Heading -->
+  <div class="field-edit mb-3">
+    <label>Main Heading:</label>
+    <div class="d-flex gap-2 align-items-center">
+      <input type="text" id="heroHeading" class="form-control" value="<%= hero ? hero.main_heading : '' %>">
+      <button class="btn btn-success btn-sm" onclick="saveHeroField('heroHeading', 'heroHeading')">
+        <i class="fa fa-save me-1"></i> Save
+      </button>
+    </div>
+  </div>
+
+  <!-- Subheading -->
+  <div class="field-edit mb-3">
+    <label>Subheading:</label>
+    <div class="d-flex gap-2 align-items-center">
+      <input type="text" id="heroSubheading" class="form-control" value="<%= hero ? hero.subheading : '' %>">
+      <button class="btn btn-success btn-sm" onclick="saveHeroField('heroSubheading', 'heroSubheading')">
+        <i class="fa fa-save me-1"></i> Save
+      </button>
+    </div>
+  </div>
+
+  <!-- Typed Words -->
+  <div class="field-edit mb-3">
+    <label>Typed Words (comma separated):</label>
+    <div class="d-flex gap-2 align-items-start">
+      <textarea id="typedWords" class="form-control" style="height:120px; overflow-y:auto;"><%= hero ? hero.typed_words : '' %></textarea>
+      <button class="btn btn-success btn-sm mt-0" onclick="saveHeroField('typedWords', 'typedWords')">
+        <i class="fa fa-save me-1"></i> Save
+      </button>
+    </div>
+  </div>
+</div>
+
+
+      <!-- Hero Images Management -->
+      <h3 class="mt-4 d-flex justify-content-between align-items-center">
+        Hero Section Images
+      </h3>
+
+      <div class="d-flex gap-3 flex-wrap" id="heroImages">
+      <div class="d-flex gap-3 flex-wrap" id="heroImages">
+  <% if(heroImages && heroImages.length > 0){ %>
+    <% heroImages.forEach(image => { %>
+      <div class="border p-2 text-center hero-image-card" data-id="<%= image.image_id %>" style="width:180px;">
+        <img src="<%= image.image_url %>" class="img-fluid mb-2" style="max-width:150px; height:100px; object-fit:cover;">
+        
+        <!-- Update Image File -->
+        <div class="mb-1">
+          <input type="file" class="form-control form-control-sm update-image-file">
+        </div>
+
+        <!-- Edit Caption -->
+        <input type="text" class="form-control form-control-sm mb-1 edit-image-caption" value="<%= image.caption %>" placeholder="Caption">
+
+        <div class="d-flex justify-content-between">
+          <button class="btn btn-warning btn-sm update-btn"><i class="fa fa-upload"></i> Update</button>
+          <button class="btn btn-danger btn-sm delete-btn"><i class="fa fa-trash"></i></button>
+        </div>
+      </div>
+    <% }) %>
+  <% } %>
+</div>
+
+
+    </div>
+    <!-- Contact Info CMS Section -->
+<div class="cms-section mt-5" id="contactInfoSection">
+  <h3>Contact Info Management</h3>
+
+  <div class="field-edit mb-3">
+    <label>Email:</label>
+    <div class="d-flex gap-2 align-items-center">
+      <input type="email" id="contactEmail" class="form-control" value="<%= contact ? contact.email : '' %>">
+      <button class="btn btn-success btn-sm" onclick="saveContactField('email', 'contactEmail')">
+        <i class="fa fa-save me-1"></i> Save
+      </button>
+    </div>
+  </div>
+
+  <div class="field-edit mb-3">
+    <label>Phone:</label>
+    <div class="d-flex gap-2 align-items-center">
+      <input type="text" id="contactPhone" class="form-control" value="<%= contact ? contact.phone : '' %>">
+      <button class="btn btn-success btn-sm" onclick="saveContactField('phone', 'contactPhone')">
+        <i class="fa fa-save me-1"></i> Save
+      </button>
+    </div>
+  </div>
+
+  <div class="field-edit mb-3">
+    <label>Mobile:</label>
+    <div class="d-flex gap-2 align-items-center">
+      <input type="text" id="contactMobile" class="form-control" value="<%= contact ? contact.mobile : '' %>">
+      <button class="btn btn-success btn-sm" onclick="saveContactField('mobile', 'contactMobile')">
+        <i class="fa fa-save me-1"></i> Save
+      </button>
+    </div>
+  </div>
+
+  <div class="field-edit mb-3">
+    <label>Address:</label>
+    <div class="d-flex gap-2 align-items-start">
+      <textarea id="contactAddress" class="form-control" style="height:100px;"><%= contact ? contact.address : '' %></textarea>
+      <button class="btn btn-success btn-sm mt-0" onclick="saveContactField('address', 'contactAddress')">
+        <i class="fa fa-save me-1"></i> Save
+      </button>
+    </div>
+  </div>
+</div>
+
+    <!-- Footer Management Section -->
+<div class="cms-section mt-5" id="footerSection">
+  <h3>Footer Management</h3>
+
+  <!-- Social Links -->
+  <div class="field-edit mb-3">
+    <label>Social Links:</label>
+    <div id="socialLinksContainer">
+      <% if(socialLinks && socialLinks.length > 0) { %>
+  <% socialLinks.forEach(link => { %>
+    <div class="d-flex gap-2 align-items-center mb-1 social-link-item" data-id="<%= link.id %>">
+      <input type="text" class="form-control form-control-sm social-platform" value="<%= link.platform %>" placeholder="Platform">
+      <input type="text" class="form-control form-control-sm social-url" value="<%= link.url %>" placeholder="URL">
+      <button class="btn btn-success btn-sm save-social"><i class="fa fa-save"></i></button>
+      <button class="btn btn-danger btn-sm delete-social" style="background-color: #dc3545;"><i class="fa fa-trash" style="color: white;"></i></button>
+    </div>
+  <% }) %>
+<% } %>
+    </div>
+    <button class="btn btn-primary btn-sm mt-2" id="addSocialLink"><i class="fa fa-upload"></i>&nbsp; Add Social Link</button>
+  </div>
+
+  <!-- Visit Info Management -->
+<div class="cms-section mt-4" id="visitInfoSection">
+  <h3>Visit Info</h3>
+  <div class="field-edit mb-3">
+    <label>Visit Details:</label>
+    <textarea id="visitInfoText" class="form-control" style="height:120px;"><%= visitInfo ? visitInfo.info_text : 'Back To India HQ\nNew Delhi, India\nMon - Fri: 10am - 6pm' %></textarea>
+  </div>
+  <button id="saveVisitInfo" class="btn btn-success btn-sm">
+    <i class="fa fa-save me-1"></i> Save Visit Info
+  </button>
+</div>
+
+<section class="mb-5">
+  <h4>Footer Section</h4>
+  <form id="footerForm">
+    <div class="mb-3">
+      <label for="footer_text" class="form-label">Footer Text</label>
+      <textarea id="footer_text" name="footer_text" class="form-control" rows="3"><%= cmsFooter.footer_text %></textarea>
+    </div>
+    <button type="submit" class="btn btn-success"><i class="fa fa-upload"></i>&nbsp;Update Footer</button>
+  </form>
+  <div id="footerMessage" class="mt-2"></div>
+</section>
+
+
+</div>
+<!-- Notification Styles -->
+<style>
+  #cmsMessage {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 1055;
+    padding: 10px 20px;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: 500;
+    display: none;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  #cmsMessage.show { display: block; opacity: 1; transform: translateX(0); }
+  #cmsMessage.success { background-color: #28a745; }
+  #cmsMessage.error { background-color: #dc3545; }
+  #cmsMessage.info { background-color: #007bff; }
+</style>
+
+<div id="cmsMessage"></div>
+
+<script>
+  // ✅ Robust sidebar highlighting
+    document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+      const currentPath = window.location.pathname;
+      const linkPath = new URL(link.href).pathname;
+      if (linkPath === currentPath) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  // ===============================
+  // Floating message function
+  // ===============================
+  function showMessage(msg, type='success', duration=3000){
+    const msgEl = document.getElementById('cmsMessage');
+    msgEl.innerText = msg;
+    msgEl.className = `show ${type}`;
+    setTimeout(()=>{ msgEl.classList.remove('show'); }, duration);
+  }
+
+  // Custom confirm using window.confirm (can replace with modal if needed)
+  function customConfirm(msg) {
+    return window.confirm(msg);
+  }
+
+  // ----- Add Social Link -----
+  document.getElementById('addSocialLink')?.addEventListener('click', () => {
+    const container = document.getElementById('socialLinksContainer');
+    const div = document.createElement('div');
+    div.className = 'd-flex gap-2 align-items-center mb-1 social-link-item';
+    div.innerHTML = `
+      <input type="text" class="form-control form-control-sm social-platform" placeholder="Platform">
+      <input type="text" class="form-control form-control-sm social-url" placeholder="URL">
+      <button class="btn btn-success btn-sm save-social"><i class="fa fa-save"></i></button>
+      <button class="btn btn-danger btn-sm delete-social"><i class="fa fa-trash"></i></button>
+    `;
+    container.appendChild(div);
+  });
+
+  // ----- Add Support Link -----
+  document.getElementById('addSupportLink')?.addEventListener('click', () => {
+    const container = document.getElementById('supportLinksContainer');
+    const div = document.createElement('div');
+    div.className = 'd-flex gap-2 align-items-center mb-1 support-link-item';
+    div.innerHTML = `
+      <input type="text" class="form-control form-control-sm support-title" placeholder="Title">
+      <input type="text" class="form-control form-control-sm support-url" placeholder="URL">
+      <button class="btn btn-success btn-sm save-support"><i class="fa fa-save"></i></button>
+      <button class="btn btn-danger btn-sm delete-support"><i class="fa fa-trash"></i></button>
+    `;
+    container.appendChild(div);
+  });
+
+  // ----- Save / Delete Links -----
+  document.addEventListener('click', async e => {
+
+    // ----- Social -----
+    if(e.target.closest('.save-social')) {
+      const parent = e.target.closest('.social-link-item');
+      const id = parent.dataset.id || null;
+      const platform = parent.querySelector('.social-platform').value.trim();
+      const url = parent.querySelector('.social-url').value.trim();
+      if(!platform || !url) return showMessage('Fill both fields!', 'error');
+
+      try {
+        const res = await fetch('/cms/social-links', {
+          method: 'POST',
+          headers: { 'Content-Type':'application/json' },
+          body: JSON.stringify({ id, platform, url })
+        });
+        const data = await res.json();
+        if(data.success) {
+          if(!id && data.insertId) parent.dataset.id = data.insertId;
+          showMessage('Saved successfully!', 'success');
+        } else showMessage(data.msg || 'Error saving!', 'error');
+      } catch(err) { console.error(err); showMessage('Server error!', 'error'); }
+    }
+
+    if(e.target.closest('.delete-social')) {
+      const parent = e.target.closest('.social-link-item');
+      const id = parent.dataset.id;
+      if(!id || !customConfirm('Delete this social link?')) return;
+      try {
+        const res = await fetch('/cms/delete-social-link', {
+          method:'POST',
+          headers:{ 'Content-Type':'application/json' },
+          body: JSON.stringify({ id })
+        });
+        const data = await res.json();
+        if(data.success) parent.remove();
+        else showMessage(data.msg || 'Error deleting!', 'error');
+      } catch(err) { console.error(err); showMessage('Server error!', 'error'); }
+    }
+
+    // ----- Support -----
+    if(e.target.closest('.save-support')) {
+      const parent = e.target.closest('.support-link-item');
+      const id = parent.dataset.id || null;
+      const title = parent.querySelector('.support-title').value.trim();
+      const url = parent.querySelector('.support-url').value.trim();
+      if(!title || !url) return showMessage('Fill both fields!', 'error');
+
+      try {
+        const res = await fetch('/cms/support-links', {
+          method:'POST',
+          headers: { 'Content-Type':'application/json' },
+          body: JSON.stringify({ id, title, url })
+        });
+        const data = await res.json();
+        if(data.success) {
+          if(!id && data.insertId) parent.dataset.id = data.insertId;
+          showMessage('Saved successfully!', 'success');
+        } else showMessage(data.msg || 'Error saving!', 'error');
+      } catch(err) { console.error(err); showMessage('Server error!', 'error'); }
+    }
+
+    if(e.target.closest('.delete-support')) {
+      const parent = e.target.closest('.support-link-item');
+      const id = parent.dataset.id;
+      if(!id || !customConfirm('Delete this support link?')) return;
+      try {
+        const res = await fetch('/cms/delete-support-link', {
+          method:'POST',
+          headers:{ 'Content-Type':'application/json' },
+          body: JSON.stringify({ id })
+        });
+        const data = await res.json();
+        if(data.success) parent.remove();
+        else showMessage(data.msg || 'Error deleting!', 'error');
+      } catch(err) { console.error(err); showMessage('Server error!', 'error'); }
+    }
+  });
+
+  document.getElementById('saveVisitInfo').addEventListener('click', async () => {
+  const info_text = document.getElementById('visitInfoText').value.trim();
+  if(!info_text) return showMessage('Visit info cannot be empty!', 'error');
+
+  try {
+    const res = await fetch('/visit-info', {
+      method:'POST',
+      headers:{ 'Content-Type':'application/json' },
+      body: JSON.stringify({ info_text })
+    });
+    const data = await res.json();
+    if(data.success) {
+      // Update the local textarea (already done) or any preview on page
+      showMessage('Visit info updated!', 'success');
+    } else showMessage(data.msg || 'Error saving!', 'error');
+  } catch(err) { console.error(err); showMessage('Server error!', 'error'); }
+});
+
+
+});
+</script>
+<script>
+function showMessage(msg, type='success') {
+  const msgDiv = document.getElementById('footerMessage');
+  msgDiv.innerHTML = `<div class="alert alert-${type === 'success' ? 'success' : 'danger'} alert-dismissible fade show" role="alert">
+                        ${msg}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                      </div>`;
+}
+
+// Handle form submission via fetch
+document.getElementById('footerForm').addEventListener('submit', async (e) => {
+  e.preventDefault(); // prevent default form submit
+  const info_text = document.getElementById('footer_text').value;
+
+  try {
+    const res = await fetch('/footer/update', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ footer_text: info_text })
+    });
+
+    const data = await res.json();
+    if (data.success) {
+      showMessage('Footer updated!', 'success');
+    } else {
+      showMessage(data.msg || 'Error updating footer!', 'error');
+    }
+  } catch (err) {
+    console.error(err);
+    showMessage('Server error!', 'error');
+  }
+});
+</script>
+
+
+  </div> 
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Floating message already defined -->
+<div id="cmsMessage"></div>
+<style>
+  #cmsMessage {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 1055;
+    padding: 10px 20px;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: 500;
+    display: none;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  #cmsMessage.show { display: block; opacity: 1; transform: translateX(0); }
+  #cmsMessage.success { background-color: #28a745; }
+  #cmsMessage.error { background-color: #dc3545; }
+  #cmsMessage.info { background-color: #007bff; }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  // ----------------------------
+  // Message function
+  // ----------------------------
+  function showMessage(msg, type='success', duration=3000){
+    const msgEl = document.getElementById('cmsMessage');
+    if (!msgEl) return console.warn('Message container not found!');
+    msgEl.innerText = msg;
+    msgEl.className = `show ${type}`;
+    setTimeout(()=>{ msgEl.classList.remove('show'); }, duration);
+  }
+
+  // Custom confirm wrapper
+  function customConfirm(msg) {
+    return window.confirm(msg);
+  }
+
+  // ==========================
+  // Save Hero Text Fields
+  // ==========================
+  function saveHeroField(fieldId, elementId) {
+    const value = document.getElementById(elementId).value;
+
+    let dbField;
+    if (fieldId === 'heroHeading') dbField = 'main_heading';
+    else if (fieldId === 'heroSubheading') dbField = 'subheading';
+    else if (fieldId === 'typedWords') dbField = 'typed_words';
+    else return showMessage('Invalid field!', 'error');
+
+    fetch('/update-hero', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ field: dbField, value })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) showMessage('Saved successfully!', 'success');
+      else showMessage('Error saving data!', 'error');
+    })
+    .catch(err => { console.error(err); showMessage('Server error!', 'error'); });
+  }
+
+  window.saveHeroField = saveHeroField; // expose globally if buttons use onclick
+
+  // ==========================
+  // Hero Images - Update / Delete
+  // ==========================
+  document.querySelectorAll('.hero-image-card').forEach(card => {
+    const updateBtn = card.querySelector('.update-btn');
+    const deleteBtn = card.querySelector('.delete-btn');
+    const imgPreview = card.querySelector('img.hero-preview');
+
+    // Update Image
+    updateBtn.addEventListener('click', () => {
+      const caption = card.querySelector('.edit-image-caption').value;
+      const fileInput = card.querySelector('.update-image-file');
+      const formData = new FormData();
+      formData.append('image_id', card.dataset.id);
+      formData.append('caption', caption);
+      if (fileInput.files[0]) formData.append('heroImage', fileInput.files[0]);
+
+      fetch('/edit-hero-image', { method: 'POST', body: formData })
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            // Update caption visually
+            card.querySelector('.edit-image-caption').value = caption;
+
+            // Update image preview if new file uploaded
+            if (fileInput.files[0] && imgPreview) {
+              const reader = new FileReader();
+              reader.onload = e => { imgPreview.src = e.target.result; }
+              reader.readAsDataURL(fileInput.files[0]);
+              fileInput.value = ''; // reset input
+            }
+
+            showMessage('Image updated successfully!', 'success');
+          } else showMessage('Error updating image!', 'error');
+        })
+        .catch(err => { console.error(err); showMessage('Server error!', 'error'); });
+    });
+
+    // Delete Image
+    deleteBtn.addEventListener('click', () => {
+      if (!customConfirm('Delete this image?')) return;
+
+      fetch('/delete-hero-image', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ image_id: card.dataset.id })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          card.remove();
+          showMessage('Image deleted successfully!', 'success');
+        } else showMessage('Error deleting image!', 'error');
+      })
+      .catch(err => { console.error(err); showMessage('Server error!', 'error'); });
+    });
+  });
+
+});
+</script>
+<!-- Single floating message container -->
+<div id="cmsMessage"></div>
+
+<style>
+  #cmsMessage {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    padding: 10px 15px;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: bold;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    transform: translateX(50px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+  #cmsMessage.show { display: block; opacity: 1; transform: translateX(0); }
+  #cmsMessage.success { background-color: #28a745; }
+  #cmsMessage.error { background-color: #dc3545; }
+  #cmsMessage.info { background-color: #007bff; }
+</style>
+
+<script>
+function showMessage(message, type='success', duration=3000) {
+  const msgDiv = document.getElementById('cmsMessage');
+  msgDiv.innerText = message;
+  msgDiv.className = `show ${type}`;
+
+  setTimeout(() => {
+    msgDiv.classList.remove('show');
+  }, duration);
+}
+
+async function saveContactField(field, inputId) {
+  try {
+    const element = document.getElementById(inputId);
+    const value = element.value.trim();
+
+    if (!value) {
+      showMessage('⚠️ Field cannot be empty.', 'error');
+      return;
+    }
+
+    const response = await fetch("/cms/contact-info/update-field", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ field, value })
+    });
+
+    const data = await response.json();
+
+    if (data.success) showMessage('✅ Field updated successfully!', 'success');
+    else showMessage('❌ Error: ' + (data.message || "Something went wrong."), 'error');
+
+  } catch (err) {
+    console.error(err);
+    showMessage('❌ Server error. Check console for details.', 'error');
+  }
+}
+</script>
+
+</body>
+</html>

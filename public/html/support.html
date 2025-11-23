@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support - Back To India</title>
+  <link rel="stylesheet" href="/css/loginstyle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-box">
+      <h1 class="brand">Back To India</h1>
+      <h2>Contact Support</h2>
+      <p class="subtitle">We’re here to help you with your questions</p>
+
+      <form id="supportForm">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="Enter your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Write your message..." rows="4" required></textarea>
+        </div>
+
+        <button type="submit" class="btn">Submit</button>
+      </form>
+    </div>
+
+    <div class="info-box">
+      <h2>Other Ways to Reach Us</h2>
+      <ul>
+        <li>📧 Email: support@backtoindia.com</li>
+        <li>📞 Phone: +91-9876543210</li>
+        <li>🏢 Address: Back To India HQ, New Delhi, India</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Back To India. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const supportForm = document.getElementById("supportForm");
+    supportForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const message = document.getElementById("message").value;
+
+      if(name && email && message){
+        alert("Thank you " + name + "! Your message has been sent. Our team will contact you at " + email + ".");
+        supportForm.reset();
+      }
+    });
+  </script>
+</body>
+</html>

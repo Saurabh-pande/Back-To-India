@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jobs - Back To India</title>
+  <link rel="stylesheet" href="healthstyle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Trajan+Pro&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-logo">&nbsp;&nbsp;Back To India</div>
+
+    <div class="navbar-toggle" id="hamburger">
+      <i class="fa-solid fa-bars" style="color: white;"></i>
+    </div>
+       <div class="navbar-links" id="navbarLinks">
+  <a href="home.html">Home</a>
+
+  <div class="dropdown">
+    <a href="categories.html">Categories</a>
+    <div class="dropdown-content">
+      <a href="job.html">Jobs</a>
+      <a href="school.html">Schools</a>
+      <a href="housing.html">Housing</a>
+      <a href="tax.html">Tax</a>
+      <a href="housing.html">Housing</a>
+      <a href="health.html">Health Care</a>
+      <a href="map.html">Map</a>
+      <a href="hills.html">Hills</a>
+      <a href="education.html">Higher Education</a>
+    </div>
+  </div>
+  <a href="questions.html">Questions</a>
+    <a href="community.html">Community</a>
+  <a href="contact.html">Contact</a>
+</div>
+    </div>
+  </nav>
+
+
+  <!-- Header -->
+  <header class="header">
+    <div class="slideshow" style="background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80');"></div>
+    <div class="header-content">
+      <h1>Jobs in India</h1>
+      <p>Explore career opportunities, job sectors, and tips to find your ideal job.</p>
+    </div>
+  </header>
+
+  <!-- Main Section -->
+  <section class="info-section">
+    <h2>Top Job Sectors</h2>
+    <div class="grid-container">
+      <div class="card">
+        <h3>Information Technology</h3>
+        <p>India’s booming IT industry offers opportunities in software development, IT services, and startups.</p>
+      </div>
+      <div class="card">
+        <h3>Healthcare</h3>
+        <p>Hospitals, clinics, and pharmaceutical companies need doctors, nurses, and researchers.</p>
+      </div>
+      <div class="card">
+        <h3>Education</h3>
+        <p>Teaching jobs in schools, colleges, and training institutes are growing rapidly.</p>
+      </div>
+      <div class="card">
+        <h3>Manufacturing</h3>
+        <p>India’s industrial sector hires in engineering, production, and quality control roles.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="info-section" style="background-color:#f1f5f8;">
+    <h2>Job Search Tips</h2>
+    <div class="grid-container">
+      <div class="card">
+        <h3>Prepare a Strong Resume</h3>
+        <p>Highlight your skills and experiences clearly tailored for Indian job markets.</p>
+      </div>
+      <div class="card">
+        <h3>Networking</h3>
+        <p>Use LinkedIn and local job fairs to connect with recruiters and professionals.</p>
+      </div>
+      <div class="card">
+        <h3>Skill Development</h3>
+        <p>Enroll in courses and certifications that are in demand.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="info-section">
+    <h2>Work Culture in India</h2>
+    <div class="grid-container">
+      <div class="card">
+        <h3>Teamwork</h3>
+        <p>Collaboration and strong interpersonal skills are highly valued.</p>
+      </div>
+      <div class="card">
+        <h3>Work Hours</h3>
+        <p>Typically 9 AM to 6 PM, with some variation depending on industry.</p>
+      </div>
+      <div class="card">
+        <h3>Festivals & Holidays</h3>
+        <p>Expect holidays based on regional and religious calendars.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2025 Back To India. All rights reserved.</p>
+  </footer>
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navbarLinks = document.getElementById('navbarLinks');
+
+    hamburger.addEventListener('click', () => {
+      navbarLinks.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>

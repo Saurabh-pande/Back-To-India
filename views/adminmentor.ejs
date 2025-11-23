@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mentorship Requests - Admin Panel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    .truncate-text {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 250px;
+      position: relative;
+    }
+    .see-more {
+      color: #2563eb;
+      cursor: pointer;
+      font-size: 0.85rem;
+      margin-left: 5px;
+      white-space: nowrap;
+    }
+    .new-request {
+      background-color: #cfe2ff !important;
+    }
+    .accepted-request {
+      background-color: #e0e0e0 !important;
+      color: #000 !important;
+    }
+    @media (max-width: 760px) {
+  /* Sidebar collapses under navbar */
+  .sidebar {
+    width: 25%;
+    order: 2;
+  }
+}
+  </style>
+</head>
+<body>
+  <%- include('partials/adminnavbar') %>
+
+  <div class="admin-container d-flex pt-3">
+    <!-- Sidebar -->
+  <nav class="container sidebar bg-dark text-light p-3" style="z-index: 1000;">
+      <ul class="nav flex-column">
+        <li class="nav-item mb-2">
+          <a href="/admin" class="nav-link active">
+            <i class="fa-solid fa-gauge"></i> Dashboard
+          </a>
+        </li>
+        <li class="nav-item mb-2"><a href="/admincommunity" class="nav-link"><i class="fa-solid fa-crown"></i> Master</a></li>
+        <li class="nav-item mb-2">
+          <a href="/adminmanage" class="nav-link">
+            <i class="fa-solid fa-users"></i> Users
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="/adminquestions" class="nav-link">
+            <i class="fa-solid fa-question"></i> Questions
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="/admincategories" class="nav-link">
+            <i class="fa-solid fa-tags"></i> Categories
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+  <a href="/updatecategory" class="nav-link active">
+    <i class="fa-solid fa-pen-to-square"></i> Update Category
+  </a>
+</li>
+        <li class="nav-item mb-2">
+          <a href="/addmentor" class="nav-link active">
+            <i class="fas fa-chalkboard-teacher"></i>   Add Mentor
+          </a>
+        </li>
+        <li class="nav-item mb-2 position-relative">
+  <a href="/adminfeedback" class="nav-link <%= (typeof feedbackCount !== 'undefined' && feedbackCount > 0) ? 'active' : '' %>">
+  <i class="fa-solid fa-comments"></i> Feedback
+  <% if (typeof feedbackCount !== 'undefined' && feedbackCount > 0) { %>
+    <span id="feedbackBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="left: 90% !important;">
+      <%= feedbackCount %>
+    </span>
+  <% } %>
+</a>
+</li>
+
+          <li class="nav-item mb-2">
+          <a href="/cmscommunity" class="nav-link">
+            <i class="fa-solid fa-users-gear"></i> Community
+          </a>
+        </li>
+        <li class="nav-item mb-2 position-relative">
+  <a href="/adminmentor" id="mentorLink" class="nav-link">
+    <i class="fa-solid fa-handshake"></i> Mentor Requests
+    <% if (typeof requestsCount !== 'undefined' && requestsCount > 0) { %>
+      <span id="mentorBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="left: 90% !important;">
+        <%= requestsCount %>
+      </span>
+    <% } %>
+  </a>
+</li>
+        <li class="nav-item mb-2 position-relative">
+          <a href="/admincontact" class="nav-link ">
+            <i class="fa-solid fa-envelope"></i> Contact Requests
+            <% if (typeof unacceptedCount !== 'undefined' && unacceptedCount > 0) { %>
+              <span id="contactBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="left: 90% !important;">
+                <%= unacceptedCount %>
+              </span>
+            <% } %>
+          </a>
+        </li>
+         <!-- Support Menu with Badge -->
+        <li class="nav-item mb-2 position-relative">
+          <a href="/adminsupport" class="nav-link">
+            <i class="fa-solid fa-headset"></i> Support
+            <% if (supportCount > 0) { %>
+              <span id="supportBadge" class="position-absolute badge rounded-pill bg-danger badge-position" style="left: 82% !important; top: -21%;">
+                <%= supportCount %>
+              </span>
+            <% } %>
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="/cms" class="nav-link">
+            <i class="fa-solid fa-house"></i> Cms
+          </a>
+        </li>
+        <li class="nav-item mt-auto">
+          <a href="/adminlogout" class="nav-link">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow-1 p-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-start mb-3">
+    <div class="flex-grow-1">
+      <h1 class="mb-4 text-light" style="font-size:x-large;">
+        <i class="fa-solid fa-handshake"></i> <span style="color:#2563eb;">Mentorship Requests</span>
+      </h1>
+    </div>
+
+    <!-- Live Search -->
+    <div class="position-relative" style="max-width: 320px; flex-shrink: 0; margin-bottom: 0.5rem;">
+      <input type="text" id="requestSearch" class="form-control" placeholder="🔍 Search requests...">
+      <i class="fa fa-search position-absolute" 
+         style="top: 50%; right: 12px; transform: translateY(-50%); color: #888;"></i>
+    </div>
+  </div>
+
+  <div class="table-responsive bg-white rounded shadow-sm p-3">
+    <table class="table table-hover text-center align-middle" id="requestsTable" data-base="/adminmentor">
+      <thead class="table-dark">
+        <tr>
+          <th>#ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>City</th>
+          <th>Needs</th>
+          <th>Mobile</th>
+          <th>Requested At</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (requests && requests.length > 0) { %>
+          <% requests.forEach(req => { %>
+            <tr data-id="<%= req.request_id %>" class="<%= !seenRequests.includes(req.request_id) ? 'new-request' : '' %> <%= req.accepted ? 'accepted-request' : '' %>">
+              <td>R<%= req.request_id.toString().padStart(3,'0') %></td>
+              <td><%= req.requester_name %></td>
+              <td><%= req.requester_email %></td>
+              <td><%= req.city %></td>
+              <td>
+                <div class="desc-wrapper truncate-text"><%= req.needs %></div>
+                <span class="see-more" style="display:none;">See more</span>
+              </td>
+              <td><%= req.mobile %></td>
+              <td><%= new Date(req.created_at).toLocaleString() %></td>
+              <td>
+                <button class="btn btn-sm btn-success acceptBtn" <%= req.accepted ? 'disabled' : '' %>><i class="bi bi-check-circle"></i> Accept</button>
+                <button class="btn btn-sm btn-danger deleteBtn"><i class="bi bi-trash"></i> Delete</button>
+              </td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr id="noRequestsMsg">
+            <td colspan="8" class="text-center text-danger">No mentorship requests found</td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+ <nav aria-label="Mentorship Requests Pagination" class="mt-3">
+  <ul class="pagination justify-content-end" id="requestsPagination"></ul>
+</nav>
+
+</main>
+
+<style>
+/* Make search input stack nicely on small screens */
+@media (max-width: 576px) {
+  .d-flex.flex-wrap {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  #requestSearch {
+    width: 100% !important;
+    margin-bottom: 0.5rem;
+  }
+}
+</style>
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+ <!-- Notification Styles -->
+<style>
+  #requestMessage {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 1055;
+    padding: 10px 20px;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: 500;
+    display: none;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  #requestMessage.show { display: block; opacity: 1; transform: translateX(0); }
+  #requestMessage.success { background-color: #28a745; }
+  #requestMessage.error { background-color: #dc3545; }
+  #requestMessage.info { background-color: #007bff; }
+</style>
+
+<div id="requestMessage"></div>
+
+<script>
+   // ✅ Robust sidebar highlighting
+    document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+      const currentPath = window.location.pathname;
+      const linkPath = new URL(link.href).pathname;
+      if (linkPath === currentPath) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+document.addEventListener('DOMContentLoaded', () => {
+  const table = document.getElementById('requestsTable');
+  const tbody = table.querySelector('tbody');
+  const rowsPerPage = 15; // Adjust as needed
+  let currentPage = 1;
+  const base = table.dataset.base;
+
+  const paginationContainer = document.getElementById('requestsPagination');
+
+  // Floating message
+  function showRequestMessage(msg, type='success', duration=3000){
+    const msgEl = document.getElementById('requestMessage');
+    msgEl.innerText = msg;
+    msgEl.className = `show ${type}`;
+    setTimeout(()=>{ msgEl.classList.remove('show'); }, duration);
+  }
+
+  // Filter rows
+const requestSearch = document.getElementById('requestSearch');
+function getFilteredRows() {
+  const query = requestSearch?.value.toLowerCase() || '';
+  return Array.from(tbody.querySelectorAll('tr[data-id]')).filter(row => {
+    const cells = row.children;
+    const name = cells[1].innerText.toLowerCase();
+    const email = cells[2].innerText.toLowerCase();
+    const city = cells[3].innerText.toLowerCase();
+    const needs = cells[4].innerText.toLowerCase();
+    const mobile = cells[5].innerText.toLowerCase();
+    return name.includes(query) || email.includes(query) || city.includes(query) || needs.includes(query) || mobile.includes(query);
+  });
+}
+
+// Live search input listener
+requestSearch.addEventListener('input', () => {
+  currentPage = 1; // reset pagination to first page
+  renderTable();
+});
+
+
+  // Render table
+  function renderTable() {
+    const filteredRows = getFilteredRows();
+    const totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+
+    tbody.querySelectorAll('tr[data-id]').forEach(r=>r.style.display='none');
+    const start = (currentPage-1)*rowsPerPage;
+    const pageRows = filteredRows.slice(start, start+rowsPerPage);
+    pageRows.forEach((row,index)=>{
+      row.style.display='';
+      row.querySelector('td:first-child').innerText = index + 1; // ✅ simple numbering
+    });
+
+    // No results
+    const noRow = document.getElementById('noRequestsMsg');
+    if(noRow) noRow.style.display = filteredRows.length===0 ? '' : 'none';
+
+    renderPagination(totalPages);
+    attachRowListeners(pageRows);
+  }
+
+  // Render pagination
+  function renderPagination(totalPages){
+    paginationContainer.innerHTML='';
+    if(totalPages <= 1) return;
+
+    const ul = document.createElement('ul');
+    ul.className = 'pagination justify-content-end';
+
+    const createLi = (text, disabled, pageNum) => {
+      const li = document.createElement('li');
+      li.className = `page-item ${disabled ? 'disabled' : ''} ${currentPage === pageNum ? 'active' : ''}`;
+      li.innerHTML = `<a class="page-link" href="#">${text}</a>`;
+      li.addEventListener('click', e => {
+        e.preventDefault();
+        if(!disabled){
+          currentPage = pageNum;
+          renderTable();
+        }
+      });
+      return li;
+    };
+
+    ul.appendChild(createLi('«', currentPage === 1, currentPage - 1));
+
+    const maxVisible = 5;
+    let startPage = Math.max(currentPage - 2, 1);
+    let endPage = Math.min(startPage + maxVisible - 1, totalPages);
+    if(endPage - startPage < maxVisible -1) startPage = Math.max(endPage - maxVisible +1, 1);
+
+    for(let i=startPage;i<=endPage;i++){
+      ul.appendChild(createLi(i,false,i));
+    }
+
+    ul.appendChild(createLi('»', currentPage === totalPages, currentPage + 1));
+    paginationContainer.appendChild(ul);
+  }
+
+  // ===============================
+// Sequential IDs (Simple: 1, 2, 3...)
+// ===============================
+function refreshRequestIds() {
+  const rows = Array.from(tbody.querySelectorAll('tr'));
+  rows.forEach((row, index) => {
+    row.querySelector('td:first-child').textContent = index + 1;
+  });
+}
+
+  // ===============================
+  // Accept requests
+  // ===============================
+  tbody.querySelectorAll('.acceptBtn').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const row = btn.closest('tr');
+      const id = row.dataset.id;
+      try{
+        const res = await fetch(`${base}/accept/${id}`, { method:'POST' });
+        const data = await res.json();
+        if(data.success){
+          btn.disabled=true;
+          row.classList.remove('new-request');
+          row.classList.add('accepted-request');
+          tbody.appendChild(row);
+          refreshRequestIds();
+          showRequestMessage('Request accepted successfully','success');
+        } else showRequestMessage('❌ Failed to accept request','error');
+      }catch(err){ console.error(err); showRequestMessage('⚠️ Server error','error'); }
+    });
+  });
+
+  // ===============================
+  // Delete requests
+  // ===============================
+  tbody.querySelectorAll('.deleteBtn').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const row = btn.closest('tr');
+      const id = row.dataset.id;
+      if(!confirm('Are you sure you want to delete this request?')) return;
+      try{
+        const res = await fetch(`${base}/delete/${id}`, { method:'DELETE' });
+        const data = await res.json();
+        if(data.success){
+          row.remove();
+          refreshRequestIds();
+          showRequestMessage('Request deleted successfully','error');
+        } else showRequestMessage('❌ Failed to delete request','error');
+      }catch(err){ console.error(err); showRequestMessage('⚠️ Error deleting request','error'); }
+    });
+  });
+
+  // ===============================
+  // See More / See Less
+  // ===============================
+  tbody.querySelectorAll('tr').forEach(row=>{
+    const descWrapper = row.querySelector('.desc-wrapper');
+    const seeMoreBtn = row.querySelector('.see-more');
+    if(descWrapper && seeMoreBtn){
+      const clone = descWrapper.cloneNode(true);
+      clone.style.cssText = "display:block; -webkit-line-clamp:unset; line-clamp:unset; -webkit-box-orient:unset; max-height:none; position:absolute; visibility:hidden;";
+      document.body.appendChild(clone);
+      const fullHeight = clone.scrollHeight;
+      document.body.removeChild(clone);
+      if(fullHeight>descWrapper.clientHeight){
+        seeMoreBtn.style.display='inline';
+        seeMoreBtn.addEventListener('click', ()=>{
+          const expanded = descWrapper.classList.toggle('expanded');
+          if(expanded){
+            descWrapper.style.webkitLineClamp='unset';
+            descWrapper.style.lineClamp='unset';
+            seeMoreBtn.textContent='See less';
+          } else {
+            descWrapper.style.webkitLineClamp='2';
+            descWrapper.style.lineClamp='2';
+            seeMoreBtn.textContent='See more';
+          }
+        });
+      }
+    }
+  });
+
+  // ===============================
+  // Mark requests as seen
+  // ===============================
+  async function markMentorRequestsSeen(){
+    try{
+      const currentIds = Array.from(tbody.querySelectorAll('tr')).map(r=>parseInt(r.dataset.id));
+      await fetch(`${base}/seen`, { 
+        method:'POST', 
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({ currentRequestIds: currentIds })
+      });
+      const mentorBadge = document.getElementById('mentorRequestBadge');
+      if(mentorBadge) mentorBadge.style.display='none';
+      tbody.querySelectorAll('tr').forEach(row=>row.classList.remove('new-request'));
+      showRequestMessage('All requests marked as seen','info');
+    }catch(err){ console.error(err); }
+  }
+
+  document.getElementById('mentorRequestLink')?.addEventListener('click', markMentorRequestsSeen);
+
+  // ===============================
+  // Auto refresh unseen badge count
+  // ===============================
+  setInterval(async ()=>{
+    try{
+      const res = await fetch(`${base}/requests/count`);
+      const data = await res.json();
+      const mentorBadge = document.getElementById('mentorRequestBadge');
+      if(mentorBadge){
+        if(data.count>0){
+          mentorBadge.style.display='inline';
+          mentorBadge.textContent=data.count;
+        } else mentorBadge.style.display='none';
+      }
+    }catch(err){ console.error(err); }
+  },10000);
+
+  // Initial render
+  renderTable();
+  refreshRequestIds();
+});
+</script>
+
+
+</body>
+</html>

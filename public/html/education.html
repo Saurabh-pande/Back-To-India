@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Higher Education - Back To India</title>
+  <link rel="stylesheet" href="/css/healthstyle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Trajan+Pro&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+<body>
+
+  <!-- Navbar -->
+   <nav class="navbar">
+    <div class="navbar-logo">&nbsp;&nbsp;Back To India</div>
+
+    <div class="navbar-toggle" id="hamburger">
+      <i class="fa-solid fa-bars" style="color: white;"></i>
+    </div>
+       <div class="navbar-links" id="navbarLinks">
+  <a href="/html/home.html">Home</a>
+
+  <div class="dropdown">
+    <a href="/html/categories.html">Categories</a>
+    <div class="dropdown-content">
+      <a href="/html/job.html">Jobs</a>
+      <a href="/html/school.html">Schools</a>
+      <a href="/html/housing.html">Housing</a>
+      <a href="/html/tax.html">Tax</a>
+      <a href="/html/housing.html">Housing</a>
+      <a href="/html/map.html">Map</a>
+      <a href="/html/hills.html">Hills</a>
+      <a href="/html/education.html" class="active">Higher Education</a>
+    </div>
+  </div>
+  <a href="/html/questions.html">Questions</a>
+    <a href="/html/community.html">Community</a>
+  <a href="/html/contact.html">Contact</a>
+</div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="slideshow" style="background-image: url('photo-1526779259212-939e64788e3c.jpeg');"></div>
+    <div class="header-content">
+      <h1>Higher Education in India</h1>
+      <p>Explore top universities, courses, and opportunities for your academic journey.</p>
+    </div>
+  </header>
+
+  <!-- Main Section -->
+  <section class="info-section">
+    <h2>Top Universities & Institutes</h2>
+    <div class="grid-container">
+      <div class="card">
+        <h3>Indian Institutes of Technology (IITs)</h3>
+        <p>Premier engineering and technology institutes with global recognition.</p>
+      </div>
+      <div class="card">
+        <h3>Indian Institutes of Management (IIMs)</h3>
+        <p>Leading business schools offering MBA and executive programs.</p>
+      </div>
+      <div class="card">
+        <h3>Universities</h3>
+        <p>Wide range of universities offering courses in arts, science, commerce, and more.</p>
+      </div>
+      <div class="card">
+        <h3>Medical Colleges</h3>
+        <p>Top medical colleges for MBBS, nursing, and allied health studies.</p>
+      </div>
+      <div class="card">
+        <h3>Research Institutes</h3>
+        <p>Institutes specializing in advanced research across various disciplines.</p>
+      </div>
+      <div class="card">
+        <h3>Distance & Online Education</h3>
+        <p>Flexible study options through recognized distance learning programs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admission Tips -->
+  <section class="info-section" style="background-color:#f1f5f8;">
+    <h2>Admission & Application Tips</h2>
+    <div class="grid-container">
+      <div class="card">
+        <h3>Entrance Exams</h3>
+        <p>Prepare for national and state-level exams like JEE, NEET, and more.</p>
+      </div>
+      <div class="card">
+        <h3>Application Process</h3>
+        <p>Keep track of deadlines, required documents, and eligibility criteria.</p>
+      </div>
+      <div class="card">
+        <h3>Scholarships</h3>
+        <p>Explore scholarship options for meritorious and economically disadvantaged students.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section class="info-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="grid-container">
+      <div class="card">
+        <h3>Can NRIs apply to Indian universities?</h3>
+        <p>Yes, many universities have NRI quotas and special admission processes.</p>
+      </div>
+      <div class="card">
+        <h3>Are degrees from Indian universities recognized globally?</h3>
+        <p>Top universities have global recognition; check accreditation for specific courses.</p>
+      </div>
+      <div class="card">
+        <h3>What is the medium of instruction?</h3>
+        <p>Most higher education courses are taught in English.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 Back To India. All rights reserved.</p>
+  </footer>
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navbarLinks = document.getElementById('navbarLinks');
+
+    hamburger.addEventListener('click', () => {
+      navbarLinks.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>

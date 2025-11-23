@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Profile - Back To India</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="bg-light">
+
+  <!-- Top Navbar -->
+  <nav class="navbar navbar-dark bg-dark w-100 shadow-sm fixed-top">
+    <div class="container-fluid d-flex justify-content-between align-items-center" style="line-height: initial;">
+      <!-- Left: Hamburger toggle -->
+      <button class="btn btn-dark d-lg-none" id="sidebarToggle" type="button">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <!-- Center: Title -->
+      <span class="navbar-brand fw-bold d-none d-lg-block">Back To India - Admin</span>
+      <!-- Right: Admin dropdown -->
+      <ul class="navbar-nav ms-auto d-flex flex-row">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="fa-solid fa-user-shield"></i> Admin
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item active" href="/adminprofile"><i class="fa fa-user me-2"></i> Profile</a></li>
+            <li><a class="dropdown-item" href="/adminsettings"><i class="fa fa-cog me-2"></i> Settings</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="/adminlogin"><i class="fa fa-sign-out-alt me-2"></i> Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="admin-container d-flex">
+    <!-- Sidebar -->
+    <nav class="sidebar bg-dark text-light p-3">
+      <ul class="nav flex-column">
+        <li class="nav-item mb-2"><a href="/admin" class="nav-link"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+        <li class="nav-item mb-2"><a href="/adminmanage" class="nav-link"><i class="fa-solid fa-users"></i> Users</a></li>
+        <li class="nav-item mb-2"><a href="/adminquestions" class="nav-link"><i class="fa-solid fa-question"></i> Questions</a></li>
+        <li class="nav-item mb-2"><a href="/admincategories" class="nav-link"><i class="fa-solid fa-tags"></i> Categories</a></li>
+        <li class="nav-item mb-2"><a href="/adminfeedback" class="nav-link"><i class="fa-solid fa-comments"></i> Feedback</a></li>
+        <li class="nav-item mb-2"><a href="/cms" class="nav-link"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li class="nav-item mt-auto"><a href="/adminlogin" class="nav-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+      </ul>
+    </nav>
+
+    <!-- Main Profile Content -->
+    <main class="flex-grow-1 p-4" style="margin-top:60px;">
+      <div class="container">
+        <h2 class="mb-4"><i class="fa fa-user"></i> Admin Profile</h2>
+
+        <div class="row g-4">
+          <!-- Profile Card -->
+          <div class="col-md-4">
+            <div class="card shadow-sm text-center">
+              <div class="card-body">
+                <img src="/images/admin-avatar.png" alt="Admin Avatar" class="rounded-circle mb-3" width="120" height="120">
+                <h4 class="fw-bold">John Doe</h4>
+                <p class="text-muted">Administrator</p>
+                <button class="btn btn-outline-primary btn-sm">Change Photo</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Details -->
+          <div class="col-md-8">
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <h5 class="card-title mb-3">Profile Information</h5>
+                <form>
+                  <div class="mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control" value="John Doe" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-control" value="admin@example.com" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Phone Number</label>
+                    <input type="text" class="form-control" value="+91 9876543210">
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Role</label>
+                    <input type="text" class="form-control" value="Administrator" disabled>
+                  </div>
+                  <button type="submit" class="btn btn-primary">Update Profile</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Change Password -->
+            <div class="card shadow-sm mt-4">
+              <div class="card-body">
+                <h5 class="card-title mb-3">Change Password</h5>
+                <form>
+                  <div class="mb-3">
+                    <label class="form-label">Current Password</label>
+                    <input type="password" class="form-control" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">New Password</label>
+                    <input type="password" class="form-control" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Confirm New Password</label>
+                    <input type="password" class="form-control" required>
+                  </div>
+                  <button type="submit" class="btn btn-warning">Update Password</button>
+                </form>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <div style="background-color: #212529; position: fixed; bottom: 0px; width: 100%;color: #fcd34e;"> 
+    <h5 style="float: right; font-size: x-small; padding: 12px;">Developed By Nyxora Technology Pvt. ltd</h5> 
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const sidebar = document.querySelector('.sidebar');
+    const toggleBtn = document.getElementById('sidebarToggle');
+    toggleBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+    });
+  </script>
+</body>
+</html>

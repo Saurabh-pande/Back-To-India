@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Community - Back To India</title>
+  <link rel="stylesheet" href="/css/communitystyle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-logo">&nbsp;&nbsp;Back To India</div>
+
+    <div class="navbar-toggle" id="hamburger">
+      <i class="fa-solid fa-bars" style="color: white;"></i>
+    </div>
+       <div class="navbar-links" id="navbarLinks">
+  <a href="/html/home.html">Home</a>
+
+  <div class="dropdown">
+    <a href="/html/categories.html">Categories</a>
+    <div class="dropdown-content">
+      <a href="/html/job.html">Jobs</a>
+      <a href="/html/school.html">Schools</a>
+      <a href="/html/housing.html">Housing</a>
+      <a href="/html/tax.html">Tax</a>
+      <a href="/html/housing.html">Housing</a>
+      <a href="/html/map.html">Map</a>
+      <a href="/html/hills.html">Hills</a>
+      <a href="/html/education.html">Higher Education</a>
+    </div>
+  </div>
+  <a href="/html/questions.html">Questions</a>
+    <a href="/html/community.html">Community</a>
+  <a href="/html/contact.html">Contact</a>
+</div>
+</div>
+  </nav>
+
+   <div class="head">
+    <h2 class="heading">👥 Join the Community</h2>
+  </div>
+
+  <!-- COMMUNITY SECTION -->
+  <section class="community-section">
+    <p class="community-description">Connect with returnees, ask questions, and share your experience.</p>
+
+    <div class="community-grid">
+      <div class="community-card">
+        <i class="fa-solid fa-comments"></i>
+        <h4>Discussion Forums</h4>
+        <p>Ask questions, share tips, and support each other in returning home.</p>
+        <a href="/html/forum.html"><button class="btn-2">Join Forum</button></a> 
+      </div>
+
+      <div class="community-card">
+        <i class="fa-solid fa-people-group"></i>
+        <h4>City Groups</h4>
+        <p>Find people returning to your city. Share local info and meet up!</p>
+        <a href="/html/groups.html"><button class="btn-2">Explore Groups</button></a> 
+      </div>
+
+      <div class="community-card">
+        <i class="fa-solid fa-handshake"></i>
+        <h4>Mentorship</h4>
+        <p>Get matched with someone who has already moved back successfully.</p>
+        <a href="/html/mentorship.html"><button class="btn-2">Get a Mentor</button></a>
+      </div>
+
+      <div class="community-card">
+        <i class="fa-solid fa-lightbulb"></i>
+        <h4>Success Stories</h4>
+        <p>Be inspired by people who’ve successfully transitioned back to India.</p>
+        <a href="/html/stories.html"><button class="btn-2">Read Stories</button></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-head">
+      <div class="social-media">
+        <h4>Connect</h4>
+        <a href="#" class="social-link instagram"><i class="fa-brands fa-instagram"></i> Instagram</a>
+        <a href="#" class="social-link facebook"><i class="fa-brands fa-facebook"></i> Facebook</a>
+        <a href="#" class="social-link youtube"><i class="fa-brands fa-youtube"></i> YouTube</a>
+        <a href="#" class="social-link twitter"><i class="fa-brands fa-twitter"></i> Twitter</a>
+      </div>
+      <div class="support">
+        <h4>Support</h4>
+        <a href="/html/helpcenter.html">Help Center</a>
+        <a href="/html/termservice.html">Terms of Service</a>
+        <a href="/html/privacypolicy.html">Privacy Policy</a>
+      </div>
+      <div class="visit">
+        <h4>Visit Us</h4>
+        <p class="visit-text">
+          Back To India HQ<br />
+          New Delhi, India<br />
+          <span>Mon - Fri: 10am - 6pm</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="line"></div>
+    <p style="text-align:center;">&copy; 2025 Back To India. All rights reserved.</p>
+  </footer>
+     <script>
+    const hamburger = document.getElementById('hamburger');
+    const navbarLinks = document.getElementById('navbarLinks');
+
+    hamburger.addEventListener('click', () => {
+      navbarLinks.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>

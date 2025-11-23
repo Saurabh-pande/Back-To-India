@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Categories - Back To India</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="/css/categoriesstyle.css" />
+  <style>
+    .spinner {
+      display: none;
+      text-align: center;
+      margin: 1rem 0;
+      font-size: 2rem;
+      color: #d4af37;
+    }
+  </style>
+</head>
+<body>
+
+<%- include('partials/navbar') %>
+
+<div class="head">
+  <h2 class="heading">Explore&nbsp;&nbsp; All &nbsp; Categories</h2>
+</div>
+
+<section class="category">
+  <h2 class="category-heading">Why Explore Categories?</h2>
+
+  <div id="category-spinner" class="spinner"><i class="fas fa-spinner fa-spin"></i></div>
+
+  <div class="category-grid">
+    <% if (categories && categories.length > 0) { %>
+      <% categories.forEach(cat => { 
+           // Filter questions by category ID instead of title
+           const catQuestions = questions.filter(q => q.category === cat.id);
+           const totalViews = catQuestions.reduce((sum, q) => sum + (q.view_count || 0), 0);
+           const totalAnswers = catQuestions.reduce((sum, q) => sum + (q.answer_count || 0), 0);
+      %>
+        <a href="<%= cat.link_url %>" class="category-item">
+          <img src="<%= cat.img_url %>" alt="<%= cat.title %>">
+          <p><%= cat.title %></p>
+          <small>
+            <%= catQuestions.length %> Questions / <%= totalViews %> Views / <%= totalAnswers %> Answers
+          </small>
+        </a>
+      <% }) %>
+    <% } else { %>
+      <p>No categories available at the moment.</p>
+    <% } %>
+  </div>
+</section>
+
+
+<section class="header-section">
+  <h1>Have Questions About Moving Back?</h1>
+  <p>Explore our FAQs and join our growing community of returnees.</p>
+  <a href="/questions" style="display:inline-block; margin-top:1rem; background: linear-gradient(90deg, #607d8b, #455a64);
+  color: #fff;
+  border: none;
+  padding: 0.8rem 1.8rem;
+  font-size: 1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+  text-decoration: none;
+">Ask a Question</a>
+</section>
+
+<%- include('partials/footer') %>
+
+<style>
+ .feedback-section {
+  padding: 50px 20px;
+  background: #f9f9f9;
+  text-align: center;
+}
+
+.feedback-section h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.feedback-container {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-behavior: smooth;
+}
+
+.feedback-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.feedback-container::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.feedback-container::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.feedback-item {
+  flex: 0 0 300px;
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feedback-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.feedback-message {
+  font-style: italic;
+  font-size: 1rem;
+  color: #444;
+  margin-bottom: 15px;
+}
+
+.feedback-rating {
+  color: #f5b50a; /* gold star color */
+  margin-bottom: 10px;
+}
+
+.feedback-rating i {
+  margin-right: 2px;
+}
+
+.feedback-author {
+  font-weight: bold;
+  color: #222;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .feedback-item {
+    flex: 0 0 250px;
+  }
+}
+
+@media (max-width: 576px) {
+  .feedback-item {
+    flex: 0 0 200px;
+  }
+}
+
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const spinner = document.getElementById('category-spinner');
+
+  // Live refresh question counts, views, answers every 10s
+  async function refreshStats() {
+    try {
+      const res = await fetch('/categories/json');
+      if (!res.ok) throw new Error('Failed to fetch categories JSON');
+      const categoriesStats = await res.json();
+
+      categoriesStats.forEach(cat => {
+        const el = document.querySelector(`.category-item img[alt="${cat.title}"]`)?.closest('.category-item');
+        if (el) {
+          el.querySelector('small').textContent = 
+            `${cat.question_count} Questions / ${cat.total_views} Views / ${cat.total_answers} Answers`;
+        }
+      });
+    } catch (err) {
+      console.error('Failed to refresh category stats:', err);
+    }
+  }
+
+  // Initial load and interval
+  refreshStats();
+  setInterval(refreshStats, 10000);
+
+  // Hamburger menu toggle
+  const hamburger = document.getElementById('hamburger');
+  const navbarLinks = document.getElementById('navbarLinks');
+  if (hamburger && navbarLinks) {
+    hamburger.addEventListener('click', () => {
+      navbarLinks.classList.toggle('active');
+    });
+  }
+});
+</script>
+
+</body>
+</html>

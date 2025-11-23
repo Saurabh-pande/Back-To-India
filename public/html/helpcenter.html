@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Help Center - Back To India</title>
+  <link rel="stylesheet" href="helpcenterstyle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-logo">Back To India</div>
+
+    <div class="navbar-toggle" id="hamburger">
+      <i class="fa-solid fa-bars" style="color: white;"></i>
+    </div>
+    <div class="navbar-links" id="navbarLinks">
+       <a href="home.html">Home</a>
+      <a href="categories.html">Categories</a>
+      <a href="questions.html">Questions</a>
+      <a href="community.html">Community</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    </div>
+  </nav>
+
+  <!-- HELP CENTER SECTION -->
+  <section class="help-center-section">
+    <h2 class="category-heading">🆘 Help Center</h2>
+    
+    <div class="help-search">
+      <input type="text" placeholder="Search for help topics..." id="helpSearchInput" />
+      <button class="btn-2" onclick="alert('Search feature coming soon!')">Search</button>
+    </div>
+
+    <div class="faq-list">
+      <h3>Frequently Asked Questions</h3>
+
+      <div class="faq-item">
+        <h4>📦 How do I ship my belongings to India?</h4>
+        <p>We recommend coordinating with reliable movers and preparing all customs documents ahead of time.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>🛂 What visa documents are required to return?</h4>
+        <p>Ensure your passport, OCI cards, and other ID proofs are valid and up-to-date before traveling.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>🏥 How can I find good healthcare in India?</h4>
+        <p>Research hospitals in your destination city and carry all relevant health records.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>🏠 How to arrange housing after return?</h4>
+        <p>Start looking for rentals or purchases early and set up utilities before you arrive.</p>
+      </div>
+    </div>
+
+    <div class="help-contact">
+      <h3>Need more help?</h3>
+      <p>Contact our support team:</p>
+      <p><i class="fa-solid fa-envelope"></i> support@backtoindia.in</p>
+      <p><i class="fa-solid fa-phone"></i> +91 12345 67890</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p style="text-align:center;">&copy; 2025 Back To India. All rights reserved.</p>
+  </footer>
+    <script>
+    const hamburger = document.getElementById('hamburger');
+    const navbarLinks = document.getElementById('navbarLinks');
+
+    hamburger.addEventListener('click', () => {
+      navbarLinks.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>   

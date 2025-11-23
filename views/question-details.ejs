@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= question.title %> - Back To India</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/questionsstyle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+  <style>
+  body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f1f5f9;
+  color: #1e293b;
+  line-height: 1.7;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ---------------- HEADER ---------------- */
+.page-header {
+  height: 55vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: url('/images/ChatGPT Image Sep 29, 2025, 01_34_59 PM.png') center/cover no-repeat;
+  color: #fff;
+  overflow: hidden;
+}
+
+.page-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(2px);
+}
+
+.header-tagline {
+  position: relative;
+  z-index: 1;
+  font-size: 2.8rem;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  animation: fadeInDown 1s ease;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------- QUESTION CARD ---------------- */
+.card {
+  border: none;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+  transition: all 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(0,0,0,0.12);
+}
+
+.card-title {
+  font-weight: 700;
+  color: #1f2937;
+  font-size: 1.35rem;
+}
+
+.card-text {
+  color: #4b5563;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.badge {
+  font-size: 0.88rem;
+  padding: 7px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2563eb, #60a5fa);
+  color: #fff;
+  transition: all 0.35s ease;
+}
+
+.badge:hover {
+  background: linear-gradient(135deg, #1e40af, #3b82f6);
+  text-decoration: none;
+}
+
+/* ---------------- ANSWERS SECTION ---------------- */
+.answers-section h5 {
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 1.5rem;
+}
+
+/* ---------------- ANSWERS SECTION ENHANCED ---------------- */
+.list-group-item {
+  border: none;
+  border-radius: 20px !important;
+  margin-bottom: 16px;
+  background: #ffffff;
+  padding: 20px 22px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+  transition: all 0.35s ease, transform 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.list-group-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(59,130,246,0.05), rgba(37,99,235,0.08), rgba(59,130,246,0.05));
+  transform: skewX(-20deg) translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.list-group-item:hover::before {
+  transform: skewX(-20deg) translateX(0);
+}
+
+.list-group-item:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+  background: #f9fafb;
+}
+
+.user-info img {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e5e7eb;
+  transition: all 0.3s ease, transform 0.3s ease;
+}
+
+.user-info img:hover {
+  transform: scale(1.08);
+}
+
+.answer-text {
+  white-space: pre-wrap;
+  color: #1f2937;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.list-group-item small {
+  color: #6b7280;
+  font-size: 0.85rem;
+  margin-top: 4px;
+  display: block;
+}
+
+/* optional subtle entry animation for answers */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.list-group-item {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+
+.answer-text {
+  white-space: pre-wrap;
+  color: #374151;
+  font-size: 1rem;
+}
+
+#noAnswersMsg {
+  color: #6b7280;
+  font-style: italic;
+  text-align: center;
+  padding: 14px 0;
+  font-size: 0.96rem;
+}
+
+/* ---------------- FORM SECTION ---------------- */
+.answer-form {
+  background: #ffffff;
+  padding: 30px 32px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: all 0.4s ease;
+}
+
+.answer-form:hover {
+  box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+}
+
+.answer-form textarea {
+  border-radius: 14px;
+  border: 1px solid #d1d5db;
+  transition: all 0.35s ease;
+  resize: none;
+  padding: 14px;
+  font-size: 0.96rem;
+}
+
+.answer-form textarea:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59,130,246,0.25);
+}
+
+/* ---------------- BUTTON ---------------- */
+.btn-primary {
+  background: linear-gradient(135deg, #3b82f6, #60a5fa);
+  border: none;
+  padding: 14px 32px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 0.97rem;
+  transition: all 0.35s ease;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #1e40af, #3b82f6);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 16px rgba(59,130,246,0.35);
+}
+
+/* ---------------- TOAST ---------------- */
+.toast-msg {
+  font-size: 0.95rem;
+  letter-spacing: 0.2px;
+  animation: slideInRight 0.4s ease;
+  border-radius: 12px;
+  padding: 14px 22px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(35px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ---------------- FEEDBACK MESSAGE ---------------- */
+.feedback-message {
+  display: none;
+  padding: 16px 24px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+  transition: all 0.35s ease;
+}
+
+.feedback-message.success {
+  background-color: #d1fae5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.feedback-message.error {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.feedback-message.warning {
+  background-color: #fffbeb;
+  color: #78350f;
+  border: 1px solid #fef3c7;
+}
+
+</style>
+</head>
+<body>
+
+<%- include('partials/navbar') %>
+
+<header class="page-header">
+  <div class="header-tagline"><%= question.title %></div>
+</header>
+
+<div class="container my-5">
+
+  <!-- Question Card -->
+  <div class="card mb-5 shadow-sm">
+    <div class="card-body">
+      <div class="d-flex align-items-center mb-3">
+        <img src="<%= question.user?.profile_pic || '/images/default-avatar.png' %>" class="rounded-circle me-3" width="55" height="55" alt="<%= question.user?.username || 'Anonymous' %>">
+        <div>
+          <strong style="font-size:1.05rem;"><%= question.user?.username || 'Anonymous' %></strong><br>
+          <small class="text-muted"><i class="fa-regular fa-eye me-1"></i> <%= question.view_count || 0 %> Views</small>
+        </div>
+      </div>
+
+      <h4 class="card-title mb-3"><%= question.title %></h4>
+      <p class="card-text"><%= question.description %></p>
+
+      <% if (question.categories?.length) { %>
+        <% question.categories.forEach(cat => { %>
+          <a href="<%= cat.link %>" class="badge me-1 mb-1"><%= cat.title %></a>
+        <% }) %>
+      <% } %>
+
+      <p class="text-muted mt-3">Answers: <span id="answerCount"><%= answers?.length || 0 %></span></p>
+    </div>
+  </div>
+
+  <!-- Answers Section -->
+  <div class="answers-section mb-5">
+    <h5 class="mb-3">Answers</h5>
+    <ul id="answersList" class="list-group">
+      <% if (answers?.length > 0) { %>
+        <% answers.forEach(a => { const u = a.user || { username: 'Anonymous', profile_pic: '/images/default-avatar.png' }; %>
+          <li class="list-group-item">
+            <div class="d-flex align-items-center mb-2">
+              <img src="<%= u.profile_pic %>" class="rounded-circle me-2" width="40" height="40" alt="<%= u.username %>">
+              <strong><%= u.username %></strong>
+              <span class="ms-auto text-muted small"><%= new Date(a.created_at).toLocaleString() %></span>
+            </div>
+            <p class="answer-text mb-0"><%= a.answer_text %></p>
+          </li>
+        <% }) %>
+      <% } else { %>
+        <p id="noAnswersMsg">No answers yet. Be the first to answer!</p>
+      <% } %>
+    </ul>
+  </div>
+
+  <!-- Submit Answer Form -->
+  <div class="answer-form">
+    <h5 class="mb-3">Submit Your Answer</h5>
+    <form id="submitAnswerForm">
+      <input type="hidden" name="question_id" value="<%= question.id %>">
+      <div class="mb-3">
+        <textarea name="answer_text" class="form-control" rows="3" placeholder="Write your answer..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" id="submitAnswerBtn">Submit Answer</button>
+    </form>
+  </div>
+  <!-- Pagination Container -->
+<div id="answersPagination" class="mt-4"></div>
+
+</div>
+
+<div id="feedbackMessageBox" class="feedback-message" style="display:none"></div>
+
+<%- include('partials/footer') %>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const form = document.getElementById("submitAnswerForm");
+  const answersList = document.getElementById("answersList");
+  const noAnswersMsg = document.getElementById("noAnswersMsg");
+  const answerCountElem = document.getElementById("answerCount");
+  const submitBtn = document.getElementById("submitAnswerBtn");
+  const questionId = "<%= question.id %>";
+  const answersPagination = document.getElementById("answersPagination");
+
+  let allAnswers = []; // store all answers
+  let currentPage = 1;
+  let itemsPerPage = 1;
+
+  // ✅ Toast container
+  let toastContainer = document.getElementById("toastContainer");
+  if (!toastContainer) {
+    toastContainer = document.createElement("div");
+    toastContainer.id = "toastContainer";
+    toastContainer.style.position = "fixed";
+    toastContainer.style.top = "20px";
+    toastContainer.style.right = "20px";
+    toastContainer.style.zIndex = "20000";
+    document.body.appendChild(toastContainer);
+  }
+
+  function showToast(msg, type = "success") {
+    const toast = document.createElement("div");
+    toast.className = `toast-msg ${type}`;
+    toast.textContent = msg;
+    toast.style.background =
+      type === "success" ? "#28a745" :
+      type === "error" ? "#dc3545" :
+      type === "warning" ? "#ffc107" : "#007bff";
+    toast.style.color = type === "warning" ? "#333" : "#fff";
+    toast.style.padding = "10px 18px";
+    toast.style.marginTop = "8px";
+    toast.style.borderRadius = "6px";
+    toast.style.fontWeight = "500";
+    toast.style.boxShadow = "0 4px 12px rgba(0,0,0,0.15)";
+    toast.style.transition = "opacity 0.3s ease";
+    toastContainer.appendChild(toast);
+    setTimeout(() => (toast.style.opacity = "0"), 2500);
+    setTimeout(() => toast.remove(), 3000);
+  }
+
+  // ✅ Pagination helpers
+  const updateItemsPerPage = () => {
+    const width = window.innerWidth;
+    if (width < 576) itemsPerPage = 1;
+    else if (width < 768) itemsPerPage = 2;
+    else if (width < 992) itemsPerPage = 3;
+    else itemsPerPage = 10;
+  };
+
+  const renderAnswers = () => {
+    updateItemsPerPage();
+    const totalPages = Math.ceil(allAnswers.length / itemsPerPage);
+
+    answersList.innerHTML = "";
+    if (allAnswers.length === 0) {
+      answersList.innerHTML = `<p id="noAnswersMsg">No answers yet. Be the first to answer!</p>`;
+    } else {
+      const start = (currentPage - 1) * itemsPerPage;
+      const end = start + itemsPerPage;
+      allAnswers.slice(start, end).forEach(a => {
+        const li = document.createElement("li");
+        li.className = "list-group-item mb-2 shadow-sm";
+        li.innerHTML = `
+          <div class="d-flex align-items-center mb-2">
+            <img src="${a.user.profile_pic}" class="rounded-circle me-2" width="40" height="40" alt="${a.user.username}">
+            <strong>${a.user.username}</strong>
+            <span class="ms-auto text-muted">${new Date(a.created_at).toLocaleString()}</span>
+          </div>
+          <p class="answer-text mb-0">${a.answer_text}</p>
+        `;
+        answersList.appendChild(li);
+      });
+    }
+
+    renderPagination(totalPages);
+  };
+
+  const renderPagination = (totalPages) => {
+    answersPagination.innerHTML = '';
+    if (totalPages <= 1) return;
+
+    const ul = document.createElement('ul');
+    ul.className = 'pagination justify-content-end';
+
+    const createLi = (text, disabled, pageNum) => {
+      const li = document.createElement('li');
+      li.className = `page-item ${disabled ? 'disabled' : ''} ${currentPage === pageNum ? 'active' : ''}`;
+      li.innerHTML = `<a class="page-link" href="#">${text}</a>`;
+      li.addEventListener('click', e => {
+        e.preventDefault();
+        if (!disabled) {
+          currentPage = pageNum;
+          renderAnswers();
+          window.scrollTo({ top: answersList.offsetTop - 120, behavior: 'smooth' });
+        }
+      });
+      return li;
+    };
+
+    // Prev button
+    ul.appendChild(createLi('«', currentPage === 1, currentPage - 1));
+
+    // Page numbers
+    const maxVisible = 5;
+    let startPage = Math.max(currentPage - 2, 1);
+    let endPage = Math.min(startPage + maxVisible - 1, totalPages);
+    if (endPage - startPage < maxVisible - 1) startPage = Math.max(endPage - maxVisible + 1, 1);
+
+    for (let i = startPage; i <= endPage; i++) {
+      ul.appendChild(createLi(i, false, i));
+    }
+
+    // Next button
+    ul.appendChild(createLi('»', currentPage === totalPages, currentPage + 1));
+
+    answersPagination.appendChild(ul);
+  };
+
+  window.addEventListener('resize', renderAnswers);
+
+  // ✅ Load question data
+  async function loadQuestionData() {
+    try {
+      const res = await fetch(`/questions/api/${questionId}`, {
+        headers: { "Authorization": `Bearer ${localStorage.getItem("token") || ""}` }
+      });
+      const result = await res.json();
+      if (!result.success) return;
+
+      allAnswers = (result.answers || []).map(a => ({
+        ...a,
+        user: a.user || { username: "Anonymous", profile_pic: "/images/default-avatar.png" }
+      }));
+      answerCountElem.textContent = allAnswers.length || 0;
+      currentPage = 1;
+      renderAnswers();
+    } catch (err) {
+      console.error("Error loading question data:", err);
+      showToast("⚠️ Failed to load answers.", "error");
+    }
+  }
+
+  await loadQuestionData();
+
+  // ✅ Submit answer
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    submitBtn.disabled = true;
+
+    const formData = new FormData(form);
+    const data = new URLSearchParams(formData);
+
+    try {
+      const res = await fetch("/questions/submit-answer", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "Authorization": `Bearer ${localStorage.getItem("token") || ""}`
+        },
+        body: data.toString()
+      });
+      const result = await res.json();
+
+      if (!result.success) {
+        showToast(result.message || "⚠️ Please login first.", "warning");
+        submitBtn.disabled = false;
+        return;
+      }
+
+      const answer = result.answer;
+      const user = answer.user || { username: "Anonymous", profile_pic: "/images/default-avatar.png" };
+
+      allAnswers.push({ ...answer, user });
+      answerCountElem.textContent = allAnswers.length;
+      currentPage = Math.ceil(allAnswers.length / itemsPerPage); // go to last page
+      renderAnswers();
+      form.reset();
+      showToast("✅ Answer submitted successfully!", "success");
+
+    } catch (err) {
+      console.error("Error submitting answer:", err);
+      showToast("⚠️ Server error while submitting answer.", "error");
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+});
+</script>
+
+</body>
+</html>

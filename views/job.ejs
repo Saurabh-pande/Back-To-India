@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jobs Questions - Back To India</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/questionsstyle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #333;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .header {
+      position: relative;
+      height: 320px;
+      background: linear-gradient(to right, rgba(0,0,0,0.6), rgba(0,0,0,0.3)),
+                  url('/images/photo-1504384308090-c894fdcc538d.jpeg') center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 2.8rem;
+      letter-spacing: 1px;
+    }
+
+    .header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    /* 🌍 Jobs in India Section */
+    .content-section {
+      background-color: #fff;
+      padding: 70px 20px;
+    }
+
+    .content-section h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 25px;
+    }
+
+    .content-section p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #555;
+    }
+
+    .highlight-box {
+      display: flex;
+      align-items: center;
+      background: #f1f5ff;
+      border-left: 5px solid #007bff;
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin-top: 25px;
+    }
+
+    .highlight-box i {
+      color: #007bff;
+      font-size: 1.8rem;
+      margin-right: 15px;
+    }
+
+    /* 🏆 India’s Top Jobs Section */
+    .top-jobs-section {
+      padding: 70px 20px;
+      background: linear-gradient(135deg, #eef5ff, #ffffff);
+    }
+
+    .top-jobs-section h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      margin-bottom: 40px;
+      text-align: center;
+      color: #222;
+    }
+
+    .job-card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      padding: 25px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .job-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+    }
+
+    .job-card i {
+      font-size: 2.5rem;
+      color: #007bff;
+      margin-bottom: 15px;
+    }
+
+    .job-card h5 {
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #111;
+    }
+
+    .job-card p {
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    /* 💡 Career & Work Culture Section */
+    .info-section {
+      padding: 70px 20px;
+      background: #f9f9f9;
+    }
+
+    .info-section h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      margin-bottom: 40px;
+      text-align: center;
+      color: #222;
+    }
+
+    .career-card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      padding: 25px;
+      text-align: center;
+      transition: 0.3s;
+      height: 100%;
+    }
+
+    .career-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+    }
+
+    .career-card i {
+      font-size: 2rem;
+      color: #007bff;
+      margin-bottom: 15px;
+    }
+
+    .career-card h5 {
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #111;
+    }
+
+    .career-card p {
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    .card {
+      border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      border: none;
+      background: #fff;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.15);
+    }
+
+    .card-title {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .card-text {
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+   
+  </style>
+</head>
+
+<body>
+
+  <%- include('partials/navbar') %>
+
+  <header class="header">
+  <h1><%= category.name || 'Category' %></h1>
+  <p><%= category.description || '' %></p>
+</header>
+
+<!-- Overview Section -->
+<section class="content-section text-center">
+  <div class="container">
+    <h2><%= category.title || category.name %></h2>
+    <p class="lead mb-4"><%= category.lead || '' %></p>
+    <p><%= category.details || '' %></p>
+
+    <% if (category.highlight) { %>
+      <div class="highlight-box">
+        <i class="<%= category.highlight.icon || 'fa-solid fa-star' %>"></i>
+        <div>
+          <strong>Key Insight:</strong> <%= category.highlight.text || '' %>
+        </div>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<!-- Services / Top Jobs Section -->
+<section class="<%= category.servicesSectionClass || 'top-jobs-section' %>">
+  <div class="container">
+    <h2 class="text-center mb-4" style="line-height: 3; font-family: 'Orbitron', sans-serif;">
+      <%= category.servicesTitle || 'Top Jobs' %>
+    </h2>
+    <div class="row g-4 text-center">
+      <% if (category.services && category.services.length > 0) { %>
+        <% category.services.forEach(service => { %>
+          <div class="col-md-4">
+            <div class="job-card">
+              <i class="<%= service.icon || 'fa-solid fa-briefcase' %>"></i>
+              <h5><%= service.title || 'Service Title' %></h5>
+              <p><%= service.description || '' %></p>
+            </div>
+          </div>
+        <% }) %>
+      <% } else { %>
+        <p class="text-center">No items available.</p>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<!-- Types / Career & Work Culture Section -->
+<section class="info-section">
+  <div class="container">
+    <h2 class="text-center mb-4"><%= category.typesTitle || 'Career & Work Culture' %></h2>
+    <div class="row g-4">
+      <% if (category.types && category.types.length > 0) { %>
+        <% category.types.forEach(type => { %>
+          <div class="<%= type.colClass || 'col-md-4' %>">
+            <div class="career-card">
+              <i class="<%= type.icon || 'fa-solid fa-lightbulb' %>"></i>
+              <h5><%= type.title || 'Type Title' %></h5>
+              <p><%= type.description || '' %></p>
+            </div>
+          </div>
+        <% }) %>
+      <% } else { %>
+        <p class="text-center">No items available.</p>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<!-- Questions Section -->
+<section class="info-section">
+  <div class="container">
+    <h2 class="text-center mb-4">Recent <%= category.name || 'Category' %>-related Questions</h2>
+    <div id="jobQuestionsContainer" class="row g-4">
+      <% if (questions && questions.length > 0) { %>
+        <% questions.slice(0,15).forEach(q => { %>
+          <div class="col-md-6 col-lg-4 mb-4">
+            <a href="/questions/<%= q.id %>" class="text-decoration-none text-dark">
+              <div class="card p-3 h-100 shadow-sm border-0">
+                <div class="d-flex align-items-center mb-2">
+                  <% if (q.user && q.user.profile_pic) { %>
+                    <img src="<%= q.user.profile_pic %>" class="rounded-circle me-2" width="40" height="40" alt="<%= q.user.username %>">
+                  <% } else { %>
+                    <img src="/images/default-avatar.png" class="rounded-circle me-2" width="40" height="40" alt="User">
+                  <% } %>
+                  <strong><%= q.user ? q.user.username : 'Anonymous' %></strong>
+                  <span class="ms-auto text-muted"><i class="fa-regular fa-eye"></i> <%= q.view_count || 0 %> Views</span>
+                </div>
+                <h5 class="card-title mt-2"><%= q.title %></h5>
+                <p class="card-text">
+                  <%= q.description && q.description.length > 100 ? q.description.substring(0,100) + "..." : q.description || "No description provided." %>
+                </p>
+              </div>
+            </a>
+          </div>
+        <% }) %>
+      <% } else { %>
+        <p class="text-center mt-3">No questions yet. Be the first to ask!</p>
+      <% } %>
+    </div>
+
+    <!-- Pagination Controls -->
+    <nav aria-label="<%= category.name %> Questions pagination">
+      <ul id="jobPaginationControls" class="pagination justify-content-center mt-4"></ul>
+    </nav>
+  </div>
+</section>
+
+<script>
+  const jobQuestions = <%- JSON.stringify(questions || []) %>;
+  const jobPerPage = 15;
+  let jobCurrentPage = 1;
+
+  function renderJobQuestions(page = 1) {
+    jobCurrentPage = page;
+    const container = document.getElementById('jobQuestionsContainer');
+    container.innerHTML = '';
+
+    const start = (page - 1) * jobPerPage;
+    const end = start + jobPerPage;
+    const pageQuestions = jobQuestions.slice(start, end);
+
+    if (!pageQuestions.length) {
+      container.innerHTML = '<p class="text-center mt-3">No job-related questions yet. Be the first to ask!</p>';
+      return;
+    }
+
+    pageQuestions.forEach(q => {
+      const col = document.createElement('div');
+      col.className = 'col-md-6 col-lg-4 mb-4';
+      const userPic = q.user && q.user.profile_pic
+        ? `<img src="${q.user.profile_pic}" class="rounded-circle me-2" width="40" height="40" alt="${q.user.username}">`
+        : `<img src="/images/default-avatar.png" class="rounded-circle me-2" width="40" height="40" alt="User">`;
+
+      col.innerHTML = `
+        <a href="/questions/${q.id}" class="text-decoration-none text-dark">
+          <div class="card p-3 h-100 shadow-sm border-0">
+            <div class="d-flex align-items-center mb-2">
+              ${userPic}
+              <strong>${q.user ? q.user.username : 'Anonymous'}</strong>
+              <span class="ms-auto text-muted"><i class="fa-regular fa-eye"></i> ${q.view_count || 0} Views</span>
+            </div>
+            <h5 class="card-title">${q.title}</h5>
+            <p class="card-text">${q.description && q.description.length > 100 ? q.description.substring(0,100) + "..." : q.description || "No description provided."}</p>
+          </div>
+        </a>
+      `;
+      container.appendChild(col);
+    });
+
+    renderJobPagination();
+  }
+
+  function renderJobPagination() {
+    const totalPages = Math.ceil(jobQuestions.length / jobPerPage);
+    const pagination = document.getElementById('jobPaginationControls');
+    pagination.innerHTML = '';
+    if (totalPages <= 1) return;
+
+    // Previous button
+    const prevLi = document.createElement('li');
+    prevLi.className = `page-item ${jobCurrentPage === 1 ? 'disabled' : ''}`;
+    prevLi.innerHTML = `<a class="page-link" href="#">Prev</a>`;
+    prevLi.addEventListener('click', e => {
+      e.preventDefault();
+      if (jobCurrentPage > 1) renderJobQuestions(jobCurrentPage - 1);
+    });
+    pagination.appendChild(prevLi);
+
+    // Page numbers (max 5 visible)
+    const maxVisible = 5;
+    let startPage = Math.max(jobCurrentPage - 2, 1);
+    let endPage = Math.min(startPage + maxVisible - 1, totalPages);
+    if (endPage - startPage < maxVisible - 1) startPage = Math.max(endPage - maxVisible + 1, 1);
+
+    for (let i = startPage; i <= endPage; i++) {
+      const li = document.createElement('li');
+      li.className = `page-item ${i === jobCurrentPage ? 'active' : ''}`;
+      li.innerHTML = `<a class="page-link" href="#">${i}</a>`;
+      li.addEventListener('click', e => {
+        e.preventDefault();
+        renderJobQuestions(i);
+      });
+      pagination.appendChild(li);
+    }
+
+    // Next button
+    const nextLi = document.createElement('li');
+    nextLi.className = `page-item ${jobCurrentPage === totalPages ? 'disabled' : ''}`;
+    nextLi.innerHTML = `<a class="page-link" href="#">Next</a>`;
+    nextLi.addEventListener('click', e => {
+      e.preventDefault();
+      if (jobCurrentPage < totalPages) renderJobQuestions(jobCurrentPage + 1);
+    });
+    pagination.appendChild(nextLi);
+  }
+
+  // Initial render
+  renderJobQuestions(jobCurrentPage);
+</script>
+  <%- include('partials/footer') %>
+</body>
+</html>

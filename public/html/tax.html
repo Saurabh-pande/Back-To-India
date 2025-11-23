@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tax - Back To India</title>
+  <link rel="stylesheet" href="healthstyle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Trajan+Pro&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-logo">&nbsp;&nbsp;Back To India</div>
+
+    <div class="navbar-toggle" id="hamburger">
+      <i class="fa-solid fa-bars" style="color: white;"></i>
+    </div>
+       <div class="navbar-links" id="navbarLinks">
+  <a href="home.html">Home</a>
+
+  <div class="dropdown">
+    <a href="categories.html">Categories</a>
+    <div class="dropdown-content">
+      <a href="job.html">Jobs</a>
+      <a href="school.html">Schools</a>
+      <a href="housing.html">Housing</a>
+      <a href="tax.html">Tax</a>
+      <a href="housing.html">Housing</a>
+      <a href="health.html">Health Care</a>
+      <a href="map.html">Map</a>
+      <a href="hills.html">Hills</a>
+      <a href="education.html">Higher Education</a>
+    </div>
+  </div>
+  <a href="questions.html">Questions</a>
+    <a href="community.html">Community</a>
+  <a href="contact.html">Contact</a>
+</div>
+    </div>
+  </nav>
+
+
+  <!-- Header -->
+  <header class="header">
+    <div class="slideshow" style="background-image: url('https://images.unsplash.com/photo-1554224154-22dec7ec8818?auto=format&fit=crop&w=1600&q=80');"></div>
+    <div class="header-content">
+      <h1>Taxation in India</h1>
+      <p>Understand Indian tax laws, filing processes, and benefits for NRIs.</p>
+    </div>
+  </header>
+
+  <!-- Main Section -->
+  <section class="info-section">
+    <h2>Tax Services</h2>
+    <div class="grid-container">
+      <div class="card">
+        <h3>Income Tax</h3>
+        <p>Details on income tax slabs, exemptions, and filing deadlines in India.</p>
+      </div>
+      <div class="card">
+        <h3>GST (Goods & Services Tax)</h3>
+        <p>Learn about GST registration, rates, and compliance for businesses.</p>
+      </div>
+      <div class="card">
+        <h3>Tax Filing for NRIs</h3>
+        <p>Guidance on filing income tax returns, Double Tax Avoidance Agreements (DTAA), and documentation.</p>
+      </div>
+      <div class="card">
+        <h3>Tax Benefits & Deductions</h3>
+        <p>Explore deductions under sections like 80C, 80D, and other tax-saving investments.</p>
+      </div>
+      <div class="card">
+        <h3>Property Tax</h3>
+        <p>Information on property tax calculation and payment for homeowners and landlords.</p>
+      </div>
+      <div class="card">
+        <h3>Tax Consultancy</h3>
+        <p>Find certified tax consultants and services to assist with compliance and planning.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Types of Taxes -->
+  <section class="info-section" style="background-color:#f1f5f8;">
+    <h2>Types of Taxes in India</h2>
+    <div class="grid-container">
+      <div class="card">
+        <h3>Direct Taxes</h3>
+        <p>Taxes levied directly on income, profits, and capital gains.</p>
+      </div>
+      <div class="card">
+        <h3>Indirect Taxes</h3>
+        <p>Taxes on goods and services including GST, customs duties, and excise.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs Section -->
+  <section class="info-section" style="background-color:#f1f5f8;">
+    <h2>Frequently Asked Questions</h2>
+    <div class="grid-container">
+      <div class="card">
+        <h3>How do NRIs file income tax in India?</h3>
+        <p>NRIs can file returns online using their PAN card and comply with DTAA treaties.</p>
+      </div>
+      <div class="card">
+        <h3>What documents are needed for tax filing?</h3>
+        <p>PAN card, Aadhaar, bank statements, Form 16/16A, and investment proofs are commonly required.</p>
+      </div>
+      <div class="card">
+        <h3>Is GST applicable for small businesses?</h3>
+        <p>Businesses exceeding a turnover threshold must register for GST and comply accordingly.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 Back To India. All rights reserved.</p>
+  </footer>
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navbarLinks = document.getElementById('navbarLinks');
+
+    hamburger.addEventListener('click', () => {
+      navbarLinks.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>

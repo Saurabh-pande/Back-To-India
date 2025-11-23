@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Support - Back To India</title>
+
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="bg-light">
+
+  <%- include('partials/adminnavbar') %>
+
+  <div class="admin-container d-flex">
+  <!-- Sidebar -->
+  <nav class="container sidebar bg-dark text-light p-3" style="z-index: 1000;">
+      <ul class="nav flex-column">
+        <li class="nav-item mb-2">
+          <a href="/admin" class="nav-link active">
+            <i class="fa-solid fa-gauge"></i> Dashboard
+          </a>
+        </li>
+        <li class="nav-item mb-2"><a href="/admincommunity" class="nav-link"><i class="fa-solid fa-crown"></i> Master</a></li>
+        <li class="nav-item mb-2">
+          <a href="/adminmanage" class="nav-link">
+            <i class="fa-solid fa-users"></i> Users
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="/adminquestions" class="nav-link">
+            <i class="fa-solid fa-question"></i> Questions
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="/admincategories" class="nav-link">
+            <i class="fa-solid fa-tags"></i> Categories
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+  <a href="/updatecategory" class="nav-link active">
+    <i class="fa-solid fa-pen-to-square"></i> Update Category
+  </a>
+</li>
+        <li class="nav-item mb-2">
+          <a href="/addmentor" class="nav-link active">
+            <i class="fas fa-chalkboard-teacher"></i>   Add Mentor
+          </a>
+        </li>
+        <li class="nav-item mb-2 position-relative">
+  <a href="/adminfeedback" class="nav-link">
+  <i class="fa-solid fa-comments"></i> Feedback
+  
+</a>
+</li>
+          <li class="nav-item mb-2">
+          <a href="/cmscommunity" class="nav-link">
+            <i class="fa-solid fa-users-gear"></i> Community
+          </a>
+        </li>
+        <li class="nav-item mb-2 position-relative">
+  <a href="/adminmentor" id="mentorLink" class="nav-link">
+    <i class="fa-solid fa-handshake"></i> Mentor Requests
+    <% if (typeof requestsCount !== 'undefined' && requestsCount > 0) { %>
+      <span id="mentorBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="left: 90% !important;">
+        <%= requestsCount %>
+      </span>
+    <% } %>
+  </a>
+</li>
+        <li class="nav-item mb-2 position-relative">
+          <a href="/admincontact" class="nav-link ">
+            <i class="fa-solid fa-envelope"></i> Contact Requests
+            <% if (typeof unacceptedCount !== 'undefined' && unacceptedCount > 0) { %>
+              <span id="contactBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="left: 90% !important;">
+                <%= unacceptedCount %>
+              </span>
+            <% } %>
+          </a>
+        </li>
+         <!-- Support Menu with Badge -->
+        <li class="nav-item mb-2 position-relative">
+          <a href="/adminsupport" class="nav-link">
+            <i class="fa-solid fa-headset"></i> Support
+            <% if (supportCount > 0) { %>
+              <span id="supportBadge" class="position-absolute badge rounded-pill bg-danger badge-position" style="left: 82% !important; top: -21%;">
+                <%= supportCount %>
+              </span>
+            <% } %>
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="/cms" class="nav-link">
+            <i class="fa-solid fa-house"></i> Cms
+          </a>
+        </li>
+        <li class="nav-item mt-auto">
+          <a href="/adminlogout" class="nav-link">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow-1 p-4" style="margin-bottom:40px;">
+      <div class="support-header mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+  <!-- Title -->
+  <h1 class="mb-4 text-light support-title" style="font-size: x-large;">
+    <i class="bi bi-patch-question-fill"></i> 
+    <span style="color:#2563eb;">Support Message</span>
+  </h1>
+
+  <!-- Search Block -->
+  <div class="search-container flex-grow-1" style="min-width: 220px; max-width: 320px;">
+    <input
+      type="text"
+      id="liveSearch"
+      class="form-control"
+      placeholder="🔍 Search..."
+    />
+    <i
+      class="fa fa-search position-absolute"
+      style="top: 50%; right: 12px; transform: translateY(-50%); color: #888;"
+    ></i>
+  </div>
+</div>
+
+<style>
+/* ===== Support Header & Search ===== */
+.support-header {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.support-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.8rem;
+}
+
+.support-title i {
+  color: #2563eb;
+  font-size: 1.8rem;
+}
+
+.search-container {
+  position: relative;
+  flex-grow: 1;
+}
+
+.search-container input {
+  width: 100%;
+  padding-right: 35px;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .support-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-container {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .support-title {
+    font-size: 1.5rem;
+  }
+}
+
+/* ===== Responsive Styles for Support Page ===== */
+@media (max-width: 760px) {
+  /* Sidebar collapses under navbar */
+  .admin-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 25%;
+    order: 2;
+  }
+
+  main {
+    order: 1;
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Header adjustments */
+  .support-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .support-header h1 {
+    font-size: 1.4rem !important;
+    text-align: left;
+    width: 100%;
+  }
+
+  /* Search field full width */
+  .search-container {
+    width: 100%;
+  }
+
+  .search-container input {
+    width: 100%;
+    font-size: 0.95rem;
+  }
+
+  /* Table responsiveness */
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table.table {
+    width: 100%;
+    min-width: 700px; /* prevent layout break */
+  }
+
+  /* Pagination center alignment */
+  #supportPagination {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* Buttons inside table */
+  .btn {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.6rem;
+  }
+}
+
+@media (max-width: 576px) {
+  /* Reduce padding and font size */
+  main {
+    padding: 0.75rem;
+  }
+
+  .support-header {
+    gap: 0.5rem;
+  }
+
+  .support-header h1 {
+    font-size: 1.2rem !important;
+  }
+
+  /* Search icon spacing */
+  .search-container i {
+    right: 8px;
+  }
+
+  /* Table tweaks for mobile */
+  .table-wrapper {
+    padding: 0.5rem;
+  }
+
+  .table th, .table td {
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+}
+
+</style>
+
+      <div class="table-wrapper bg-white rounded shadow-sm p-3">
+        <table class="table table-hover text-center align-middle" id="supportTable">
+          <thead class="table-dark">
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Message</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (supportMessages.length === 0) { %>
+              <tr><td colspan="6" class="text-center text-danger">No support messages found</td></tr>
+            <% } %>
+            <% supportMessages.forEach(msg => { %>
+              <tr data-id="<%= msg.id %>">
+                <td><%= msg.id %></td>
+                <td><%= msg.name %></td>
+                <td><%= msg.email %></td>
+                <td><%= msg.message %></td>
+                <td class="status"><%= msg.status %></td>
+                <td>
+                  <% if (msg.status === 'Pending') { %>
+                    <button class="btn btn-success btn-sm accept-btn" data-id="<%= msg.id %>">Accept</button>
+                  <% } %>
+                  <button class="btn btn-danger btn-sm delete-btn" data-id="<%= msg.id %>">Delete</button>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+        <div id="supportPagination" class="d-flex justify-content-end mt-3"></div>
+    </main>
+  </div>
+<!-- Floating Message -->
+<div id="requestMessage" class="message" style="
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  z-index: 1055;
+  padding: 10px 20px;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 500;
+  display: none;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+"></div>
+
+
+  <script>
+     // ✅ Robust sidebar highlighting
+    document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+      const currentPath = window.location.pathname;
+      const linkPath = new URL(link.href).pathname;
+      if (linkPath === currentPath) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+    
+    const supportBadge = document.getElementById("supportBadge");
+const contactBadge = document.getElementById("contactBadge");
+
+async function refreshBadges() {
+  try {
+    // Support
+    if (supportBadge) {
+      const res = await fetch("/adminsupport/count");
+      const data = await res.json();
+      supportBadge.textContent = data.count || '';
+      supportBadge.style.display = data.count > 0 ? "inline" : "none";
+    }
+
+    // Contact
+    if (contactBadge) {
+      const res = await fetch("/admincontact/count");
+      const data = await res.json();
+      contactBadge.textContent = data.count || '';
+      contactBadge.style.display = data.count > 0 ? "inline" : "none";
+    }
+  } catch (err) {
+    console.error("Error fetching badges:", err);
+  }
+}
+
+refreshBadges();
+setInterval(refreshBadges, 10000);
+
+document.addEventListener("DOMContentLoaded", () => {
+  const table = document.getElementById("supportTable");
+  const tbody = table.querySelector("tbody");
+  const rowsPerPage = 15;
+  let currentPage = 1;
+
+  const paginationContainer = document.getElementById("supportPagination");
+  const searchInput = document.getElementById("liveSearch");
+  const supportBadge = document.getElementById("supportBadge");
+
+  // ===============================
+  // Get filtered rows based on search
+  // ===============================
+  function getFilteredRows() {
+    const query = searchInput?.value.toLowerCase() || "";
+    return Array.from(tbody.querySelectorAll("tr[data-id]")).filter(row => {
+      return Array.from(row.children).some(td =>
+        td.textContent.toLowerCase().includes(query)
+      );
+    });
+  }
+
+  // ===============================
+  // Render table with pagination
+  // ===============================
+  function renderTable() {
+    const filteredRows = getFilteredRows();
+    const totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+
+    // Hide all rows
+    Array.from(tbody.querySelectorAll("tr[data-id]")).forEach(r => r.style.display = "none");
+
+    // Show current page rows
+    const start = (currentPage - 1) * rowsPerPage;
+    const end = start + rowsPerPage;
+    filteredRows.slice(start, end).forEach(row => row.style.display = "");
+
+    // Refresh IDs for current page
+    refreshRowIds(filteredRows, start);
+
+    // Render pagination
+    renderPagination(totalPages);
+
+    // No results message
+    let noRow = document.getElementById("noSupportMsg");
+    if (!noRow) {
+      noRow = document.createElement("tr");
+      noRow.id = "noSupportMsg";
+      noRow.innerHTML = '<td colspan="6" class="text-center text-danger">No support messages found</td>';
+      tbody.appendChild(noRow);
+    }
+    noRow.style.display = filteredRows.length === 0 ? "" : "none";
+  }
+
+  // ===============================
+  // Render pagination (max 5 pages visible)
+  // ===============================
+  function renderPagination(totalPages) {
+    paginationContainer.innerHTML = "";
+    if (totalPages <= 1) return;
+
+    const ul = document.createElement("ul");
+    ul.className = "pagination justify-content-center";
+
+    const createLi = (text, disabled, pageNum) => {
+      const li = document.createElement("li");
+      li.className = `page-item ${disabled ? "disabled" : ""} ${currentPage === pageNum ? "active" : ""}`;
+      li.innerHTML = `<a class="page-link" href="#">${text}</a>`;
+      li.addEventListener("click", e => {
+        e.preventDefault();
+        if (!disabled && pageNum >= 1 && pageNum <= totalPages) {
+          currentPage = pageNum;
+          renderTable();
+        }
+      });
+      return li;
+    };
+
+    // Prev button
+    ul.appendChild(createLi("«", currentPage === 1, currentPage - 1));
+
+    // Max 5 pages
+    const maxVisible = 5;
+    let startPage = Math.max(currentPage - 2, 1);
+    let endPage = Math.min(startPage + maxVisible - 1, totalPages);
+    if (endPage - startPage < maxVisible - 1) startPage = Math.max(endPage - maxVisible + 1, 1);
+
+    for (let i = startPage; i <= endPage; i++) {
+      ul.appendChild(createLi(i, false, i));
+    }
+
+    // Next button
+    ul.appendChild(createLi("»", currentPage === totalPages, currentPage + 1));
+
+    paginationContainer.appendChild(ul);
+  }
+
+  // ===============================
+  // Refresh visible row IDs
+  // ===============================
+  function refreshRowIds(filteredRows, start) {
+    filteredRows.slice(start, start + rowsPerPage).forEach((row, index) => {
+      row.querySelector("td:first-child").textContent = start + index + 1;
+    });
+  }
+
+  // ===============================
+  // Live search
+  // ===============================
+  searchInput?.addEventListener("input", () => {
+    currentPage = 1;
+    renderTable();
+  });
+
+  // -------------------------
+  // Helper: Update badge by fetching live count
+  // -------------------------
+  async function refreshBadge() {
+    if (!supportBadge) return;
+    try {
+      const res = await fetch("/adminsupport/count");
+      const data = await res.json();
+      supportBadge.textContent = data.count || 0;
+      supportBadge.style.display = data.count > 0 ? "inline" : "none";
+    } catch (err) {
+      console.error("Error fetching support count:", err);
+    }
+  }
+
+  function showMessage(msg, type = "success", duration = 3000) {
+  const msgEl = document.getElementById("requestMessage") || createMessageDiv();
+  msgEl.innerText = msg;
+
+  // Set color based on type
+  let bgColor = "#28a745"; // success green
+  if (type === "danger" || type === "error") bgColor = "#dc3545"; // red
+  else if (type === "info") bgColor = "#17a2b8"; // blue
+  msgEl.style.backgroundColor = bgColor;
+
+  // Show message
+  msgEl.style.display = "block";
+  msgEl.style.opacity = "1";
+  msgEl.style.transform = "translateY(0)";
+
+  // Hide after duration
+  setTimeout(() => {
+    msgEl.style.opacity = "0";
+    msgEl.style.transform = "translateY(-20px)";
+    setTimeout(() => { msgEl.style.display = "none"; }, 300);
+  }, duration);
+}
+
+  
+  // -------------------------
+  // Accept button
+  // -------------------------
+  async function handleAccept(btn) {
+    const id = btn.dataset.id;
+    try {
+      const res = await fetch(`/adminsupport/accept/${id}`, { method: "POST" });
+      const data = await res.json();
+      if (data.success) {
+    const row = document.querySelector(`tr[data-id='${id}']`);
+    row.querySelector(".status").textContent = "Accepted";
+    btn.remove();
+    await refreshBadge(); // refresh live count
+    showMessage("Message accepted successfully", "success");
+} else {
+    showMessage(data.msg || "Failed to accept message", "danger");
+}
+    } catch (err) {
+      console.error(err);
+      alert("Error accepting message");
+    }
+  }
+
+  // -------------------------
+  // Delete button
+  // -------------------------
+  async function handleDelete(btn) {
+    if (!confirm("Are you sure you want to delete this message?")) return;
+    const id = btn.dataset.id;
+    try {
+      const res = await fetch(`/adminsupport/delete/${id}`, { method: "DELETE" });
+      const data = await res.json();
+      if (data.success) {
+    const row = document.querySelector(`tr[data-id='${id}']`);
+    if (row) row.remove();
+    await refreshBadge(); // refresh live count
+    renderTable(); // re-render table in case pagination changes
+    showMessage("Message deleted successfully", "danger");
+} else {
+    showMessage(data.msg || "Failed to delete message", "danger");
+}
+    } catch (err) {
+      console.error(err);
+      alert("Error deleting message");
+    }
+  }
+
+  // Attach event listeners to all buttons
+  function attachButtonListeners() {
+    document.querySelectorAll(".accept-btn").forEach(btn => {
+      btn.removeEventListener("click", btn._listener);
+      btn._listener = () => handleAccept(btn);
+      btn.addEventListener("click", btn._listener);
+    });
+    document.querySelectorAll(".delete-btn").forEach(btn => {
+      btn.removeEventListener("click", btn._listener);
+      btn._listener = () => handleDelete(btn);
+      btn.addEventListener("click", btn._listener);
+    });
+  }
+
+  // -------------------------
+  // Initial render
+  // -------------------------
+  renderTable();
+  attachButtonListeners();
+  refreshBadge();
+
+  // Auto-refresh badge every 10s
+  setInterval(refreshBadge, 10000);
+});
+
+
+</script>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

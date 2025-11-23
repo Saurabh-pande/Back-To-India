@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manage Questions - Back To India CMS</title>
+  <link rel="stylesheet" href="cms.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet" />
+    <!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Bootstrap JS (for dropdown functionality) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+
+ <nav class="navbar navbar-expand-lg navbar-dark" style="position: fixed; top: 0; left: 0; width: 100%; height: 56px; z-index: 1030; background-color: #212529; padding: 0 1rem; display: flex; align-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+  <div class="container-fluid" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+    <span class="navbar-brand fw-bold" style="font-weight: 700; font-size: 1.25rem; color: #fcd34d;">Back To India - Admin</span>
+
+    <div class="dropdown" style="position: relative;">
+      <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" style="color: #fcd34d; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 0.5rem;">
+        <i class="fa-solid fa-user-shield"></i> Admin
+      </a>
+      <ul class="dropdown-menu dropdown-menu-end" style="background-color: #343a40; border: none; min-width: 180px; box-shadow: 0 4px 12px rgba(0,0,0,0.25); padding: 0; margin-top: 10px;">
+        <li><a class="dropdown-item" href="profile.html" style="color: #cbd5e1; padding: 10px 16px; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem;"><i class="fa fa-user"></i> Profile</a></li>
+        <li><a class="dropdown-item" href="settings.html" style="color: #cbd5e1; padding: 10px 16px; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem;"><i class="fa fa-cog"></i> Settings</a></li>
+        <li><hr class="dropdown-divider" style="border-top: 1px solid #495057; margin: 0;" /></li>
+        <li><a class="dropdown-item" href="login.html" style="color: #cbd5e1; padding: 10px 16px; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem;"><i class="fa fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  <div class="admin-container">
+      <!-- Sidebar -->
+   <div class="sidebar" style=" margin-top: 40px; background-color: #212529; color: white; display: flex; flex-direction: column; padding: 1.5rem; height: calc(100vh - 40px); box-sizing: border-box;">
+  <aside class="sidebar">
+  <nav class="nav" style="font-size: xx-small; background-color: #212529;">
+    <a href="cms.html" class="nav-link" style="display: flex;"><i class="fas fa-home"></i> Home</a>
+    <a href="cmscategories.html" class="nav-link" style="display: flex;"><i class="fas fa-th-list"></i> Categories</a>
+    <a href="cmscommunity.html" class="nav-link" style="display: flex;"><i class="fas fa-users"></i> Community</a>
+    <a href="cmsquestions.html" class="nav-link active" style="display: flex;"><i class="fas fa-question-circle"></i> Questions</a>
+    <a href="cmscontact.html" class="nav-link" style="display: flex;"><i class="fas fa-envelope"></i> Contact</a>
+    <a href="admin.html" class="nav-link" style="display: flex;"><i class="fas fa-cog"></i> Admin Panel</a>
+    <div class="nav-item mt-auto">
+      <a href="login.html" class="nav-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </nav>
+</aside>
+</div>
+
+
+    <main class="main-content" style="flex-grow:1; margin-top: 60px; padding:2rem; background-color:#f7f9fc; overflow-y:auto;">
+      <div class="dashboard-header">
+        <h1>Manage Questions Section</h1>
+        <p>Edit and update Frequently Asked Questions (FAQs) shown on the site</p>
+      </div>
+
+      <form id="questionsCmsForm">
+
+        <!-- Question Item -->
+        <div class="category-item-edit">
+          <label>Question Title</label>
+          <input type="text" placeholder="How to relocate to India with kids?" />
+
+          <label>Icon (FontAwesome class)</label>
+          <input type="text" placeholder="fa-solid fa-school" />
+
+          <label>Answer / Description</label>
+          <textarea rows="4" placeholder="We are planning to move from the US with 2 school-going children. Looking for tips and school info."></textarea>
+
+          <label>Number of Answers</label>
+          <input type="number" placeholder="3" min="0" />
+
+          <label>View Count</label>
+          <input type="number" placeholder="120" min="0" />
+
+          <label>Category</label>
+          <input type="text" placeholder="Relocation, Kids, Schools" />
+
+          <label>Tags (comma separated)</label>
+          <input type="text" placeholder="relocate, kids, schools" />
+
+          <label>Date Posted</label>
+          <input type="date" />
+
+          <label>Status</label>
+          <select>
+            <option value="published" selected>Published</option>
+            <option value="draft">Draft</option>
+            <option value="archived">Archived</option>
+          </select>
+        </div>
+
+        <div class="category-item-edit">
+          <label>Question Title</label>
+          <input type="text" placeholder="What documents are needed to ship household items?" />
+
+          <label>Icon (FontAwesome class)</label>
+          <input type="text" placeholder="fa-solid fa-boxes-packing" />
+
+          <label>Answer / Description</label>
+          <textarea rows="4" placeholder="I'm returning after 7 years. What documents will customs ask for?"></textarea>
+
+          <label>Number of Answers</label>
+          <input type="number" placeholder="5" min="0" />
+
+          <label>View Count</label>
+          <input type="number" placeholder="89" min="0" />
+
+          <label>Category</label>
+          <input type="text" placeholder="Customs, Shipping, Documentation" />
+
+          <label>Tags (comma separated)</label>
+          <input type="text" placeholder="customs, shipping, documents" />
+
+          <label>Date Posted</label>
+          <input type="date" />
+
+          <label>Status</label>
+          <select>
+            <option value="published" selected>Published</option>
+            <option value="draft">Draft</option>
+            <option value="archived">Archived</option>
+          </select>
+        </div>
+
+        <!-- Add more question blocks as needed -->
+
+        <button class="btn">Save All Questions</button>
+      </form>
+    </main>
+  </div>
+</body>
+</html>

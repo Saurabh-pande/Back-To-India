@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Schools - Back To India</title>
+  <link rel="stylesheet" href="healthstyle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Trajan+Pro&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-logo">&nbsp;&nbsp;Back To India</div>
+
+    <div class="navbar-toggle" id="hamburger">
+      <i class="fa-solid fa-bars" style="color: white;"></i>
+    </div>
+       <div class="navbar-links" id="navbarLinks">
+  <a href="home.html">Home</a>
+
+  <div class="dropdown">
+    <a href="categories.html">Categories</a>
+    <div class="dropdown-content">
+      <a href="job.html">Jobs</a>
+      <a href="school.html">Schools</a>
+      <a href="housing.html">Housing</a>
+      <a href="tax.html">Tax</a>
+      <a href="housing.html">Housing</a>
+      <a href="health.html">Health Care</a>
+      <a href="map.html">Map</a>
+      <a href="hills.html">Hills</a>
+      <a href="education.html">Higher Education</a>
+    </div>
+  </div>
+  <a href="questions.html">Questions</a>
+    <a href="community.html">Community</a>
+  <a href="contact.html">Contact</a>
+</div>
+    </div>
+  </nav>
+
+
+  <!-- Header -->
+  <header class="header">
+    <div class="slideshow" style="background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1600&q=80');"></div>
+    <div class="header-content">
+      <h1>Schools in India</h1>
+      <p>Your guide to top schools, curricula, and admission tips in India.</p>
+    </div>
+  </header>
+
+  <!-- Main Section -->
+  <section class="info-section">
+    <h2>Popular School Boards</h2>
+    <div class="grid-container">
+      <div class="card">
+        <h3>CBSE</h3>
+        <p>The Central Board of Secondary Education is the most widespread board, known for its comprehensive curriculum.</p>
+      </div>
+      <div class="card">
+        <h3>ICSE</h3>
+        <p>Indian Certificate of Secondary Education emphasizes detailed study and strong English skills.</p>
+      </div>
+      <div class="card">
+        <h3>State Boards</h3>
+        <p>Each state has its own board with focus on local languages and culture alongside academics.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="info-section" style="background-color:#f1f5f8;">
+    <h2>Types of Schools</h2>
+    <div class="grid-container">
+      <div class="card">
+        <h3>Private Schools</h3>
+        <p>Often English-medium, these schools offer modern facilities and extracurricular activities.</p>
+      </div>
+      <div class="card">
+        <h3>Government Schools</h3>
+        <p>Publicly funded schools providing affordable education, especially in rural areas.</p>
+      </div>
+      <div class="card">
+        <h3>International Schools</h3>
+        <p>Offer international curricula like IB or Cambridge for globally mobile families.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="info-section">
+    <h2>Admission Tips</h2>
+    <div class="grid-container">
+      <div class="card">
+        <h3>Start Early</h3>
+        <p>Admission can be competitive. Begin the application process at least 6 months ahead.</p>
+      </div>
+      <div class="card">
+        <h3>Documentation</h3>
+        <p>Keep birth certificates, address proofs, and previous school records ready.</p>
+      </div>
+      <div class="card">
+        <h3>Visit Schools</h3>
+        <p>Attend open houses and meet teachers to understand the environment and facilities.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2025 Back To India. All rights reserved.</p>
+  </footer>
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navbarLinks = document.getElementById('navbarLinks');
+
+    hamburger.addEventListener('click', () => {
+      navbarLinks.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>

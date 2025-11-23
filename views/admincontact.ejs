@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin - Contact Messages</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <style>
+    .truncate-text {
+      display: -webkit-box;
+      display: box; /* fallback */
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      position: relative;
+      max-width: 300px;
+    }
+    .see-more {
+      color: #2563eb;
+      cursor: pointer;
+      font-size: 0.85rem;
+      margin-left: 5px;
+      white-space: nowrap;
+    }
+    @media (max-width: 760px) {
+  /* Sidebar collapses under navbar */
+  .sidebar {
+    width: 25%;
+    order: 2;
+  }
+}
+  </style>
+
+  <%- include('partials/adminnavbar') %>
+
+  <div class="admin-container d-flex">
+
+    <!-- Sidebar -->
+  <nav class="container sidebar bg-dark text-light p-3" style="z-index: 1000;">
+      <ul class="nav flex-column">
+        <li class="nav-item mb-2">
+          <a href="/admin" class="nav-link active">
+            <i class="fa-solid fa-gauge"></i> Dashboard
+          </a>
+        </li>
+        <li class="nav-item mb-2"><a href="/admincommunity" class="nav-link"><i class="fa-solid fa-crown"></i> Master</a></li>
+        <li class="nav-item mb-2">
+          <a href="/adminmanage" class="nav-link">
+            <i class="fa-solid fa-users"></i> Users
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="/adminquestions" class="nav-link">
+            <i class="fa-solid fa-question"></i> Questions
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="/admincategories" class="nav-link">
+            <i class="fa-solid fa-tags"></i> Categories
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+  <a href="/updatecategory" class="nav-link active">
+    <i class="fa-solid fa-pen-to-square"></i> Update Category
+  </a>
+</li>
+        <li class="nav-item mb-2">
+          <a href="/addmentor" class="nav-link active">
+            <i class="fas fa-chalkboard-teacher"></i>   Add Mentor
+          </a>
+        </li>
+        <li class="nav-item mb-2 position-relative">
+  <a href="/adminfeedback" class="nav-link <%= (typeof feedbackCount !== 'undefined' && feedbackCount > 0) ? 'active' : '' %>">
+  <i class="fa-solid fa-comments"></i> Feedback
+  <% if (typeof feedbackCount !== 'undefined' && feedbackCount > 0) { %>
+    <span id="feedbackBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="left: 90% !important;">
+      <%= feedbackCount %>
+    </span>
+  <% } %>
+</a>
+</li>
+
+          <li class="nav-item mb-2">
+          <a href="/cmscommunity" class="nav-link">
+            <i class="fa-solid fa-users-gear"></i> Community
+          </a>
+        </li>
+        <li class="nav-item mb-2 position-relative">
+  <a href="/adminmentor" id="mentorLink" class="nav-link">
+    <i class="fa-solid fa-handshake"></i> Mentor Requests
+    <% if (typeof requestsCount !== 'undefined' && requestsCount > 0) { %>
+      <span id="mentorBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="left: 90% !important;">
+        <%= requestsCount %>
+      </span>
+    <% } %>
+  </a>
+</li>
+        <li class="nav-item mb-2 position-relative">
+          <a href="/admincontact" class="nav-link ">
+            <i class="fa-solid fa-envelope"></i> Contact Requests
+            <% if (typeof unacceptedCount !== 'undefined' && unacceptedCount > 0) { %>
+              <span id="contactBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="left: 90% !important;">
+                <%= unacceptedCount %>
+              </span>
+            <% } %>
+          </a>
+        </li>
+         <!-- Support Menu with Badge -->
+        <li class="nav-item mb-2 position-relative">
+          <a href="/adminsupport" class="nav-link">
+            <i class="fa-solid fa-headset"></i> Support
+            <% if (supportCount > 0) { %>
+              <span id="supportBadge" class="position-absolute badge rounded-pill bg-danger badge-position" style="left: 82% !important; top: -21%;">
+                <%= supportCount %>
+              </span>
+            <% } %>
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="/cms" class="nav-link">
+            <i class="fa-solid fa-house"></i> Cms
+          </a>
+        </li>
+        <li class="nav-item mt-auto">
+          <a href="/adminlogout" class="nav-link">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow-1 p-4" style="margin-bottom: 20px;">
+      <div class="contact-header d-flex justify-content-between align-items-start flex-wrap mb-3">
+  <div class="contact-title mb-2 mb-lg-0">
+    <h1 class="mb-4 text-light" style="font-size: x-large;"> <i class="bi bi-envelope-fill"></i> <span style="color: #2563eb;">Contact Messages</span> </h1>
+  </div>
+
+  <!-- Live Search -->
+  <div class="contact-search position-relative" style="max-width: 320px; width: 100%;">
+    <input type="text" id="contactSearch" class="form-control" placeholder="🔍 Search messages...">
+    <i class="fa fa-search position-absolute" 
+       style="top: 50%; right: 12px; transform: translateY(-50%); color: #888;"></i>
+  </div>
+</div>
+
+<style>
+.contact-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Ensure search input grows correctly */
+.contact-search input {
+  width: 100%;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .contact-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .contact-title {
+    width: 100%;
+  }
+
+  .contact-search {
+    width: 100%;
+  }
+
+  .contact-search input {
+    width: 100%;
+    margin-top: 10px;
+  }
+}
+</style>
+<script>
+   // ✅ Robust sidebar highlighting
+    document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+      const currentPath = window.location.pathname;
+      const linkPath = new URL(link.href).pathname;
+      if (linkPath === currentPath) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+</script>
+
+
+      <div class="table-responsive bg-white rounded shadow-sm p-3">
+        <table class="table table-hover text-center align-middle" id="contactTable">
+          <thead class="table-dark">
+            <tr>
+              <th>#ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Mobile</th>
+              <th>Message</th>
+              <th>Created At</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+  <% if (!messages || messages.length === 0) { %>
+    <tr><td colspan="7" class="text-center text-danger">No messages found</td></tr>
+  <% } else { %>
+    <% const total = messages.length; %>
+    <% messages.forEach((msg, index) => { %>
+      <tr data-id="<%= msg.id %>" class="<%= msg.accepted ? 'table-success' : '' %>">
+        <td><%= total - index %></td> <!-- bottom-to-top numbering -->
+        <td><%= msg.name %></td>
+        <td><%= msg.email %></td>
+        <td><%= msg.mobile || '-' %></td>
+        <td>
+          <div class="desc-wrapper truncate-text"><%= msg.message %></div>
+          <span class="see-more" style="display:none;">See more</span>
+        </td>
+        <td><%= new Date(msg.created_at).toLocaleString() %></td>
+        <td>
+          <% if (!msg.accepted) { %>
+            <button class="btn btn-sm btn-success acceptBtn" title="Accept"><i class="bi bi-check2-circle"></i></button>
+          <% } %>
+          <button class="btn btn-sm btn-danger deleteBtn" title="Delete"><i class="bi bi-trash"></i></button>
+        </td>
+      </tr>
+    <% }) %>
+  <% } %>
+</tbody>
+        </table>
+      </div>
+      <div id="paginationContainer" class="mt-3"></div>
+    </main>
+  </div>
+<!-- Notification Styles -->
+<style>
+  #contactMessage {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 1055;
+    padding: 10px 20px;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: 500;
+    display: none;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  #contactMessage.show { display: block; opacity: 1; transform: translateX(0); }
+  #contactMessage.success { background-color: #28a745; }
+  #contactMessage.error { background-color: #dc3545; }
+  #contactMessage.info { background-color: #007bff; }
+</style>
+
+<div id="contactMessage"></div>
+
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const table = document.getElementById('contactTable');
+  const tbody = table.querySelector('tbody');
+  const rowsPerPage = 15; // rows per page
+  let currentPage = 1;
+
+  const paginationContainer = document.getElementById('paginationContainer');
+
+  function renderTable() {
+    const rows = Array.from(tbody.querySelectorAll('tr[data-id]'));
+    const totalPages = Math.ceil(rows.length / rowsPerPage);
+
+    // Show only rows for current page
+    rows.forEach((row, index) => {
+      row.style.display = (index >= (currentPage-1)*rowsPerPage && index < currentPage*rowsPerPage) ? '' : 'none';
+    });
+
+    renderPagination(totalPages);
+    refreshTableIds();
+  }
+
+  // ===============================
+  // Updated Pagination Logic
+  // ===============================
+  function renderPagination(totalPages) {
+    paginationContainer.innerHTML = '';
+    if (totalPages <= 1) return;
+
+    const ul = document.createElement('ul');
+    ul.className = 'pagination justify-content-end';
+
+    const createLi = (text, disabled, pageNum) => {
+      const li = document.createElement('li');
+      li.className = `page-item ${disabled ? 'disabled' : ''} ${currentPage === pageNum ? 'active' : ''}`;
+      li.innerHTML = `<a class="page-link" href="#">${text}</a>`;
+      li.addEventListener('click', e => {
+        e.preventDefault();
+        if (!disabled) {
+          currentPage = pageNum;
+          renderTable();
+        }
+      });
+      return li;
+    };
+
+    // Prev button
+    ul.appendChild(createLi('«', currentPage === 1, currentPage - 1));
+
+    // Max 5 visible pages
+    const maxVisible = 5;
+    let startPage = Math.max(currentPage - 2, 1);
+    let endPage = Math.min(startPage + maxVisible - 1, totalPages);
+    if (endPage - startPage < maxVisible - 1) startPage = Math.max(endPage - maxVisible + 1, 1);
+
+    for (let i = startPage; i <= endPage; i++) {
+      ul.appendChild(createLi(i, false, i));
+    }
+
+    // Next button
+    ul.appendChild(createLi('»', currentPage === totalPages, currentPage + 1));
+
+    paginationContainer.appendChild(ul);
+  }
+
+  // ===============================
+  // Refresh row IDs for current page
+  // ===============================
+  function refreshTableIds() {
+    const visibleRows = Array.from(tbody.querySelectorAll('tr[data-id]')).filter(r => r.style.display !== 'none');
+    visibleRows.forEach((row, index) => {
+      row.querySelector('td:first-child').textContent = (currentPage-1)*rowsPerPage + index + 1;
+    });
+  }
+
+  // Initial render
+  renderTable();
+});
+</script>
+
+  <script>
+    // ===============================
+// Live Search for Contact Messages
+// ===============================
+const contactSearch = document.getElementById('contactSearch');
+const contactTableBody = document.querySelector('#contactTable tbody');
+
+contactSearch?.addEventListener('input', () => {
+  const query = contactSearch.value.toLowerCase();
+  const rows = contactTableBody.querySelectorAll('tr[data-id]');
+  let visibleCount = 0;
+
+  rows.forEach(row => {
+    const name = row.cells[1].innerText.toLowerCase();
+    const email = row.cells[2].innerText.toLowerCase();
+    const mobile = row.cells[3].innerText.toLowerCase();
+    const message = row.cells[4].innerText.toLowerCase();
+
+    const matches =
+      name.includes(query) ||
+      email.includes(query) ||
+      mobile.includes(query) ||
+      message.includes(query);
+
+    row.style.display = matches ? '' : 'none';
+    if (matches) visibleCount++;
+  });
+
+  // "No results" row
+  let noRow = document.getElementById('noMessagesRow');
+  if (!noRow) {
+    noRow = document.createElement('tr');
+    noRow.id = 'noMessagesRow';
+    noRow.innerHTML = `<td colspan="7" class="text-center text-danger">No matching messages found</td>`;
+    contactTableBody.appendChild(noRow);
+  }
+  noRow.style.display = visibleCount === 0 ? '' : 'none';
+});
+
+  </script>
+  <script>
+  // ===============================
+  // See More / See Less for Message column
+  // ===============================
+  document.querySelectorAll('#contactTable tbody tr').forEach(row => {
+    const descWrapper = row.querySelector('.desc-wrapper');
+    const seeMoreBtn = row.querySelector('.see-more');
+
+    if (descWrapper && seeMoreBtn) {
+      const clone = descWrapper.cloneNode(true);
+      clone.style.cssText = "display:block; -webkit-line-clamp:unset; line-clamp:unset; -webkit-box-orient:unset; max-height:none; position:absolute; visibility:hidden;";
+      document.body.appendChild(clone);
+      const fullHeight = clone.scrollHeight;
+      document.body.removeChild(clone);
+
+      if (fullHeight > descWrapper.clientHeight) {
+        seeMoreBtn.style.display = "inline";
+        seeMoreBtn.addEventListener('click', () => {
+          const expanded = descWrapper.classList.toggle('expanded');
+          if (expanded) {
+            descWrapper.style.webkitLineClamp = "unset";
+            descWrapper.style.lineClamp = "unset";
+            seeMoreBtn.textContent = "See less";
+          } else {
+            descWrapper.style.webkitLineClamp = "2";
+            descWrapper.style.lineClamp = "2";
+            seeMoreBtn.textContent = "See more";
+          }
+        });
+      }
+    }
+  });
+
+ 
+  // ===============================
+  // Floating message function
+  // ===============================
+  function showContactMessage(msg, type='success', duration=3000){
+    const msgEl = document.getElementById('contactMessage');
+    msgEl.innerText = msg;
+    msgEl.className = `show ${type}`;
+    setTimeout(()=>{ msgEl.classList.remove('show'); }, duration);
+  }
+
+  // ===============================
+  // Delete contact message
+  // ===============================
+  document.querySelectorAll('.deleteBtn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const row = btn.closest('tr');
+      try {
+        const res = await fetch(`/admincontact/delete/${row.dataset.id}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (data.success) {
+          row.remove();
+          refreshTableIds();
+          updateContactBadge();
+          showContactMessage('Message deleted successfully', 'success');
+        } else showContactMessage('❌ Failed to delete message', 'error');
+      } catch (err) {
+        console.error(err);
+        showContactMessage('⚠️ Error deleting message', 'error');
+      }
+    });
+  });
+
+  // ===============================
+  // Accept contact message - moves row to bottom
+  // ===============================
+  document.querySelectorAll('.acceptBtn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const row = btn.closest('tr');
+      try {
+        const res = await fetch(`/admincontact/accept/${row.dataset.id}`, { method: 'POST' });
+        const data = await res.json();
+        if (data.success) {
+          row.classList.add('table-success'); // mark visually accepted
+          btn.remove(); // remove accept button
+
+          // Move the row to the bottom of the table
+          const tbody = row.closest('tbody');
+          tbody.appendChild(row);
+
+          refreshTableIds(); // update the numbering
+          updateContactBadge(); // update badge after accept
+          showContactMessage('Message accepted successfully', 'success');
+        } else showContactMessage('❌ Failed to accept message', 'error');
+      } catch (err) {
+        console.error(err);
+        showContactMessage('⚠️ Error accepting message', 'error');
+      }
+    });
+  });
+
+  // ===============================
+  // Update table IDs sequentially
+  // ===============================
+  function refreshTableIds() {
+    const rows = document.querySelectorAll('#contactTable tbody tr');
+    rows.forEach((row, index) => {
+      row.querySelector('td:first-child').textContent = index + 1;
+    });
+  }
+
+  // ===============================
+  // Mark messages as seen
+  // ===============================
+  const messageIds = Array.from(document.querySelectorAll('#contactTable tbody tr')).map(r => parseInt(r.dataset.id));
+  fetch('/admincontact/seen', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ currentMessageIds: messageIds })
+  });
+
+  // ===============================
+  // Badge auto-update
+  // ===============================
+  async function updateContactBadge() {
+    const badge = document.querySelector('#contactBadge');
+    try {
+      const res = await fetch('/admincontact/count');
+      const data = await res.json();
+      if (data.count > 0) {
+        if (badge) badge.textContent = data.count;
+        else {
+          // create badge if not exists
+          const contactLink = document.querySelector('a[href="/admincontact"]');
+          const span = document.createElement('span');
+          span.id = 'contactBadge';
+          span.className = 'position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger';
+          span.style.left = '90%';
+          span.textContent = data.count;
+          contactLink.appendChild(span);
+        }
+      } else if (badge) badge.remove();
+    } catch(err) {
+      console.error(err);
+    }
+  }
+  setInterval(updateContactBadge, 10000); // every 10s
+</script>
+
+</body>
+</html>

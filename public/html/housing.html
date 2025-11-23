@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Housing - Back To India</title>
+  <link rel="stylesheet" href="healthstyle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Trajan+Pro&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-logo">&nbsp;&nbsp;Back To India</div>
+
+    <div class="navbar-toggle" id="hamburger">
+      <i class="fa-solid fa-bars" style="color: white;"></i>
+    </div>
+       <div class="navbar-links" id="navbarLinks">
+  <a href="home.html">Home</a>
+
+  <div class="dropdown">
+    <a href="categories.html">Categories</a>
+    <div class="dropdown-content">
+      <a href="job.html">Jobs</a>
+      <a href="school.html">Schools</a>
+      <a href="housing.html">Housing</a>
+      <a href="tax.html">Tax</a>
+      <a href="housing.html">Housing</a>
+      <a href="health.html">Health Care</a>
+      <a href="map.html">Map</a>
+      <a href="hills.html">Hills</a>
+      <a href="education.html">Higher Education</a>
+    </div>
+  </div>
+  <a href="questions.html">Questions</a>
+    <a href="community.html">Community</a>
+  <a href="contact.html">Contact</a>
+</div>
+    </div>
+  </nav>
+
+
+  <!-- Header -->
+  <header class="header">
+    <div class="slideshow" style="background-image: url('villas-img-hns1.jpg');"></div>
+    <div class="header-content">
+      <h1>Housing in India</h1>
+      <p>Find apartments, rental tips, and buying guides to help you settle comfortably.</p>
+    </div>
+  </header>
+
+  <!-- Main Section -->
+  <section class="info-section">
+    <h2>Housing Options</h2>
+    <div class="grid-container">
+      <div class="card">
+        <h3>Apartments</h3>
+        <p>Modern flats in urban areas with amenities and security.</p>
+      </div>
+      <div class="card">
+        <h3>Independent Houses</h3>
+        <p>Standalone homes, often preferred for privacy and space.</p>
+      </div>
+      <div class="card">
+        <h3>PG & Hostels</h3>
+        <p>Affordable shared accommodations for students and young professionals.</p>
+      </div>
+      <div class="card">
+        <h3>Villas</h3>
+        <p>Luxury housing options with premium facilities in gated communities.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="info-section" style="background-color:#f1f5f8;">
+    <h2>Rental & Buying Tips</h2>
+    <div class="grid-container">
+      <div class="card">
+        <h3>Rental Agreements</h3>
+        <p>Understand your lease terms and legal rights as a tenant.</p>
+      </div>
+      <div class="card">
+        <h3>Price Negotiation</h3>
+        <p>Tips to negotiate rent and purchase prices effectively.</p>
+      </div>
+      <div class="card">
+        <h3>Localities</h3>
+        <p>Choose neighborhoods based on safety, amenities, and commute.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="info-section">
+    <h2>Utility Setup</h2>
+    <div class="grid-container">
+      <div class="card">
+        <h3>Electricity & Water</h3>
+        <p>How to set up essential utilities in your new home.</p>
+      </div>
+      <div class="card">
+        <h3>Internet & Cable</h3>
+        <p>Reliable service providers and installation guides.</p>
+      </div>
+      <div class="card">
+        <h3>Maintenance</h3>
+        <p>Regular upkeep and finding trustworthy help.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 Back To India. All rights reserved.</p>
+  </footer>
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navbarLinks = document.getElementById('navbarLinks');
+
+    hamburger.addEventListener('click', () => {
+      navbarLinks.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>

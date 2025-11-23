@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Help Center - Back To India</title>
+  <link rel="stylesheet" href="/css/helpcenterstyle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- Fonts & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Trajan+Pro&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<nav class=" navbar">
+  <div class="navbar-logo"><a href="/">Back To India</a></div>
+
+  <div class="navbar-toggle" id="hamburger">
+    <i class="fa-solid fa-bars"></i>
+  </div>
+
+  <div class="navbar-links" id="navbarLinks">
+    <a href="/">Home</a>
+
+    <div class="dropdown">
+      <a href="/categories">Categories</a>
+      <div class="dropdown-content">
+        <% if (categories && categories.length > 0) { %>
+          <% categories.forEach(cat => { %>
+            <a href="<%= cat.link_url %>"><%= cat.title %></a>
+          <% }) %>
+        <% } else { %>
+          <a href="#">No categories found</a>
+        <% } %>
+      </div>
+    </div>
+
+    <a href="/questions">Questions</a>
+    <a href="/community">Community</a>
+    <a href="/contact">Contact</a>
+
+    <div class="dropdown">
+      <a href="#" id="settingsLink">
+        <i class="fa-solid fa-gear"></i> Settings
+      </a>
+      <div class="dropdown-content" style="left: -53px; max-width: 150px !important;">
+        <a href="/profile"><i class="fa-solid fa-user"></i> My Profile</a>
+        <a href="/logout"><i class="fa-solid fa-right-to-bracket"></i> Logout</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<script>
+  // Toggle Navbar (Mobile)
+  const hamburger = document.getElementById("hamburger");
+  const navbarLinks = document.getElementById("navbarLinks");
+
+  hamburger.addEventListener("click", () => {
+    navbarLinks.classList.toggle("show");
+  });
+
+  // Settings Dropdown (Click)
+  const settingsLink = document.getElementById("settingsLink");
+  settingsLink.addEventListener("click", function(e) {
+    e.preventDefault();
+    document.querySelectorAll(".dropdown").forEach(dd => {
+      if (dd !== this.parentElement) dd.classList.remove("show");
+    });
+    this.parentElement.classList.toggle("show");
+  });
+
+  // Close dropdowns if clicked outside
+  window.addEventListener("click", function(e) {
+    if (!settingsLink.parentElement.contains(e.target) && !hamburger.contains(e.target)) {
+      settingsLink.parentElement.classList.remove("show");
+      navbarLinks.classList.remove("show");
+    }
+  });
+</script> 
+  <style>
+/* ===== Navbar ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.65);
+  padding: 12px 25px;
+  color: #fff;
+  position: absolute;
+  width: 100%;
+  top: 0;
+  z-index: 999;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.navbar-logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #cae3ab;
+}
+
+.navbar-logo:hover {
+  color: #facc15;
+  text-decoration: none;
+}
+
+/* ===== Navbar Links ===== */
+.navbar-links {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.navbar-links a {
+  color: #f9fafb;
+  text-decoration: none;
+  padding: 6px 0px;
+  border-radius: 6px;
+  transition: all 0.2s ease-in-out;
+}
+
+.navbar-links a:hover {
+  color: #facc15;
+}
+
+/* ===== Dropdown ===== */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #111827;
+  min-width: 180px;
+  border-radius: 6px;
+  padding: 8px 0;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+.dropdown-content a {
+  display: block;
+  padding: 10px 15px;
+  color: #f9fafb;
+}
+
+.dropdown-content a:hover {
+  background: #1f2937;
+  color: #facc15;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.dropdown.show .dropdown-content {
+  display: block;
+}
+
+/* ===== Hamburger (Mobile) ===== */
+.navbar-toggle {
+  display: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #facc15;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .navbar-links {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background: #111827;
+    flex-direction: column;
+    width: 220px;
+    display: none;
+    border-radius: 8px 0 0 8px;
+    padding: 15px;
+  }
+
+  .navbar-links.show {
+    display: flex;
+  }
+
+  .dropdown-content {
+    position: static;
+    box-shadow: none;
+    border-radius: 4px;
+    background: #111827;
+  }
+
+  .dropdown-content a {
+    padding: 8px 12px;
+  }
+
+  .navbar-toggle {
+    display: block;
+  }
+}
+</style>
+
+<section class="help-center-section" style="margin-top: 90px;">
+  <h2 class="category-heading">🆘 Help Center</h2>
+  
+  <div class="help-search">
+    <input type="text" placeholder="Search for help topics..." id="helpSearchInput" />
+    <button class="btn-2" onclick="alert('Search feature coming soon!')">Search</button>
+  </div>
+
+  <div class="faq-list">
+    <h3>Frequently Asked Questions</h3>
+    
+    <% if (faqs && faqs.length > 0) { %>
+      <% faqs.forEach(faq => { %>
+        <div class="faq-item">
+          <h4><%= faq.question %></h4>
+          <p><%= faq.answer %></p>
+        </div>
+      <% }) %>
+    <% } else { %>
+      <p>No FAQs found.</p>
+    <% } %>
+  </div>
+
+  <div class="help-contact">
+    <h3>Need more help?</h3>
+    <p>Contact our support team:</p>
+    <p><i class="fa-solid fa-envelope"></i> <%= contact_details.email %></p>
+    <p><i class="fa-solid fa-phone"></i> <%= contact_details.phone %></p>
+  </div>
+</section>
+
+
+<%- include('partials/footer') %>
+<style>
+ .feedback-section {
+  padding: 50px 20px;
+  background: #f9f9f9;
+  text-align: center;
+}
+
+.feedback-section h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.feedback-container {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-behavior: smooth;
+}
+
+.feedback-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.feedback-container::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.feedback-container::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.feedback-item {
+  flex: 0 0 300px;
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feedback-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.feedback-message {
+  font-style: italic;
+  font-size: 1rem;
+  color: #444;
+  margin-bottom: 15px;
+}
+
+.feedback-rating {
+  color: #f5b50a; /* gold star color */
+  margin-bottom: 10px;
+}
+
+.feedback-rating i {
+  margin-right: 2px;
+}
+
+.feedback-author {
+  font-weight: bold;
+  color: #222;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .feedback-item {
+    flex: 0 0 250px;
+  }
+}
+
+@media (max-width: 576px) {
+  .feedback-item {
+    flex: 0 0 200px;
+  }
+}
+
+</style>
+<script>
+  const helpSearchInput = document.getElementById("helpSearchInput");
+  const faqItems = document.querySelectorAll(".faq-item");
+
+  helpSearchInput.addEventListener("input", () => {
+    const filter = helpSearchInput.value.trim().toLowerCase();
+
+    faqItems.forEach(item => {
+      const question = item.querySelector("h4").textContent.toLowerCase();
+      const answer = item.querySelector("p").textContent.toLowerCase();
+
+      if (question.includes(filter) || answer.includes(filter)) {
+        item.style.display = "block";
+      } else {
+        item.style.display = "none";
+      }
+    });
+  });
+</script>
+
+<script>
+  const feedbackModal = document.getElementById("feedbackModal");
+  const feedbackBtn = document.getElementById("feedbackBtn"); // make sure you have a button with this ID
+  const closeBtn = feedbackModal.querySelector(".close-feedback");
+  const feedbackForm = document.getElementById("feedbackForm");
+
+  feedbackBtn.onclick = () => feedbackModal.style.display = "block";
+  closeBtn.onclick = () => feedbackModal.style.display = "none";
+  window.onclick = (e) => { if (e.target === feedbackModal) feedbackModal.style.display = "none"; }
+
+  feedbackForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("feedbackName").value.trim();
+    const email = document.getElementById("feedbackEmail").value.trim();
+    const message = document.getElementById("feedbackMessage").value.trim();
+
+    if (!name || !email || !message) {
+      alert("Please fill in all fields!");
+      return;
+    }
+
+    try {
+      const res = await fetch("/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message })
+      });
+
+      const data = await res.json();
+      if (data.success) {
+        alert(data.message);
+        feedbackForm.reset();
+        feedbackModal.style.display = "none";
+      } else {
+        alert("Error: " + data.error);
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Server error");
+    }
+  });
+</script>
+
+</body>
+</html>   

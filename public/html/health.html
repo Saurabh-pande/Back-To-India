@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Healthcare - Back To India</title>
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="healthstyle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Trajan+Pro&display=swap" rel="stylesheet">
+  
+</head>
+
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-logo">&nbsp;&nbsp;Back To India</div>
+
+    <div class="navbar-toggle" id="hamburger">
+      <i class="fa-solid fa-bars" style="color: white;"></i>
+    </div>
+       <div class="navbar-links" id="navbarLinks">
+  <a href="home.html">Home</a>
+
+  <div class="dropdown">
+    <a href="categories.html">Categories</a>
+    <div class="dropdown-content">
+      <a href="job.html">Jobs</a>
+      <a href="school.html">Schools</a>
+      <a href="housing.html">Housing</a>
+      <a href="tax.html">Tax</a>
+      <a href="housing.html">Housing</a>
+      <a href="health.html">Health Care</a>
+      <a href="map.html">Map</a>
+      <a href="hills.html">Hills</a>
+      <a href="education.html">Higher Education</a>
+    </div>
+  </div>
+  <a href="questions.html">Questions</a>
+    <a href="community.html">Community</a>
+  <a href="contact.html">Contact</a>
+</div>
+    </div>
+  </nav>
+
+
+  <!-- Header -->
+  <header class="header">
+    <div class="slideshow"></div>
+    <div class="header-content">
+      <h1>Healthcare in India</h1>
+      <p>Discover top hospitals, clinics, and insurance options as you plan your move.</p>
+    </div>
+  </header>
+
+  <!-- Main Section -->
+<section class="info-section">
+  <h2>Healthcare Services</h2>
+  <div class="grid-container">
+    <div class="card">
+      <h3>Top Hospitals</h3>
+      <p>Find NABH-accredited hospitals across India offering world-class medical care.</p>
+    </div>
+    <div class="card">
+      <h3>Health Insurance</h3>
+      <p>Compare leading health insurance providers and learn about NRI eligibility.</p>
+    </div>
+    <div class="card">
+      <h3>Emergency Services</h3>
+      <p>Emergency contact info and ambulance services in major Indian cities.</p>
+    </div>
+    <div class="card">
+      <h3>Telemedicine</h3>
+      <p>Access virtual consultations with doctors from anywhere using leading platforms.</p>
+    </div>
+    <div class="card">
+      <h3>Diagnostics</h3>
+      <p>Book blood tests, imaging scans, and health checkups at trusted labs.</p>
+    </div>
+    <div class="card">
+      <h3>Pharmacies</h3>
+      <p>Find 24x7 pharmacies and online medicine delivery services in India.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Types of Healthcare -->
+<section class="info-section" style="background-color:#f1f5f8;">
+  <h2>Types of Healthcare in India</h2>
+  <div class="grid-container">
+    <div class="card">
+      <h3>Public Healthcare</h3>
+      <p>Government-run hospitals and clinics offer free or low-cost services, especially in rural areas.</p>
+    </div>
+    <div class="card">
+      <h3>Private Healthcare</h3>
+      <p>Private hospitals provide faster access and specialized treatments, often preferred by NRIs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQs Section -->
+<section class="info-section" style="background-color:#f1f5f8;">
+  <h2>Frequently Asked Questions</h2>
+  <div class="grid-container">
+    <div class="card">
+      <h3>Do NRIs qualify for Indian health insurance?</h3>
+      <p>Yes, many insurers offer NRI-specific plans. Documentation and stay duration may be required.</p>
+    </div>
+    <div class="card">
+      <h3>Is healthcare affordable in India?</h3>
+      <p>Compared to western countries, healthcare is significantly more affordable, especially in the private sector.</p>
+    </div>
+    <div class="card">
+      <h3>Can I use Indian telemedicine apps from abroad?</h3>
+      <p>Yes, most apps allow overseas consultations, but prescriptions may be restricted by country law.</p>
+    </div>
+  </div>
+</section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 Back To India. All rights reserved.</p>
+  </footer>
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navbarLinks = document.getElementById('navbarLinks');
+
+    hamburger.addEventListener('click', () => {
+      navbarLinks.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>

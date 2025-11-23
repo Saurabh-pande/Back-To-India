@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Explore Now - Back To India</title>
+  <link rel="stylesheet" href="/css/explorestyle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Trajan+Pro&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-logo">&nbsp;&nbsp;Back To India</div>
+
+    <div class="navbar-toggle" id="hamburger">
+      <i class="fa-solid fa-bars" style="color: white;"></i>
+    </div>
+       <div class="navbar-links" id="navbarLinks">
+  <a href="/html/home.html">Home</a>
+
+  <div class="dropdown">
+    <a href="/html/categories.html">Categories</a>
+    <div class="dropdown-content">
+      <a href="/html/job.html">Jobs</a>
+      <a href="/html/school.html">Schools</a>
+      <a href="/html/housing.html">Housing</a>
+      <a href="/html/tax.html">Tax</a>
+      <a href="/html/housing.html">Housing</a>
+      <a href="/html/health.html">Health Care</a>
+      <a href="/html/map.html">Map</a>
+      <a href="/html/hills.html">Hills</a>
+      <a href="/html/education.html">Higher Education</a>
+    </div>
+  </div>
+  <a href="/html/questions.html">Questions</a>
+    <a href="/html/community.html">Community</a>
+  <a href="/html/contact.html">Contact</a>
+</div>
+    </div>
+  </nav>
+
+
+  <!-- Header -->
+  <header class="header">
+    <div class="overlay">
+      <h1>Explore Opportunities in India</h1>
+      <p>Jobs, Housing, Schools, Health & More</p>
+    </div>
+  </header>
+
+  <!-- Category Cards -->
+  <section class="explore-section">
+    <h2>Start Exploring</h2>
+    <div class="grid-container">
+
+      <div class="card">
+        <a href="/html/job.html">
+          <img src="WhatsApp Image 2025-07-28 at 12.13.32_2f0c5e83.jpg" alt="Jobs">
+          <p>Jobs</p>
+        </a>
+      </div>
+
+      <div class="card">
+        <a href="/html/housing.html">
+          <img src="housing.webp" alt="Housing">
+          <p>Housing</p>
+        </a>
+      </div>
+
+      <div class="card">
+        <a href="/html/school.html">
+          <img src="images.jpeg" alt="Schools">
+          <p>Schools</p>
+        </a>
+      </div>
+
+      <div class="card">
+        <a href="/html/health.html">
+          <img src="stethescope.jpeg" alt="Healthcare">
+          <p>Healthcare</p>
+        </a>
+      </div>
+
+      <div class="card">
+        <a href="/html/map.html">
+            <img src="1430100469-122_india1AD (1).jpg" alt="our map">
+            <p>Our Map</p>
+        </a>
+      </div>
+
+      <div class="card">
+        <a href="/html/hills.html">
+          <img src="photo-1750688650017-c3090567942f.avif" alt="hills">
+          <p>Hills</p>
+        </a>
+      </div>
+
+      <div class="card">
+        <a href="/html/education.html">
+          <img src="graduation.png" alt="Education">
+          <p>Higher Education</p>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 Back To India. All rights reserved.</p>
+  </footer>
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navbarLinks = document.getElementById('navbarLinks');
+
+    hamburger.addEventListener('click', () => {
+      navbarLinks.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>

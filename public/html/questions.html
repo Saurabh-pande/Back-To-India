@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Questions - Back To India</title>
+
+  <link rel="stylesheet" href="questionsstyle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+ <nav class="navbar">
+    <div class="navbar-logo">&nbsp;&nbsp;Back To India</div>
+
+    <div class="navbar-toggle" id="hamburger">
+      <i class="fa-solid fa-bars" style="color: white;"></i>
+    </div>
+       <div class="navbar-links" id="navbarLinks">
+  <a href="home.html">Home</a>
+
+  <div class="dropdown">
+    <a href="categories.html">Categories</a>
+    <div class="dropdown-content">
+      <a href="job.html">Jobs</a>
+      <a href="school.html">Schools</a>
+      <a href="housing.html">Housing</a>
+      <a href="tax.html">Tax</a>
+      <a href="housing.html">Housing</a>
+      <a href="map.html">Map</a>
+      <a href="hills.html">Hills</a>
+      <a href="education.html">Higher Education</a>
+    </div>
+  </div>
+  <a href="questions.html">Questions</a>
+    <a href="community.html">Community</a>
+  <a href="contact.html">Contact</a>
+</div>
+    </div>
+  </nav>
+
+  <!-- HEADER SECTION -->
+    <div class="head">
+    <h2 class="heading">🧠 Frequently &nbsp; Asked &nbsp; Questions</h2>
+  </div>
+
+<div class="ask-btn-wrapper">
+  <button id="postQuestionBtn" class="btn-2">Post Your Question</button>
+</div>
+  
+  <!-- FAQ SECTION -->
+   <div class="ask-question">
+      <h4>Have your own question?</h4>
+      <p>Let us know! Our community is here to help.</p>
+    </div>
+
+  <section class="top-questions-page">
+    <div class="top-bar">
+      <input type="text" id="searchInput" placeholder="🔍 Search questions..." onkeyup="searchQuestions()" />
+    </div>
+
+    <div class="questions-list">
+      <div class="question-card">
+        <h3><i class="fa-solid fa-school"></i> How to relocate to India with kids?</h3>
+        <p>We are planning to move from the US with 2 school-going children. Looking for tips and school info.<br>
+        <span>3 Answers / <i class="fa-regular fa-eye"></i> 120 views</span></p>
+      </div>
+
+      <div class="question-card">
+        <h3><i class="fa-solid fa-boxes-packing"></i> What documents are needed to ship household items?</h3>
+        <p>I'm returning after 7 years. What documents will customs ask for?<br>
+        <span>5 Answers / <i class="fa-regular fa-eye"></i> 89 views</span></p>
+      </div>
+
+      <div class="question-card">
+        <h3><i class="fa-solid fa-building-columns"></i> How to close my US bank accounts after moving?</h3>
+        <p>Can I close them from India or should I do it before leaving?<br>
+        <span>2 Answers / <i class="fa-regular fa-eye"></i> 76 views</span></p>
+      </div>
+
+      <div class="question-card">
+        <h3><i class="fa-solid fa-heart-pulse"></i> Which city is best to return with elderly parents?</h3>
+        <p>Looking for a peaceful and medical-friendly city.<br>
+        <span>4 Answers / <i class="fa-regular fa-eye"></i> 102 views</span></p>
+      </div>
+
+      <div class="question-card">
+        <h3><i class="fa-solid fa-shield-halved"></i> Do I need to pay tax in both countries after return?</h3>
+        <p>Worried about double taxation on NRI income.<br>
+        <span>6 Answers / <i class="fa-regular fa-eye"></i> 132 views</span></p>
+      </div>
+    </div>
+    
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-head">
+      <div class="social-media">
+        <h4>Connect</h4>
+        <a href="#" class="social-link instagram"><i class="fa-brands fa-instagram"></i> Instagram</a>
+        <a href="#" class="social-link facebook"><i class="fa-brands fa-facebook"></i> Facebook</a>
+        <a href="#" class="social-link youtube"><i class="fa-brands fa-youtube"></i> YouTube</a>
+        <a href="#" class="social-link twitter"><i class="fa-brands fa-twitter"></i> Twitter</a>
+      </div>
+      <div class="support">
+        <h4>Support</h4>
+        <a href="helpcenter.html">Help Center</a>
+        <a href="termservice.html">Terms of Service</a>
+        <a href="privacypolicy.html">Privacy Policy</a>
+      </div>
+      <div class="visit">
+        <h4>Visit Us</h4>
+        <p class="visit-text">
+          Back To India HQ<br />
+          New Delhi, India<br />
+          <span>Mon - Fri: 10am - 6pm</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="line"></div>
+    <p style="text-align:center;">&copy; 2025 Back To India. All rights reserved.</p>
+  </footer>
+
+  <!-- Post Question Modal -->
+<div id="postQuestionModal" class="post-question-modal">
+  <div class="post-question-modal-content">
+    <span class="close-post-question">&times;</span>
+    <h4>Post Your Question</h4>
+    <textarea placeholder="Write your question here..."></textarea>
+    <br />
+    <button class="submit-post-question">Submit</button>
+  </div>
+</div>
+
+
+   <script>
+    // Form submission alert
+    document.getElementById('questionForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const question = document.getElementById('userQuestionText').value.trim();
+
+      if (question.length === 0) {
+        alert('Please write your question before posting.');
+        return;
+      }
+
+      alert('✅ Your question has been posted!');
+      this.reset();
+    });
+
+    // Hamburger menu
+   const hamburger = document.getElementById('hamburger');
+const navbarLinks = document.getElementById('navbarLinks');
+
+hamburger.addEventListener('click', () => {
+  navbarLinks.classList.toggle('active');
+});
+
+
+    // Search Function
+    function searchQuestions() {
+      const input = document.getElementById("searchInput").value.toLowerCase();
+      const cards = document.querySelectorAll(".question-card");
+
+      cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        card.style.display = text.includes(input) ? "block" : "none";
+      });
+    }
+  </script>
+  <script>
+  const postQuestionModal = document.getElementById("postQuestionModal");
+const postQuestionBtn = document.getElementById("postQuestionBtn");
+const closePostQuestion = document.querySelector(".close-post-question");
+
+postQuestionBtn.onclick = () => {
+  postQuestionModal.style.display = "block";
+};
+closePostQuestion.onclick = () => {
+  postQuestionModal.style.display = "none";
+};
+window.onclick = (e) => {
+  if (e.target === postQuestionModal) {
+    postQuestionModal.style.display = "none";
+  }
+};
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const hamburger = document.getElementById("hamburger");
+    const navbarLinks = document.getElementById("navbarLinks");
+
+    hamburger.addEventListener("click", () => {
+      console.log("Hamburger clicked");
+      navbarLinks.classList.toggle("active");
+    });
+  });
+</script>
+
+</body>
+</html>

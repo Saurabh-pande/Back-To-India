@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us - Back To India</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Segoe+UI&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/contactstyle.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="navbar-logo">&nbsp;&nbsp;Back To India</div>
+
+    <div class="navbar-toggle" id="hamburger">
+      <i class="fa-solid fa-bars" style="color: white;"></i>
+    </div>
+       <div class="navbar-links" id="navbarLinks">
+  <a href="/html/home.html">Home</a>
+
+  <div class="dropdown">
+    <a href="/html/categories.html">Categories</a>
+    <div class="dropdown-content">
+      <a href="/html/job.html">Jobs</a>
+      <a href="/html/school.html">Schools</a>
+      <a href="/html/housing.html">Housing</a>
+      <a href="/html/tax.html">Tax</a>
+      <a href="/html/housing.html">Housing</a>
+      <a href="/html/health.html">Health Care</a>
+      <a href="/html/map.html">Map</a>
+      <a href="/html/hills.html">Hills</a>
+      <a href="/html/education.html">Higher Education</a>
+    </div>
+  </div>
+  <a href="/html/questions.html">Questions</a>
+    <a href="/html/community.html">Community</a>
+  <a href="/html/contact.html">Contact</a>
+</div>
+    </div>
+  </nav>
+
+  <div class="head">
+    <h2 class="heading">📞 Get &nbsp;in&nbsp;Touch</h2>
+  </div>
+
+  <header class="header-section">
+    <p>We’d love to hear from you! Whether you have questions or just want to say hello, our team is here to help.</p>
+  </header>
+
+  <section class="contact-section">
+    <h2>Contact Us</h2>
+    <p>Please fill out the form below or use our contact details to reach us.</p>
+
+    <div class="contact-content">
+      <form action="#" method="post" class="contact-form">
+        <input type="text" name="name" placeholder="Your Full Name" required />
+        <input type="email" name="email" placeholder="Your Email Address" required />
+        <textarea name="message" rows="6" placeholder="Write your message here..." required></textarea>
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+
+      <div class="contact-info">
+        <h3>Our Contact Details</h3>
+        <p><strong>Email:</strong> support@backtoindia.com</p>
+        <p><strong>Phone:</strong> +91 98765 43210</p>
+        <p><strong>Address:</strong> 123 India Street, New Delhi, India</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Google Map iframe -->
+  <div class="map-container">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224345.83920858838!2d77.06889953140523!3d28.527280657540095!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce2a4d259d0ff%3A0xd1ec3a17469b5a9e!2sNew%20Delhi%2C%20Delhi%2C%20India!5e0!3m2!1sen!2sus!4v1690786429691!5m2!1sen!2sus"
+      width="100%"
+      height="350"
+      style="border:0; border-radius:16px;"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Back To India Location Map"
+    ></iframe>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-head">
+      <div class="social-media">
+       <h4>Subscribe</h4>
+      <div>
+        <a href="#" class="social-link instagram">
+          <i class="fa-brands fa-instagram"></i>
+          <span>Instagram</span>
+        </a>
+      </div>
+      <div>
+        <a href="#" class="social-link facebook">
+          <i class="fa-brands fa-square-facebook"></i>
+          <span>Facebook</span>
+        </a>
+      </div>
+      <div>
+        <a href="#" class="social-link youtube">
+          <i class="fa-brands fa-square-youtube"></i>
+          <span>Youtube</span>
+        </a>
+      </div>
+      <div>
+        <a href="#" class="social-link twitter">
+          <i class="fa-brands fa-twitter"></i>
+          <span>Twitter</span>
+        </a>
+      </div>
+      </div>
+      <div class="support">
+        <h4>Support</h4>
+        <a href="/html/helpcenter.html">Help Center</a>
+        <a href="/html/termservice.html">Terms of Service</a>
+        <a href="/html/privacypolicy.html">Privacy Policy</a>
+      </div>
+      <div class="visit">
+        <h4>Visit Us</h4>
+        <p class="visit-text">
+          Back To India HQ<br />
+          New Delhi, India<br />
+          <span>Mon - Fri: 10am - 6pm</span>
+        </p>
+      </div>
+    </div>
+    <div class="line"></div>
+    <p style="text-align:center;">&copy; 2025 Back To India. All rights reserved.</p>
+  </footer>
+    <script>
+    const hamburger = document.getElementById('hamburger');
+    const navbarLinks = document.getElementById('navbarLinks');
+
+    hamburger.addEventListener('click', () => {
+      navbarLinks.classList.toggle('active');
+    });
+  </script>
+  <!-- FontAwesome CDN for social icons -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+</html>

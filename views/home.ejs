@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Back To India</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</head>
+
+<body>
+  <%- include('partials/navbar') %> 
+
+  <div class="main">
+    <div class="header">
+  <div class="slideshow">
+    <% if (heroImages && heroImages.length > 0) { %>
+      <% heroImages.forEach((img, index) => { %>
+        <div class="slide slide<%= index + 1 %>" style="background-image:url('<%= img.image_url %>');"></div>
+      <% }) %>
+    <% } %>
+  </div>
+
+  <div class="overlay"></div>
+
+  <div class="header-content">
+    <h1 class="main-topic">
+      <%= hero.main_heading || 'BACK TO INDIA' %>
+      <span class="typed-text" id="typedText"></span>
+      <span class="cursor">|</span>
+    </h1>
+    <p class="header-paragraph"><%= hero.subheading || 'Reconnect, Rebuild, Rediscover' %></p>
+    <a href="/explore"><button class="button">Explore Now</button></a>
+  </div>
+</div>
+<style>
+
+/* Swiper adjustments */
+.mySwiper {
+  padding-bottom: 40px;
+}
+.swiper-slide {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+  /* Header container */
+.header {
+  position: relative;
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Slideshow */
+.slideshow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  animation: fade 18s infinite;
+}
+
+.slide1 { animation-delay: 0s; }
+.slide2 { animation-delay: 6s; }
+.slide3 { animation-delay: 12s; }
+
+@keyframes fade {
+  0%, 35%, 100% { opacity: 0; }
+  5%, 30% { opacity: 1; }
+}
+
+/* Overlay for text readability */
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.35);
+  z-index: 1;
+}
+
+/* Content area */
+.header-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #f8f9fa;
+  max-width: 800px;
+  padding: 0 20px;
+  animation: fadeIn 1.5s ease-out;
+}
+
+.main-topic {
+  font-size: 3rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.typed-text {
+  color: #ffb74d;
+  font-weight: 500;
+}
+
+.cursor {
+  color: #ffb74d;
+  animation: blink 0.7s steps(1) infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.header-paragraph {
+  font-size: 1.2rem;
+  color: #e0e0e0;
+  margin-top: 15px;
+  line-height: 1.5;
+}
+
+/* Button */
+.button {
+  background-color: #607d8b; /* soft grey-blue */
+  color: #ffffff;
+  font-weight: 500;
+  border: none;
+  border-radius: 30px;
+  padding: 0.7rem 1.5rem;
+  margin-top: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.button:hover {
+  background-color: #455a64;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+/* Fade-in animation for content */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .main-topic { font-size: 2.5rem; }
+  .header-paragraph { font-size: 1.1rem; }
+}
+
+@media (max-width: 576px) {
+  .main-topic { font-size: 2rem; }
+  .header-paragraph { font-size: 1rem; }
+  .button { padding: 0.6rem 1.2rem; font-size: 0.95rem; }
+}
+
+
+</style>
+
+<!-- ===========================
+     🏷️ Top Categories Section
+=========================== -->
+<section class="category" id="categories">
+  <h2 class="category-heading">Top Categories</h2>
+
+  <div class="container swiper mySwiper">
+    <div class="swiper-wrapper" style="padding: 10px 0;">
+      <% if (categories && categories.length > 0) { %>
+        <% categories.forEach(cat => { %>
+          <div class="swiper-slide">
+            <a href="<%= cat.link_url || '#' %>" class="category-card text-center">
+              <img src="<%= cat.img_url %>" alt="<%= cat.title %>" class="img-fluid" />
+              <p><%= cat.title %></p>
+            </a>
+          </div>
+        <% }) %>
+      <% } else { %>
+        <p>No categories available</p>
+      <% } %>
+    </div>
+
+    <!-- Swiper Arrows -->
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+  </div>
+</section>
+
+
+<div class="question">
+  <div class="left">
+    <h3 class="question-title">❓ Have a Question?</h3>
+    <p class="question-text">We’re here to help you with answers, guidance, and support.</p>
+    <div class="link">
+      <a href="/questions"><button class="btn-2">Post Your Question</button></a>
+    </div>
+  </div>
+  <div class="right">
+    <div class=" multiple-questions">
+      <p><span>1000+</span><br />Questions</p>
+    </div>
+    <div class=" multiple-questions">
+      <p><span>1000+</span><br />Active Members</p>
+    </div>
+  </div>
+</div>
+
+<style>
+/* ===========================
+   QUESTION SECTION - CLASSY & MODERN
+=========================== */
+.question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #ffffff, #f9fafb);
+  color: #333;
+  padding: 50px 40px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  flex-wrap: wrap;
+  transition: all 0.3s ease;
+}
+
+.question:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
+}
+
+.question .left {
+  flex: 1;
+  min-width: 280px;
+}
+
+.question-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #222;
+  position: relative;
+}
+
+.question-title::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #607d8b, #455a64);
+  margin-top: 8px;
+}
+
+.question-text {
+  font-size: 1.15rem;
+  margin-bottom: 25px;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* Button */
+.link .btn-2 {
+  background: linear-gradient(90deg, #607d8b, #455a64);
+  color: #fff;
+  border: none;
+  padding: 0.8rem 1.8rem;
+  font-size: 1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+}
+
+.link .btn-2:hover {
+  background: linear-gradient(90deg, #455a64, #37474f);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* ===========================
+   RIGHT STATS SECTION
+=========================== */
+.question .right {
+  display: flex;
+  gap: 25px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.multiple-questions {
+  background:#f8f9fa;
+  padding: 28px 22px;
+  border-radius: 14px;
+  text-align: center;
+  flex: 1;
+  min-width: 150px;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 16px rgba(0,0,0,0.08);
+}
+
+.multiple-questions:hover {
+  background: #f1f5f9;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.multiple-questions span {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #607d8b;
+  margin-bottom: 6px;
+}
+
+.multiple-questions p {
+  font-size: 1rem;
+  color: #444;
+  line-height: 1.4;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 992px) {
+  .question {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 25px;
+  }
+
+  .question .right {
+    justify-content: center;
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 576px) {
+  .question-title {
+    font-size: 1.6rem;
+  }
+
+  .question-text {
+    font-size: 1rem;
+  }
+
+  .link .btn-2 {
+    padding: 0.65rem 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .multiple-questions {
+    padding: 20px 15px;
+  }
+
+  .multiple-questions span {
+    font-size: 1.6rem;
+  }
+}
+</style>
+
+
+<div class="top-questions" style="background: linear-gradient(135deg, #ffffff, #f9fafb) !important;">
+  <div class="right-bottom">
+    <h3>Top Questions</h3>
+    <div class="right-bottom-content">
+  <% if (topQuestions && topQuestions.length > 0) { %>
+    <% topQuestions.forEach(q => { %>
+      <div class="question-item">
+        <p>
+          <i class="fa-regular fa-star"></i>&nbsp;&nbsp;
+          <%= q.title %> <br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          <!-- Only Answers clickable -->
+          <a style="text-decoration: none;"  href="/questions/<%= q.id %>" class="text-primary">
+  <%= q.answer_count %> Answers
+</a>
+          <span><i class="fa-regular fa-eye"></i> <%= q.view_count %> views</span>
+        </p>
+      </div>
+    <% }) %>
+  <% } else { %>
+    <p>No questions available.</p>
+  <% } %>
+</div>
+  </div>
+
+  <div class="left-bottom">
+    <h3>Top Questions</h3>
+    <div class="questions">
+      <p><span>1000+</span>&nbsp; Questions analyzed <span>100+</span></p>
+    </div>
+    <div class="questions">
+      <p><span>1000+</span>&nbsp; Active Members</p>
+    </div>
+    <div class="community">
+      <div class="community-item">
+        <h4>Join the community</h4>
+        <p>Want to share community</p>
+        <a href="/joincommunity"><button>Join Now</button></a> 
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Answers Modal -->
+<div class="modal fade" id="answersModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="answersModalTitle">Answers</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="answersModalBody">
+        <p>Loading...</p>
+      </div>
+      <div class="modal-footer">
+        <form id="submitAnswerForm" class="w-100 d-flex flex-column">
+          <textarea id="answerText" class="form-control mb-2" placeholder="Write your answer..." required></textarea>
+          <button type="submit" class="btn btn-success w-100">Submit Answer</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  #answersModalBody {
+    max-height: 400px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+  }
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const answersModalTitle = document.getElementById("answersModalTitle");
+  const answersModalBody = document.getElementById("answersModalBody");
+  const submitAnswerForm = document.getElementById("submitAnswerForm");
+  const answerText = document.getElementById("answerText");
+  let currentQuestionId = null;
+
+  // Fetch and display answers for a question
+  async function fetchAnswers(questionId) {
+    answersModalBody.innerHTML = `
+      <div class="text-center my-3">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>`;
+    try {
+      const res = await fetch(`/questions/${questionId}/answers`);
+      const data = await res.json();
+      if (data.success && data.answers.length > 0) {
+        answersModalBody.innerHTML = data.answers
+          .map(a => `<p>• ${a.answer_text}</p>`).join('');
+      } else {
+        answersModalBody.innerHTML = "<p>No answers yet.</p>";
+      }
+    } catch (err) {
+      console.error(err);
+      answersModalBody.innerHTML = "<p>Error loading answers.</p>";
+    }
+  }
+
+  // Handle clicking on answer links
+  document.querySelectorAll(".answer-link").forEach(link => {
+    link.addEventListener("click", () => {
+      currentQuestionId = link.dataset.id;
+      answersModalTitle.textContent = link.dataset.title || "Answers";
+      answersModalTitle.dataset.questionId = currentQuestionId;
+      answerText.value = "";
+      fetchAnswers(currentQuestionId);
+    });
+  });
+
+  // Handle submitting a new answer
+  submitAnswerForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const text = answerText.value.trim();
+    if (!text) return alert("Answer cannot be empty!");
+
+    try {
+      const res = await fetch(`/questions/${currentQuestionId}/answers`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ answer_text: text })
+      });
+
+      const data = await res.json();
+      if (data.success) {
+        answerText.value = "";
+        fetchAnswers(currentQuestionId);
+
+        // Update answer count on the question link
+        const link = document.querySelector(`.answer-link[data-id="${currentQuestionId}"]`);
+        if (link) {
+          let currentCount = parseInt(link.textContent) || 0;
+          link.textContent = `${currentCount + 1} Answers`;
+        }
+      } else {
+        alert("Failed to submit answer: " + (data.message || ""));
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Server error submitting answer.");
+    }
+  });
+});
+</script>
+
+  <div class="checklist-section" style="max-width: 90%; padding: 3rem 4rem 4rem !important  ;">
+    <h2 class="container section-title">🧳 Checklist to Return to India</h2> 
+    <p class="container section-subtitle">Make your transition smooth and stress-free</p>
+    <div class="checklist-grid">
+      <div class="container check-item">
+        <i class="fa-solid fa-passport"></i>
+        <h4>Visa & Documents</h4>
+        <p>Ensure passports, OCI cards, and ID proofs are updated.</p>
+      </div>
+      <div class="check-item">
+        <i class="fa-solid fa-boxes-packing"></i>
+        <h4>Shipping & Packing</h4>
+        <p>Coordinate movers, customs documents, and shipment dates.</p>
+      </div>
+      <div class="check-item">
+        <i class="fa-solid fa-building-columns"></i>
+        <h4>Banking</h4>
+        <p>Set up NRE/NRO accounts and update tax details.</p>
+      </div>
+      <div class="check-item">
+        <i class="fa-solid fa-house-user"></i>
+        <h4>Home Setup</h4>
+        <p>Rent/buy property and activate utilities in advance.</p>
+      </div>
+      <div class="check-item">
+        <i class="fa-solid fa-stethoscope"></i>
+        <h4>Healthcare</h4>
+        <p>Research hospitals and carry health records with you.</p>
+      </div>
+      <div class="check-item">
+        <i class="fa-solid fa-school"></i>
+        <h4>Schooling</h4>
+        <p>Apply for admissions and prepare educational documents.</p>
+      </div>
+    </div>
+  </div>
+  <style>
+    
+/* GRID LAYOUT */
+.checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.check-item {
+  padding: 30px 20px;
+  border-radius: 14px;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 1px solid #f1f5f9;
+}
+
+.check-item:hover {
+  transform: translateY(-5px);
+}
+
+/* ICON STYLE */
+.check-item i {
+  font-size: 2.3rem;
+  margin-bottom: 18px;
+  transition: color 0.3s ease;
+}
+
+
+.check-item h4 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.check-item p {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 1.7rem;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+  }
+
+  .check-item {
+    padding: 25px 18px;
+  }
+}
+  </style>
+
+<!-- Feedback Section on Homepage -->
+<section class="feedback-section" >
+  <h2>💬 What People Say</h2>
+
+  <div class="container swiper feedback-swiper">
+    <div class="container swiper-wrapper" style="padding: 20px !important;">
+      <% if (feedbacks && feedbacks.length > 0) { %>
+        <% feedbacks.slice(0, 10).forEach(fb => { %>
+          <div class=" swiper-slide feedback-item">
+
+            <!-- Header with Avatar -->
+            <div class=" feedback-header">
+              
+
+              <div class="container feedback-user">
+                <h4><%= fb.user_name %></h4>
+                <p><%= fb.user_email %></p>
+              </div>
+            </div>
+
+            <!-- Feedback Message -->
+            <p class="feedback-message">"<%= fb.feedback_text %>"</p>
+
+            <!-- Star Rating -->
+            <div class="feedback-rating">
+              <% for(let i=1; i<=5; i++) { %>
+                <% if(i <= fb.rating) { %>
+                  <i class="fa-solid fa-star"></i>
+                <% } else { %>
+                  <i class="fa-regular fa-star"></i>
+                <% } %>
+              <% } %>
+            </div>
+          </div>
+        <% }) %>
+      <% } else { %>
+        <p>No feedback yet.</p>
+      <% } %>
+    </div>
+
+    <!-- Swiper Buttons -->
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+  </div>
+
+  <!-- See More Button -->
+  <div class="see-more-container">
+    <a href="/feedback" class="btn btn-primary">See More...</a>
+  </div>
+</section>
+<style>
+  
+/* ===========================
+   FEEDBACK SECTION - COLORFUL
+=========================== */
+.feedback-section {
+  padding: 70px 35px;
+  background: #f3f7fa;
+  text-align: center;
+  color: #333;
+  border-radius: 12px;
+}
+
+.feedback-section h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+  color: #1f2937; /* dark slate */
+  letter-spacing: 1px;
+}
+
+/* Swiper Container */
+.feedback-swiper {
+  padding-bottom: 50px;
+}
+
+/* Feedback Card */
+.feedback-item {
+  background: linear-gradient(135deg, #ffffff, #f0f4f8);
+  border-radius: 18px;
+  padding: 25px 20px;
+  max-width: 380px;
+  margin: auto;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  color: #1f2937;
+}
+
+.feedback-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+}
+
+/* Header with Avatar */
+.feedback-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.feedback-avatar {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 14px;
+  border: 2px solid #ff6b6b; /* coral accent */
+  background: #fff3f3;
+}
+
+.feedback-user h4 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.feedback-user p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+/* Feedback Message */
+.feedback-message {
+  font-style: italic;
+  font-size: 1rem;
+  margin: 15px 0 20px;
+  line-height: 1.6;
+  color: #374151;
+}
+
+/* Star Rating */
+.feedback-rating {
+  color: #facc15; /* gold */
+}
+
+.feedback-rating i {
+  margin: 0 2px;
+  font-size: 1.2rem;
+  color: #f59e0b; /* amber for filled stars */
+}
+
+/* Swiper Buttons */
+.swiper-button-next,
+.swiper-button-prev {
+  color: #3b82f6; /* blue accent */
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+/* See More Button */
+.see-more-container {
+  margin-top: 25px;
+}
+
+.see-more-container .btn {
+  background: linear-gradient(90deg, #607d8b, #455a64);
+  color: #fff;
+  border: none;
+  padding: 0.8rem 1.8rem;
+  font-size: 1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+}
+
+.see-more-container .btn:hover {
+  background: linear-gradient(90deg, #455a64, #37474f);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .feedback-section {
+    padding: 50px 15px;
+  }
+
+  .feedback-item {
+    max-width: 95%;
+    padding: 20px 15px;
+  }
+
+  .feedback-section h2 {
+    font-size: 1.6rem;
+  }
+}
+</style>
+
+<!-- Swiper CSS -->
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"
+/>
+
+
+   <%- include('partials/footer') %>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // ===== Categories Swiper =====
+  const categoriesSwiper = new Swiper(".mySwiper", {
+    slidesPerView: 3,
+    spaceBetween: 20,
+    loop: true,
+    speed: 600,
+    autoplay: {
+      delay: 2500,
+      disableOnInteraction: false,
+    },
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
+    breakpoints: {
+      0: { slidesPerView: 1, spaceBetween: 10 },
+      576: { slidesPerView: 2, spaceBetween: 15 },
+      768: { slidesPerView: 3, spaceBetween: 20 },
+      992: { slidesPerView: 4, spaceBetween: 25 },
+      1200: { slidesPerView: 5, spaceBetween: 30 },
+    },
+  });
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  // ===== Feedback Swiper =====
+  const feedbackSwiper = new Swiper(".feedback-swiper", {
+    slidesPerView: 3,
+    spaceBetween: 20,
+    loop: true,
+    loopFillGroupWithBlank: true,
+    speed: 600,
+    autoplay: {
+      delay: 3000,
+      disableOnInteraction: false,
+    },
+    navigation: {
+      nextEl: ".feedback-section .swiper-button-next",
+      prevEl: ".feedback-section .swiper-button-prev",
+    },
+    breakpoints: {
+      0: { slidesPerView: 1, spaceBetween: 10 },
+      576: { slidesPerView: 1, spaceBetween: 15 },
+      768: { slidesPerView: 2, spaceBetween: 20 },
+      992: { slidesPerView: 3, spaceBetween: 25 },
+      1200: { slidesPerView: 4, spaceBetween: 30 },
+    },
+  });
+});
+</script>
+
+  <!-- Scripts -->
+   <script>
+    const typedWords = <%- JSON.stringify(hero.typed_words ? hero.typed_words.split(',') : ['India','Bharat','Hindustan']) %>;
+    let wordIndex = 0;
+    let charIndex = 0;
+    const typedText = document.getElementById("typedText");
+    const typingSpeed = 120;
+    const erasingSpeed = 80;
+    const delayBetweenWords = 1200;
+
+    function type() {
+      if (charIndex < typedWords[wordIndex].length) {
+        typedText.textContent += typedWords[wordIndex].charAt(charIndex);
+        charIndex++;
+        setTimeout(type, typingSpeed);
+      } else {
+        setTimeout(erase, delayBetweenWords);
+      }
+    }
+
+    function erase() {
+      if (charIndex > 0) {
+        typedText.textContent = typedWords[wordIndex].substring(0, charIndex - 1);
+        charIndex--;
+        setTimeout(erase, erasingSpeed);
+      } else {
+        wordIndex = (wordIndex + 1) % typedWords.length;
+        setTimeout(type, 500);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typedWords.length) setTimeout(type, 500);
+    });
+  </script>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+
+  <script>
+    const hamburger = document.getElementById("hamburger");
+    const navbarLinks = document.getElementById("navbarLinks");
+    hamburger.addEventListener("click", () => {
+      navbarLinks.classList.toggle("active");
+    });
+
+    document.querySelector(".nav-home").addEventListener("click", function (e) {
+      if (
+        window.location.pathname === "/" ||
+        window.location.pathname.includes("home")
+      ) {
+        e.preventDefault(); // don't reload if already on Home
+      }
+    });
+  </script>
+  <script>
+  const toggleThemeBtn = document.getElementById("toggleTheme");
+
+  toggleThemeBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    document.body.classList.toggle("dark-theme");
+
+    // Save theme preference in localStorage
+    if (document.body.classList.contains("dark-theme")) {
+      localStorage.setItem("theme", "dark");
+    } else {
+      localStorage.setItem("theme", "light");
+    }
+  });
+
+  // Apply saved theme on load
+  window.addEventListener("DOMContentLoaded", () => {
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark") {
+      document.body.classList.add("dark-theme");
+    }
+  });
+</script>
+
+</body>
+</html>

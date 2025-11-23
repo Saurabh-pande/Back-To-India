@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= pageTitle || "Mentorship - Back To India" %></title>
+  <link rel="stylesheet" href="/css/joinstyle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Trajan+Pro&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" />
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- Fonts & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Trajan+Pro&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Trajan Pro', serif; background:#f9fafb; margin:0; padding:0; }
+
+    .forum-header {
+  min-height: 50vh;
+  background-image: url('<%= headerImage || "/images/mentorship.webp" %>');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  text-align: center;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+    
+    header.forum-header h2 { margin:0; font-size:2.5rem; }
+    header.forum-header p { margin-top:10px; opacity:0.9; font-size:1.1rem; }
+
+    .forum-section { display:flex; flex-wrap:wrap; justify-content:center; gap:30px; padding:40px 20px; }
+    .forum-posts { flex:1 1 600px; max-width:800px; }
+    .post-form { flex:1 1 350px; max-width:400px;     height: fit-content;
+ background:#fff; padding:25px; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,0.08); }
+
+    .post-card { background:#fff; border-radius:12px; padding:20px; margin-bottom:20px; box-shadow:0 4px 15px rgba(0,0,0,0.05); transition:0.3s; }
+    .post-card:hover { transform:translateY(-3px); box-shadow:0 8px 25px rgba(0,0,0,0.12); }
+    .post-card h4 { margin:0 0 10px; font-size:1.4rem; color:#1f2937; }
+    .post-card p, .post-card li { font-size:1rem; line-height:1.6; margin-bottom:12px; color:#374151; }
+    .post-card ul { padding-left:20px; }
+
+    .post-form h3 { margin-top:0; margin-bottom:20px; font-size:1.3rem; text-align:center; }
+
+    input, textarea { width:100%; padding:12px; margin-bottom:15px; border:1px solid #d1d5db; border-radius:8px; font-size:1rem; }
+    button[type="submit"] { background:#4f46e5; color:#fff; border:none; padding:12px; border-radius:8px; cursor:pointer; font-size:1rem; transition:0.3s; width:100%; }
+    button[type="submit"]:hover { background:#3730a3; }
+
+    .success-msg { background:#d1fae5; color:#065f46; padding:15px 20px; border-radius:10px; text-align:center; margin-bottom:20px; display:none; }
+    .mentor-card { background:#fff; border-radius:12px; padding:15px; margin-bottom:15px; box-shadow:0 4px 12px rgba(0,0,0,0.08); transition:0.3s; overflow-wrap: break-word; }
+    .mentor-card:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,0,0,0.12); }
+    .mentor-card h4 { margin:0 0 5px; font-size:1.2rem; color:#1f2937; }
+    .mentor-card p { margin:0; font-size:0.95rem; color:#4b5563; }
+    
+    @media(max-width:900px) { 
+      .forum-section { flex-direction:column; align-items:center; } 
+      .forum-posts,.post-form { max-width:100%; } 
+    }
+    
+  </style>
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <!-- Page Header -->
+<header class="forum-header">
+  <h2><%= pageHeader || "Mentorship Program" %></h2>
+  <p><%= pageDescription || "Get guidance from experienced returnees to ease your transition back to India." %></p>
+</header>
+
+<section class="global-info" style="background:#f3f4f6; padding:20px; text-align:center; margin:20px auto; border-radius:12px; max-width:900px;">
+  <h3 style="font-size:1.8rem; margin-bottom:15px; color:#111827;">
+    <%= typeof globalTitle !== 'undefined' ? globalTitle : 'Mentorship & Guidance' %>
+  </h3>
+  <p style="font-size:1rem; color:#4b5563; line-height:1.6; margin-bottom:10px;">
+    <%= typeof globalContent !== 'undefined' ? globalContent : 'Connect with experienced mentors who can help you navigate your relocation journey, offer career advice, and support your personal growth as you settle back in India.' %>
+  </p>
+  <p style="font-size:0.95rem; color:#6b7280;">
+    <%= typeof globalSubContent !== 'undefined' ? globalSubContent : 'Find mentors by industry, location, or interest — and start meaningful conversations that can shape your path forward.' %>
+  </p>
+</section>
+
+<!-- Mentorship Section -->
+<section class="forum-section">
+
+  <!-- Informational Posts -->
+  <div class="forum-posts">
+    <div class="post-card">
+      <h4><%= posts?.[0]?.title || "Why Mentorship Matters" %></h4>
+      <p><%= posts?.[0]?.content || "Mentors provide valuable advice on settling in, navigating local systems, and career planning after your return." %></p>
+    </div>
+
+    <!-- Meet Our Mentors -->
+    <div class="post-card">
+      <h4>Meet Our Mentors</h4>
+      <% if(mentors && mentors.length > 0) { %>
+        <% mentors.forEach(mentor => { %>
+          <div class="mentor-card">
+            <h4><%= mentor.name %> (<%= mentor.city %>)</h4>
+            <p><strong>Expertise:</strong> <%= mentor.expertise %></p>
+            <p><%= mentor.bio %></p>
+          </div>
+        <% }) %>
+      <% } else { %>
+        <p>No mentors available at the moment.</p>
+      <% } %>
+    </div>
+  </div>
+
+    <div class="post-form">
+  <h3>Request a Mentor</h3>
+
+  <% if (user && user.username && user.email) { %>
+    <div class="success-msg" id="successMsg">✅ Mentorship request submitted successfully!</div>
+    <form id="mentorshipForm">
+      <input type="hidden" id="community_id" value="<%= communityId %>" />
+      <input type="hidden" id="requester_name" value="<%= user.username %>" />
+      <input type="hidden" id="requester_email" value="<%= user.email %>" />
+
+      <input type="text" id="city" placeholder="City you are moving to" required />
+      <textarea id="needs" placeholder="Tell us about your mentorship needs" required></textarea>
+      <input type="text" id="mobile" placeholder="Enter Contact Number" required />
+      <button type="submit">Request Mentor</button>
+    </form>
+  <% } else { %>
+    <div style="text-align:center; padding:20px;">
+      <p style="color:#6b7280;">You must be logged in to request a mentor.</p>
+      <a href="/login" class="btn btn-primary mt-2">Login to Continue</a>
+    </div>
+  <% } %>
+</div>
+  </section>
+
+
+<%- include('partials/footer') %>
+<style>
+ .feedback-section {
+  padding: 50px 20px;
+  background: #f9f9f9;
+  text-align: center;
+}
+
+.feedback-section h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.feedback-container {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-behavior: smooth;
+}
+
+.feedback-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.feedback-container::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.feedback-container::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.feedback-item {
+  flex: 0 0 300px;
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feedback-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.feedback-message {
+  font-style: italic;
+  font-size: 1rem;
+  color: #444;
+  margin-bottom: 15px;
+}
+
+.feedback-rating {
+  color: #f5b50a; /* gold star color */
+  margin-bottom: 10px;
+}
+
+.feedback-rating i {
+  margin-right: 2px;
+}
+
+.feedback-author {
+  font-weight: bold;
+  color: #222;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .feedback-item {
+    flex: 0 0 250px;
+  }
+}
+
+@media (max-width: 576px) {
+  .feedback-item {
+    flex: 0 0 200px;
+  }
+}
+
+</style>
+<script>
+  const feedbackModal = document.getElementById("feedbackModal");
+  const feedbackBtn = document.getElementById("feedbackBtn"); // make sure you have a button with this ID
+  const closeBtn = feedbackModal.querySelector(".close-feedback");
+  const feedbackForm = document.getElementById("feedbackForm");
+
+  feedbackBtn.onclick = () => feedbackModal.style.display = "block";
+  closeBtn.onclick = () => feedbackModal.style.display = "none";
+  window.onclick = (e) => { if (e.target === feedbackModal) feedbackModal.style.display = "none"; }
+
+  feedbackForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("feedbackName").value.trim();
+    const email = document.getElementById("feedbackEmail").value.trim();
+    const message = document.getElementById("feedbackMessage").value.trim();
+
+    if (!name || !email || !message) {
+      alert("Please fill in all fields!");
+      return;
+    }
+
+    try {
+      const res = await fetch("/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message })
+      });
+
+      const data = await res.json();
+      if (data.success) {
+        alert(data.message);
+        feedbackForm.reset();
+        feedbackModal.style.display = "none";
+      } else {
+        alert("Error: " + data.error);
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Server error");
+    }
+  });
+</script>
+
+<script>
+const form = document.getElementById("mentorshipForm");
+const successMsg = document.getElementById("successMsg");
+// 🧠 Prevent submission if not logged in
+const requesterName = document.getElementById("requester_name");
+if (!requesterName || !requesterName.value.trim()) {
+  const form = document.getElementById("mentorshipForm");
+  if (form) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("⚠️ Please login to submit a mentorship request.");
+      window.location.href = "/login";
+    });
+  }
+}
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const formData = {
+  requester_name: document.getElementById("requester_name").value.trim(),
+  requester_email: document.getElementById("requester_email").value.trim(),
+  city: document.getElementById("city").value.trim(),
+  needs: document.getElementById("needs").value.trim(),
+  mobile: document.getElementById("mobile").value.trim(),
+  community_id: document.getElementById("community_id").value,
+};
+
+  if(!formData.requester_name || !formData.requester_email || !formData.city || !formData.needs || !formData.mobile) {
+    return alert("Please fill in all fields");
+  }
+
+  try {
+    const res = await fetch("/mentorship", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(formData)
+    });
+
+    const data = await res.json();
+    if(data.success){
+      successMsg.style.display = "block";
+      setTimeout(() => { successMsg.style.display = "none"; }, 5000); // auto-hide after 5s
+      form.reset();
+      successMsg.scrollIntoView({ behavior: "smooth" });
+
+      // Optionally display matched mentor dynamically
+      if(data.mentor){
+        const mentorsContainer = document.querySelector(".post-card:nth-child(2)");
+        const div = document.createElement("div");
+        div.className = "mentor-card";
+        div.innerHTML = `
+          <h4>${data.mentor.name} (${data.mentor.city})</h4>
+          <p><strong>Expertise:</strong> ${data.mentor.expertise}</p>
+          <p>${data.mentor.bio}</p>
+        `;
+        mentorsContainer.appendChild(div);
+      }
+    } else {
+      alert("❌ Error: " + (data.error || "Something went wrong"));
+    }
+  } catch(err){
+    console.error("Request Failed:", err);
+    alert("❌ Server error. Please try again later.");
+  }
+});
+</script>
+</body>
+</html>

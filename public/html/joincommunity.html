@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join Community - Back To India</title>
+  <link rel="stylesheet" href="joinstyle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Trajan+Pro&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" />
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-logo">&nbsp;&nbsp;Back To India</div>
+    <div class="navbar-toggle" id="hamburger">
+      <i class="fa-solid fa-bars" style="color: white;"></i>
+    </div>
+    <div class="navbar-links" id="navbarLinks">
+      <a href="home.html">Home</a>
+      <a href="categories.html">Categories</a>
+      <a href="questions.html">Questions</a>
+      <a href="community.html">Community</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="slideshow"></div>
+    <div class="header-content">
+      <h1>Join Our Community</h1>
+      <p>Collaborate, connect & grow with others returning to India</p>
+    </div>
+  </div>
+
+  <!-- JOIN FORM SECTION -->
+  <section class="info-section">
+    <h2>Become a Member</h2>
+    <p style="margin-bottom: 2rem;">Fill out this short form to join the Back To India community. You'll be redirected to join our official group after submitting!</p>
+    <form id="communityForm" style="max-width: 600px; margin: auto;">
+      <input type="text" id="name" placeholder="Full Name" required style="width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 8px; border: 1px solid #ccc;" />
+      <input type="email" id="email" placeholder="Email Address" required style="width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 8px; border: 1px solid #ccc;" />
+      <input type="text" id="city" placeholder="City you're returning to" required style="width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 8px; border: 1px solid #ccc;" />
+      <textarea id="reason" placeholder="Tell us why you're joining..." style="width: 100%; padding: 12px; height: 100px; margin-bottom: 20px; border-radius: 8px; border: 1px solid #ccc;"></textarea>
+      <button type="submit" class="btn-2" style="background-color: #3d2b1f; color: #fff; padding: 12px 25px; border: none; border-radius: 8px; cursor: pointer;">Join Community</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>&copy; 2025 Back To India. All rights reserved.</p>
+  </footer>
+
+  <!-- JS for Navbar Toggle -->
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navbarLinks = document.getElementById('navbarLinks');
+    hamburger.addEventListener('click', () => {
+      navbarLinks.classList.toggle('active');
+    });
+  </script>
+
+  <!-- JS for Form Submission Redirect -->
+  <script>
+    document.getElementById("communityForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const city = document.getElementById("city").value.trim();
+
+      if (name && email && city) {
+        // CHANGE THESE LINKS TO YOUR ACTUAL CHANNEL/GROUP LINKS
+        const telegramLink = "https://t.me/yourTelegramChannel"; 
+        const whatsappLink = "https://chat.whatsapp.com/yourWhatsAppInviteLink";
+
+        // Redirect user
+        window.location.href = telegramLink;  // OR use whatsappLink
+      } else {
+        alert("Please fill in all fields.");
+      }
+    });
+  </script>
+
+</body>
+</html>

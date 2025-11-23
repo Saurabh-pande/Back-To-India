@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= pageTitle || "Success Stories - Back To India" %></title>
+  <link rel="stylesheet" href="/css/forumstyle.css" />
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- Fonts & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Trajan+Pro&display=swap" rel="stylesheet" />
+  <style>
+    .forum-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+  justify-content: center;
+}
+
+.forum-posts, .post-form {
+  flex: 1 1 100%;
+  max-width: 800px; /* For large screens */
+}
+
+@media (min-width: 768px) {
+  .forum-posts {
+    flex: 2 1 60%;
+  }
+  .post-form {
+    flex: 1 1 35%;
+  }
+}
+
+    .forum-section { display: flex; gap: 30px; flex-wrap: wrap; padding: 20px; justify-content: center; }
+    .forum-posts { flex: 2 1 600px; max-width: 100%; }
+    .post-form { flex: 1 1 300px; max-width: 400px; background:#fff;padding:20px;border-radius:10px;box-shadow:0 4px 15px rgba(0,0,0,0.08);}
+    .post-card { background:#fff;padding:20px;border-radius:10px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,0.08);}
+    .post-card h4 { margin:0 0 10px 0;font-size:1.2rem; }
+    .post-card p { font-size:0.95rem; line-height:1.5; margin-bottom:10px; }
+    .post-meta { font-size:0.8rem; color:#6b7280; }
+    .category-badge { display:inline-block; background:#e5e7eb; color:#374151; font-size:0.75rem; padding:4px 10px; border-radius:20px; margin-top:5px; }
+    input, textarea, select { width:100%;padding:10px;margin-bottom:12px;border:1px solid #d1d5db;border-radius:6px;font-size:0.95rem; }
+    button[type="submit"] { background:#4f46e5;color:#fff;padding:10px;border:none;border-radius:6px;cursor:pointer;font-size:1rem; }
+    button[type="submit"]:hover { background:#3730a3; }
+    .post-card p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;   /* Show 4 lines by default */
+  overflow: hidden;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+  line-height: 1.5;
+}
+
+.see-more-less {
+  color: #0d6efd;
+  cursor: pointer;
+  font-size: 0.9rem;
+  margin-top: 5px;
+  display: inline-block;
+}
+
+  </style>
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <header class="forum-header text-center py-4">
+  <h2><%= pageHeader || "Success Stories" %></h2>
+  <p class="forum-description">
+    <%= pageDescription || "Be inspired by those who have successfully transitioned back to India." %>
+  </p>
+</header>
+
+<style>
+.forum-header {
+  min-height: 50vh;
+  background-image: url('<%= headerImage || "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1500&q=80" %>'); /* new success-themed image */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.7);
+}
+.forum-header h2 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+.forum-header p {
+  font-size: 1.2rem;
+  max-width: 600px;
+}
+</style>
+
+<section class="global-info" style="background:#f3f4f6; padding:20px; text-align:center; margin:20px auto; border-radius:12px; max-width:900px;">
+  <h3 style="font-size:1.8rem; margin-bottom:15px; color:#111827;">
+    <%= typeof globalTitle !== 'undefined' ? globalTitle : 'Featured Success Stories' %>
+  </h3>
+  <p style="font-size:1rem; color:#4b5563; line-height:1.6; margin-bottom:10px;">
+    <%= typeof globalContent !== 'undefined' ? globalContent : 'Explore some inspiring journeys of individuals who successfully transitioned back to India. Learn, get inspired, and start your own story today!' %>
+  </p>
+  <p style="font-size:0.95rem; color:#6b7280;">
+    <%= typeof globalSubContent !== 'undefined' ? globalSubContent : 'Join the discussion, share your experiences, and connect with like-minded people in our community!' %>
+  </p>
+</section>
+
+  <section class="forum-section">
+    <div style="width:100%; max-width:800px; margin-bottom:20px;">
+      <input type="text" id="categorySearch" placeholder="Search by stories..." style="width:100%; padding:10px; border:1px solid #d1d5db; border-radius:6px; font-size:0.95rem;">
+    </div>
+    <!-- Existing Stories -->
+    <div class="forum-posts">
+      <% if (stories.length === 0) { %>
+        <p class="text-muted">No stories yet. Be the first to share yours!</p>
+      <% } else { %>
+        <% stories.forEach(story => { %>
+          <div class="post-card">
+  <h4><%= story.title %></h4>
+  <p class="story-content"><%= story.story_content %></p>
+  <% if (story.story_content.length > 300) { %>
+    <span class="see-more-less">See more</span>
+  <% } %>
+  <div class="post-meta">
+    By <%= story.name %> | <%= new Date(story.created_at).toLocaleString() %>
+  </div>
+  </div>
+        <% }) %>
+      <% } %>
+
+    </div>
+
+    <!-- Story Submission Form -->
+    <div class="post-form">
+  <h3>Share Your Story</h3>
+
+  <% if (user && user.username && user.email) { %>
+    <!-- Show form only if user is logged in -->
+    <form id="storyForm">
+      <input type="hidden" id="community_id" value="<%= communityId %>" />
+      <input type="hidden" id="name" value="<%= user.username %>" />
+      <input type="hidden" id="email" value="<%= user.email %>" />
+
+      <input type="text" id="title" placeholder="Story Title" required />
+      <textarea id="story_content" placeholder="Tell us about your return journey" required></textarea>
+      <button type="submit">Submit Story</button>
+    </form>
+  <% } else { %>
+    <!-- Show message if not logged in -->
+    <div style="text-align:center; padding:20px;">
+      <p style="color:#6b7280;">You must be logged in to share your story.</p>
+      <a href="/login" class="btn btn-primary mt-2">Login to Continue</a>
+    </div>
+  <% } %>
+</div>
+     <div id="pagination" style="text-align:center; margin-top:20px;"></div>
+  </section>
+
+  
+<%- include('partials/footer') %>
+<style>
+ .feedback-section {
+  padding: 50px 20px;
+  background: #f9f9f9;
+  text-align: center;
+}
+
+.feedback-section h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.feedback-container {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-behavior: smooth;
+}
+
+.feedback-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.feedback-container::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.feedback-container::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.feedback-item {
+  flex: 0 0 300px;
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feedback-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.feedback-message {
+  font-style: italic;
+  font-size: 1rem;
+  color: #444;
+  margin-bottom: 15px;
+}
+
+.feedback-rating {
+  color: #f5b50a; /* gold star color */
+  margin-bottom: 10px;
+}
+
+.feedback-rating i {
+  margin-right: 2px;
+}
+
+.feedback-author {
+  font-weight: bold;
+  color: #222;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .feedback-item {
+    flex: 0 0 250px;
+  }
+}
+
+@media (max-width: 576px) {
+  .feedback-item {
+    flex: 0 0 200px;
+  }
+}
+
+</style><script>
+document.addEventListener('DOMContentLoaded', () => {
+  const storiesContainer = document.querySelector('.forum-posts');
+  const paginationContainer = document.getElementById("pagination");
+  const categorySearch = document.getElementById("categorySearch");
+  const storyForm = document.getElementById('storyForm');
+
+  let currentPage = 1;
+  const storiesPerPage = 5; // Stories per page5
+  // ----- Toast container -----
+  let toastContainer = document.getElementById("toastContainer");
+  if(!toastContainer){
+    toastContainer = document.createElement("div");
+    toastContainer.id = "toastContainer";
+    toastContainer.style.position = "fixed";
+    toastContainer.style.top = "20px";
+    toastContainer.style.right = "20px";
+    toastContainer.style.zIndex = "20000";
+    document.body.appendChild(toastContainer);
+  }
+
+  function showToast(msg, type="success") {
+    const toast = document.createElement("div");
+    toast.textContent = msg;
+    toast.style.background = type === "success" ? "#28a745" : "#dc3545";
+    toast.style.color = "#fff";
+    toast.style.padding = "10px 18px";
+    toast.style.marginTop = "8px";
+    toast.style.borderRadius = "6px";
+    toast.style.fontWeight = "500";
+    toast.style.boxShadow = "0 4px 12px rgba(0,0,0,0.15)";
+    toast.style.transition = "opacity 0.3s ease";
+    toastContainer.appendChild(toast);
+    setTimeout(() => toast.style.opacity = "0", 2500);
+    setTimeout(() => toast.remove(), 3000);
+  }
+
+  // ----- Get filtered stories -----
+  function getFilteredStories() {
+    const filter = categorySearch.value.trim().toLowerCase();
+    const allStories = Array.from(storiesContainer.querySelectorAll(".post-card"));
+    return allStories.filter(card => {
+      const title = card.querySelector("h4")?.textContent.toLowerCase() || "";
+      const content = card.querySelector("p")?.textContent.toLowerCase() || "";
+      const categoryBadge = card.querySelector(".category-badge");
+      const category = categoryBadge ? categoryBadge.textContent.toLowerCase() : "";
+      return title.includes(filter) || content.includes(filter) || category.includes(filter);
+    });
+  }
+
+  // ----- Display stories with pagination -----
+  function displayStories() {
+    const filteredStories = getFilteredStories();
+    const totalPages = Math.ceil(filteredStories.length / storiesPerPage);
+    if(currentPage > totalPages) currentPage = totalPages || 1;
+
+    const start = (currentPage - 1) * storiesPerPage;
+    const end = start + storiesPerPage;
+
+    filteredStories.forEach((card, index) => {
+      card.style.display = (index >= start && index < end) ? "block" : "none";
+    });
+
+    const notFiltered = Array.from(storiesContainer.querySelectorAll(".post-card")).filter(card => !filteredStories.includes(card));
+    notFiltered.forEach(card => card.style.display = "none");
+
+    renderPagination(filteredStories.length);
+  }
+
+  // ----- Render pagination -----
+  function renderPagination(totalItems) {
+    const totalPages = Math.ceil(totalItems / storiesPerPage);
+    paginationContainer.innerHTML = "";
+    if(totalPages <= 1) return;
+
+    let html = "";
+
+// Previous button
+html += `<button ${currentPage === 1 ? 'disabled' : ''} data-page="${currentPage - 1}">Prev</button>`;
+
+// Page numbers (max 5 visible)
+const maxVisible = 5;
+let startPage = Math.max(currentPage - 2, 1);
+let endPage = Math.min(startPage + maxVisible - 1, totalPages);
+if (endPage - startPage < maxVisible - 1) startPage = Math.max(endPage - maxVisible + 1, 1);
+
+for (let i = startPage; i <= endPage; i++) {
+  html += `<button class="${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
+}
+
+// Next button
+html += `<button ${currentPage === totalPages ? 'disabled' : ''} data-page="${currentPage + 1}">Next</button>`;
+
+    paginationContainer.innerHTML = html;
+
+    // Event listeners
+    paginationContainer.querySelectorAll('button').forEach(btn => {
+      btn.onclick = (e) => {
+        const page = parseInt(e.target.dataset.page);
+        if(!isNaN(page) && page >=1 && page <= totalPages){
+          currentPage = page;
+          displayStories();
+        }
+      }
+    });
+  }
+
+  // ----- Search listener -----
+  categorySearch.addEventListener("input", () => {
+    currentPage = 1;
+    displayStories();
+  });
+
+  // ----- See more / See less -----
+  document.addEventListener('click', function(e){
+    if(e.target.classList.contains('see-more-less')){
+      const p = e.target.previousElementSibling;
+      if(e.target.textContent === 'See more'){
+        p.style.webkitLineClamp = 'unset';
+        p.style.overflow = 'visible';
+        e.target.textContent = 'See less';
+      } else {
+        p.style.webkitLineClamp = '4';
+        p.style.overflow = 'hidden';
+        e.target.textContent = 'See more';
+      }
+    }
+  });
+
+  // ----- Story submission -----
+  storyForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const formData = {
+      name: document.getElementById("name").value.trim(),
+      email: document.getElementById("email").value.trim(),
+      title: document.getElementById("title").value.trim(),
+      story_content: document.getElementById("story_content").value.trim(),
+      community_id: document.getElementById("community_id").value,
+    };
+
+    if(!formData.name || !formData.email || !formData.title || !formData.story_content){
+      return alert("Please fill in all fields.");
+    }
+
+    try{
+      const res = await fetch("/stories", {
+        method:"POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify(formData)
+      });
+      const data = await res.json();
+      if(data.success){
+        const story = data.story;
+        const postCard = document.createElement('div');
+        postCard.classList.add('post-card');
+        postCard.innerHTML = `
+          <h4>${story.title}</h4>
+          <p>${story.story_content}</p>
+          ${story.story_content.length > 300 ? '<span class="see-more-less">See more</span>' : ''}
+          <div class="post-meta">By ${story.name} | Just now</div>
+        `;
+        storiesContainer.prepend(postCard);
+        storyForm.reset();
+
+        // Refresh pagination
+        displayStories();
+
+        // Show success message
+        showToast("✅ Story submitted successfully!", "success");
+      } else {
+        alert(data.error || "Something went wrong");
+      }
+    } catch(err){
+      console.error("Server error:", err);
+      alert("Server error. Try again later.");
+    }
+  });
+
+  if (!document.getElementById("name")?.value || !document.getElementById("email")?.value) {
+  e.preventDefault();
+  alert("⚠️ Please login to share your story.");
+  window.location.href = "/login";
+  return;
+}
+
+  // ----- Initial display -----
+  displayStories();
+});
+</script>
+
+
+<style>
+  /* Pagination button styles */
+  #pagination button {
+    margin: 0 5px;
+    padding: 5px 10px;
+    border: 1px solid #4f46e5;
+    border-radius: 5px;
+    cursor: pointer;
+    background: #fff;
+    color: #4f46e5;
+  }
+  #pagination button.active {
+    background: #4f46e5;
+    color: #fff;
+  }
+</style>
+
+
+</body>
+</html>

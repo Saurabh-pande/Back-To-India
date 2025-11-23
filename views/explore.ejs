@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Explore Now - Back To India</title>
+  <link rel="stylesheet" href="/css/explorestyle.css" />
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- Fonts & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Trajan+Pro&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Trajan+Pro&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+  <%- include('partials/navbar') %>
+
+<!-- Header -->
+<header class="header">
+  <div class="overlay">
+    <h1>Explore Opportunities in India</h1>
+    <p>Jobs, Housing, Schools, Health & More</p>
+  </div>
+</header>
+
+<!-- Category Cards -->
+<section class="explore-section">
+  <h2>Start Exploring</h2>
+  <div class="grid-container">
+    <% if (categories && categories.length > 0) { %>
+      <% categories.forEach(cat => { %>
+        <div class="card">
+          <a href="<%= cat.link_url %>">
+            <img src="<%= cat.img_url %>" alt="<%= cat.title %>">
+            <p><%= cat.title %></p>
+          </a>
+        </div>
+      <% }) %>
+    <% } else { %>
+      <p>No categories available at the moment.</p>
+    <% } %>
+  </div>
+</section>
+
+<style>
+/* ================= HEADER ================= */
+.header {
+  background: url('/images/photo-1549010039-ee191543c6b4.avif') no-repeat center center;
+  background-size: cover;
+  height: 40vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+.header .overlay {
+  background: rgba(0, 0, 0, 0); /* semi-transparent overlay */
+
+  padding: 50px 30px;
+  border-radius: 12px;
+}
+
+.header h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-shadow: 1px 2px 6px rgba(0,0,0,0.5);
+}
+
+.header p {
+  font-size: 1.3rem;
+  font-weight: 400;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+}
+
+/* ================= EXPLORE SECTION ================= */
+.explore-section {
+  padding: 60px 20px;
+  text-align: center;
+  background: #f8f9fa;
+}
+
+.explore-section h2 {
+  font-size: 2.2rem;
+  margin-bottom: 40px;
+  color: #333;
+}
+
+/* Grid container */
+.grid-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+/* Category card */
+.card {
+  background: #fff;
+  border-radius: 18px;
+  width: 230px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+  transition: transform 0.3s ease;
+}
+
+.card p {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 12px 0;
+  color: #222;
+}
+
+.card a {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+/* Hover Effects */
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 2.2rem;
+  }
+  .header p {
+    font-size: 1rem;
+  }
+  .grid-container {
+    gap: 15px;
+  }
+  .card {
+    width: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    height: 400px;
+  }
+  .header h1 {
+    font-size: 1.8rem;
+  }
+  .header p {
+    font-size: 0.9rem;
+  }
+  .card {
+    width: 150px;
+  }
+}
+</style>
+
+
+  
+<%- include('partials/footer') %>
+<style>
+ .feedback-section {
+  padding: 50px 20px;
+  background: #f9f9f9;
+  text-align: center;
+}
+
+.feedback-section h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.feedback-container {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-behavior: smooth;
+}
+
+.feedback-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.feedback-container::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.feedback-container::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.feedback-item {
+  flex: 0 0 300px;
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feedback-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.feedback-message {
+  font-style: italic;
+  font-size: 1rem;
+  color: #444;
+  margin-bottom: 15px;
+}
+
+.feedback-rating {
+  color: #f5b50a; /* gold star color */
+  margin-bottom: 10px;
+}
+
+.feedback-rating i {
+  margin-right: 2px;
+}
+
+.feedback-author {
+  font-weight: bold;
+  color: #222;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .feedback-item {
+    flex: 0 0 250px;
+  }
+}
+
+@media (max-width: 576px) {
+  .feedback-item {
+    flex: 0 0 200px;
+  }
+}
+
+</style>
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navbarLinks = document.getElementById('navbarLinks');
+
+    hamburger.addEventListener('click', () => {
+      navbarLinks.classList.toggle('active');
+    });
+  </script>
+
+</body>
+</html>

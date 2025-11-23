@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Manage Users - Admin Panel</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet" />
+
+<!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="/css/admin.css" />
+
+<style>
+.statusActive { color:#fff; background-color:#198754; padding:2px 6px; border-radius:5px; font-weight:bold; }
+.statusInactive { color:#212529; background-color:#ffc107; padding:2px 6px; border-radius:5px; font-weight:bold; }
+.statusBlocked { color:#fff; background-color:#dc3545; padding:2px 6px; border-radius:5px; font-weight:bold; }
+.filter-panel, .status-list-panel { z-index: 1050; }
+@media (max-width: 760px) {
+  /* Sidebar collapses under navbar */
+  .sidebar {
+    width: 25%;
+    order: 2;
+  }
+}
+</style>
+</head>
+<body>
+
+  <%- include('partials/adminnavbar') %>
+
+<div class="admin-container d-flex pt-3">
+  
+  <!-- Sidebar -->
+  <nav class="container sidebar bg-dark text-light p-3" style="z-index: 1000;">
+      <ul class="nav flex-column">
+        <li class="nav-item mb-2">
+          <a href="/admin" class="nav-link active">
+            <i class="fa-solid fa-gauge"></i> Dashboard
+          </a>
+        </li>
+        <li class="nav-item mb-2"><a href="/admincommunity" class="nav-link"><i class="fa-solid fa-crown"></i> Master</a></li>
+        <li class="nav-item mb-2">
+          <a href="/adminmanage" class="nav-link">
+            <i class="fa-solid fa-users"></i> Users
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="/adminquestions" class="nav-link">
+            <i class="fa-solid fa-question"></i> Questions
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="/admincategories" class="nav-link">
+            <i class="fa-solid fa-tags"></i> Categories
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+  <a href="/updatecategory" class="nav-link active">
+    <i class="fa-solid fa-pen-to-square"></i> Update Category
+  </a>
+</li>
+        <li class="nav-item mb-2">
+          <a href="/addmentor" class="nav-link active">
+            <i class="fas fa-chalkboard-teacher"></i>   Add Mentor
+          </a>
+        </li>
+        <li class="nav-item mb-2 position-relative">
+  <a href="/adminfeedback" class="nav-link <%= (typeof feedbackCount !== 'undefined' && feedbackCount > 0) ? 'active' : '' %>">
+  <i class="fa-solid fa-comments"></i> Feedback
+  <% if (typeof feedbackCount !== 'undefined' && feedbackCount > 0) { %>
+    <span id="feedbackBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="left: 90% !important;">
+      <%= feedbackCount %>
+    </span>
+  <% } %>
+</a>
+</li>
+
+          <li class="nav-item mb-2">
+          <a href="/cmscommunity" class="nav-link">
+            <i class="fa-solid fa-users-gear"></i> Community
+          </a>
+        </li>
+        <li class="nav-item mb-2 position-relative">
+  <a href="/adminmentor" id="mentorLink" class="nav-link">
+    <i class="fa-solid fa-handshake"></i> Mentor Requests
+    <% if (typeof requestsCount !== 'undefined' && requestsCount > 0) { %>
+      <span id="mentorBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="left: 90% !important;">
+        <%= requestsCount %>
+      </span>
+    <% } %>
+  </a>
+</li>
+        <li class="nav-item mb-2 position-relative">
+          <a href="/admincontact" class="nav-link ">
+            <i class="fa-solid fa-envelope"></i> Contact Requests
+            <% if (typeof unacceptedCount !== 'undefined' && unacceptedCount > 0) { %>
+              <span id="contactBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="left: 90% !important;">
+                <%= unacceptedCount %>
+              </span>
+            <% } %>
+          </a>
+        </li>
+         <!-- Support Menu with Badge -->
+        <li class="nav-item mb-2 position-relative">
+          <a href="/adminsupport" class="nav-link">
+            <i class="fa-solid fa-headset"></i> Support
+            <% if (supportCount > 0) { %>
+              <span id="supportBadge" class="position-absolute badge rounded-pill bg-danger badge-position" style="left: 82% !important; top: -21%;">
+                <%= supportCount %>
+              </span>
+            <% } %>
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="/cms" class="nav-link">
+            <i class="fa-solid fa-house"></i> Cms
+          </a>
+        </li>
+        <li class="nav-item mt-auto">
+          <a href="/adminlogout" class="nav-link">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </a>
+        </li>
+      </ul>
+    </nav>
+  <!-- Main Content -->
+  <main class="flex-grow-1 p-4" style="margin-bottom: 20px;">
+    <!-- Add this div at the top of body -->
+<div id="messageBox"></div>
+
+<style>
+  /* Make filter button content centered */
+#filterBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem; /* space between icon and text */
+  height: 100%; /* ensures button height is consistent with others */
+  padding: 0.5rem 1rem;
+}
+
+/* Optional: keep icon size consistent */
+#filterBtn i {
+  font-size: 1rem; /* adjust as needed */
+}
+
+#messageBox {
+  position: fixed;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 500px;
+  z-index: 2000;
+}
+#messageBox .alert {
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.75rem 1rem;
+}
+</style>
+   <div class="manage-users-header mb-3">
+  <!-- Header --> <h1 class="mb-4 text-light" style="font-size:x-large;"> <i class="bi bi-people-fill"></i> <span style="color:#2563eb;">Manage Users</span> </h1>
+
+  <!-- Actions -->
+  <div class="manage-users-actions">
+    <!-- Search Input -->
+    <div class="action-item position-relative">
+      <input type="text" id="userSearch" class="form-control" placeholder="🔍 Search...">
+      <i class="fa fa-search position-absolute"></i>
+    </div>
+
+    <!-- Filter Button & Panel -->
+    <div class="action-item position-relative">
+      <button id="filterBtn" class="btn btn-warning d-flex align-items-center justify-content-center gap-1">
+        <i class="fa-solid fa-filter"></i> Filter
+      </button>
+      <div id="filterPanel" class="filter-panel bg-white shadow rounded p-3" style="display:none;">
+        <div class="mb-2">
+          <label style="color: black;">Name / Email</label>
+          <input type="text" id="filterNameEmail" class="form-control" placeholder="Search name or email">
+        </div>
+        <div class="mb-2">
+          <label style="color: black;">Status</label>
+          <select id="filterStatus" class="form-select">
+            <option value="">All</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+            <option value="Blocked">Blocked</option>
+          </select>
+        </div>
+        <button id="applyFilter" class="btn btn-primary w-100">Apply Filter</button>
+      </div>
+    </div>
+
+    <!-- Blocked Users Button -->
+    <div class="action-item">
+      <button id="blockedUsersBtn" class="btn btn-danger">
+        <i class="fa fa-user-slash"></i> Blocked Users
+      </button>
+    </div>
+
+    <!-- Add User Button -->
+    <div class="action-item add-user-btn">
+      <button id="addUserBtn" class="btn btn-success">
+        <i class="fa fa-plus"></i> Add User
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+/* ===== Manage Users Header & Actions ===== */
+.manage-users-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.manage-users-header h1 {
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.manage-users-header h1 i {
+  font-size: 1.5rem;
+  color: #2563eb;
+}
+
+.manage-users-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Action items */
+.action-item {
+  flex: 1 1 auto;
+  min-width: 150px; /* smaller buttons */
+  position: relative;
+}
+
+/* Search input */
+.action-item input {
+  width: 100%;
+  border-radius: 8px;
+  height: 36px; /* smaller input height */
+  padding: 0 10px;
+}
+
+/* Search icon */
+.action-item i.fa-search {
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  position: absolute;
+  color: #999;
+  font-size: 14px;
+}
+
+/* Buttons styling */
+.action-item button {
+  width: 100%;
+  border-radius: 6px;
+  font-weight: 500;
+  padding: 0.35rem 0.6rem; /* reduced height */
+  font-size: 0.875rem; /* smaller text */
+}
+
+/* Filter panel */
+#filterPanel {
+  position: absolute;
+  top: 110%;
+  right: 0;
+  min-width: 220px;
+  z-index: 2000;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 992px) {
+  .manage-users-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .manage-users-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .action-item {
+    min-width: 100%;
+  }
+
+  #filterPanel {
+    position: relative;
+    width: 100%;
+    top: auto;
+    right: auto;
+  }
+
+  .action-item button {
+    font-size: 1rem;
+    padding: 0.5rem 0;
+  }
+
+  .action-item input {
+    height: 40px;
+  }
+}
+</style>
+
+    <!-- Users Table -->
+    <div class="table-responsive bg-white rounded shadow-sm p-3">
+      <table class="table table-hover text-center align-middle" id="usersTable">
+        <thead class="table-dark">
+  <tr>
+    <th>#ID</th>
+    <th>Profile</th>
+    <th>Username</th>
+    <th>Email</th>
+    <th>Status</th>
+    <th>Actions</th>
+  </tr>
+</thead>
+<tbody>
+  <% if (!users || users.length === 0) { %>
+    <tr id="noUserMsg"><td colspan="7" class="text-center text-danger">No users found</td></tr>
+  <% } else { %>
+    <% users.forEach((u, index) => { %>
+  <tr data-id="<%= u.id %>">
+    <td class="row-index"><%= index + 1 %></td>
+    <td>
+      <img src="<%= u.profile_pic ? u.profile_pic : '/images/default-avatar.png' %>"
+           alt="Profile Picture" class="rounded-circle" width="50" height="50"
+           style="object-fit:cover; border:1px solid #ccc;">
+    </td>
+    <td><%= u.username %></td>
+    <td><%= u.email %></td>
+    <td>
+      <span class="statusBadge <%= u.status==='Active'?'statusActive':u.status==='Inactive'?'statusInactive':'statusBlocked' %>">
+        <%= u.status %>
+      </span>
+    </td>
+    <td>
+      <button class="btn btn-sm btn-primary editBtn" title="Edit"><i class="bi bi-pencil-square"></i></button>
+      <button class="btn btn-sm btn-danger deleteBtn" title="Delete"><i class="bi bi-trash"></i></button>
+      <button class="btn btn-sm btn-info changeStatusBtn" title="Update Status"><i class="bi bi-arrow-repeat"></i></button>
+    </td>
+  </tr>
+<% }) %>
+  <% } %>
+</tbody>
+
+      </table>
+    </div>
+    <div class="d-flex mt-3 justify-content-end">
+  <div id="paginationInfo" class="text-light me-3"></div>
+  <nav>
+    <ul id="pagination" class="pagination"></ul>
+  </nav>
+</div>
+  </main>
+<style>
+  /* Ensure main content adapts with sidebar on mobile */
+@media (max-width: 992px) {
+  main {
+    padding: 1rem !important;
+  }
+
+  .d-flex.gap-2 {
+    flex-wrap: wrap; /* Wrap buttons and search input */
+    gap: 0.5rem !important;
+  }
+
+  /* Search input full width on small screens */
+  #userSearch {
+    min-width: 100% !important;
+  }
+
+  /* Filter panel width on small screens */
+  #filterPanel {
+    min-width: 100% !important;
+    right: 0 !important;
+  }
+
+  /* Buttons full width if wrapped */
+  #filterBtn, #blockedUsersBtn, #addUserBtn {
+    flex: 1 1 auto;
+    min-width: 120px;
+  }
+
+  /* Make table responsive */
+  .table-responsive {
+    overflow-x: auto;
+  }
+}
+
+/* For very small screens */
+@media (max-width: 576px) {
+  h1 {
+    font-size: 1.25rem !important;
+  }
+
+  .btn i {
+    margin-right: 0.25rem;
+  }
+
+  /* Adjust table font */
+  table {
+    font-size: 0.875rem;
+  }
+
+  /* Make action buttons smaller */
+  .table td .btn {
+    padding: 0.25rem 0.4rem;
+    font-size: 0.75rem;
+  }
+}
+
+</style>
+
+
+<!-- Add / Edit User Modal (updated) -->
+<div class="modal fade" id="userModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-dark text-white">
+        <h5 class="modal-title"><i class="fa fa-user-plus"></i> User</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="userForm" enctype="multipart/form-data">
+          <input type="hidden" id="userId">
+          
+          <div class="mb-3">
+            <label class="form-label">Profile Picture</label>
+            <input type="file" id="userProfilePic" class="form-control" accept="image/*">
+            <img id="previewProfilePic" src="/images/default-avatar.png" class="rounded-circle mt-2" width="80" height="80" style="object-fit:cover; border:1px solid #ccc;">
+          </div>
+          
+          <div class="mb-3"><label class="form-label">Username</label><input type="text" id="userName" class="form-control" required></div>
+          <div class="mb-3"><label class="form-label">Email</label><input type="email" id="userEmail" class="form-control" required></div>
+          <div class="mb-3"><label class="form-label">Status</label>
+            <select id="userStatus" class="form-select" required>
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+              <option value="Blocked">Blocked</option>
+            </select>
+          </div>
+          <div class="d-flex justify-content-end">
+            <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-success"><i class="fa fa-save"></i> Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // ✅ Sidebar active link highlighting
+  document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+    const currentPath = window.location.pathname;
+    const linkPath = new URL(link.href).pathname;
+    if (linkPath === currentPath) {
+      link.classList.add('active');
+    } else {
+      link.classList.remove('active');
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // -------------------- DOM Elements --------------------
+    const table = document.getElementById('usersTable');
+    const tbody = table.querySelector('tbody');
+    const paginationContainer = document.getElementById('pagination');
+    const userSearch = document.getElementById('userSearch');
+    const paginationInfo = document.getElementById("paginationInfo");
+    const blockedBtn = document.getElementById('blockedUsersBtn');
+    const filterNameEmail = document.getElementById('filterNameEmail');
+    const filterStatus = document.getElementById('filterStatus');
+    const applyFilterBtn = document.getElementById('applyFilter');
+    const filterBtn = document.getElementById('filterBtn');
+    const filterPanel = document.getElementById('filterPanel');
+    const userModal = new bootstrap.Modal(document.getElementById('userModal'));
+    const previewProfilePic = document.getElementById('previewProfilePic');
+    const userForm = document.getElementById('userForm');
+
+    const rowsPerPage = 15; // adjust per page
+    let currentPage = 1;
+    const statusCycle = ['Active', 'Inactive', 'Blocked'];
+
+    // -------------------- Helper Functions --------------------
+    function showMessage(message, type = 'success') {
+      const msgBox = document.getElementById('messageBox');
+      const alertDiv = document.createElement('div');
+      alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+      alertDiv.role = 'alert';
+      alertDiv.innerHTML = `${message} <button type="button" class="btn-close" data-bs-dismiss="alert"></button>`;
+      msgBox.appendChild(alertDiv);
+      setTimeout(() => alertDiv.remove(), 3000);
+    }
+
+    function reindexTable() {
+      tbody.querySelectorAll('tr[data-id]').forEach((row, idx) => {
+        row.querySelector('.row-index').innerText = idx + 1;
+      });
+    }
+
+    function updateStatusBadge(span, status) {
+      span.classList.remove('statusActive', 'statusInactive', 'statusBlocked');
+      if (status === 'Active') span.classList.add('statusActive');
+      else if (status === 'Inactive') span.classList.add('statusInactive');
+      else if (status === 'Blocked') span.classList.add('statusBlocked');
+      span.innerText = status;
+    }
+
+    function attachRowEvents(row) {
+      const statusSpan = row.querySelector('.statusBadge');
+
+      // Change status
+row.querySelector('.changeStatusBtn')?.addEventListener('click', async () => {
+  const nextIndex = (statusCycle.indexOf(statusSpan.innerText) + 1) % statusCycle.length;
+  const newStatus = statusCycle[nextIndex];
+
+  try {
+    const res = await fetch(`/adminmanage/update-status/${row.dataset.id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status: newStatus }),
+      credentials: 'same-origin'
+    });
+    const data = await res.json();
+    if (!data.success) return showMessage('Failed to update status', 'danger');
+
+    updateStatusBadge(statusSpan, newStatus);
+    applyFilters();
+
+    // Show message in red if user is blocked, green otherwise
+    const messageType = newStatus.toLowerCase() === 'blocked' ? 'danger' : 'success';
+    showMessage(`User status changed to "${newStatus}"`, messageType);
+
+  } catch (err) {
+    console.error(err);
+    showMessage('Error updating status', 'danger');
+  }
+});
+
+
+      // Delete user
+row.querySelector('.deleteBtn')?.addEventListener('click', async () => {
+  if (!confirm('Are you sure you want to delete this user?')) return;
+
+  try {
+    const res = await fetch(`/adminmanage/delete/${row.dataset.id}`, { method: 'DELETE' });
+    const data = await res.json();
+
+    if (data.success) {
+      row.remove();
+      applyFilters();
+      showMessage('User deleted successfully', 'success'); // ✅ success for successful deletion
+    } else {
+      showMessage('Failed to delete user', 'danger'); // ❌ red for failure
+    }
+
+  } catch (err) {
+    console.error(err);
+    showMessage('Error deleting user', 'danger'); // ❌ red for server error
+  }
+});
+
+
+      // Edit user
+      row.querySelector('.editBtn')?.addEventListener('click', () => {
+        document.getElementById('userId').value = row.dataset.id;
+        document.getElementById('userName').value = row.children[2].innerText;
+        document.getElementById('userEmail').value = row.children[3].innerText;
+        document.getElementById('userStatus').value = statusSpan.innerText;
+        previewProfilePic.src = row.children[1].querySelector('img').src;
+        userModal.show();
+      });
+    }
+
+    // -------------------- Filter & Search --------------------
+    function getFilteredRows() {
+      const searchTerm = (userSearch.value || '').toLowerCase();
+      const nameEmailTerm = (filterNameEmail.value || '').toLowerCase();
+      const statusFilterValue = filterStatus.value;
+      const blockedActive = blockedBtn.classList.contains('active');
+
+      return Array.from(tbody.querySelectorAll('tr[data-id]')).filter(row => {
+        const uname = row.children[2].innerText.toLowerCase();
+        const uemail = row.children[3].innerText.toLowerCase();
+        const ustatus = row.children[4].querySelector('.statusBadge').innerText;
+
+        let show = true;
+        if (searchTerm) show = uname.includes(searchTerm) || uemail.includes(searchTerm);
+        if (nameEmailTerm) show = show && (uname.includes(nameEmailTerm) || uemail.includes(nameEmailTerm));
+        if (statusFilterValue) show = show && (ustatus === statusFilterValue);
+        if (blockedActive) show = show && (ustatus === 'Blocked');
+
+        return show;
+      });
+    }
+
+    function renderTable() {
+      const filteredRows = getFilteredRows();
+      const totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+
+      // Hide all rows first
+      tbody.querySelectorAll('tr[data-id]').forEach(r => r.style.display = 'none');
+
+      // Show only current page rows
+      const start = (currentPage - 1) * rowsPerPage;
+      const end = start + rowsPerPage;
+      filteredRows.slice(start, end).forEach(r => r.style.display = '');
+
+      // No users message
+      let noUserMsg = document.getElementById('noUserMsg');
+      if (!noUserMsg) {
+        noUserMsg = document.createElement('tr');
+        noUserMsg.id = 'noUserMsg';
+        noUserMsg.innerHTML = '<td colspan="6" class="text-center text-danger">No users found</td>';
+        tbody.appendChild(noUserMsg);
+      }
+      noUserMsg.style.display = filteredRows.length === 0 ? '' : 'none';
+
+      renderPagination(filteredRows);
+      reindexTable();
+      updatePaginationInfo(filteredRows.length);
+    }
+
+    function renderPagination(filteredRows) {
+      const totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+      paginationContainer.innerHTML = '';
+      if (totalPages <= 1) return;
+
+      const createPageItem = (text, disabled, page) => {
+        const li = document.createElement('li');
+        li.className = `page-item ${disabled ? 'disabled' : ''} ${currentPage === page ? 'active' : ''}`;
+        li.innerHTML = `<a class="page-link" href="#">${text}</a>`;
+        li.addEventListener('click', e => {
+          e.preventDefault();
+          if (!disabled) { currentPage = page; renderTable(); }
+        });
+        return li;
+      };
+
+      // Prev
+      paginationContainer.appendChild(createPageItem('«', currentPage === 1, currentPage - 1));
+
+      // Page numbers
+      const maxVisible = 5;
+      let startPage = Math.max(currentPage - 2, 1);
+      let endPage = Math.min(startPage + maxVisible - 1, totalPages);
+      if (endPage - startPage < maxVisible - 1) startPage = Math.max(endPage - maxVisible + 1, 1);
+
+      for (let i = startPage; i <= endPage; i++) {
+        paginationContainer.appendChild(createPageItem(i, false, i));
+      }
+
+      // Next
+      paginationContainer.appendChild(createPageItem('»', currentPage === totalPages, currentPage + 1));
+    }
+
+    function updatePaginationInfo(totalRows) {
+      const start = totalRows === 0 ? 0 : (currentPage - 1) * rowsPerPage + 1;
+      const end = Math.min(currentPage * rowsPerPage, totalRows);
+      paginationInfo.textContent = `Showing ${start} to ${end} of ${totalRows} users`;
+    }
+
+    function applyFilters() {
+      currentPage = 1;
+      renderTable();
+    }
+
+    // -------------------- Event Listeners --------------------
+    let searchTimeout;
+    userSearch?.addEventListener('input', () => {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(applyFilters, 200);
+    });
+
+    filterNameEmail?.addEventListener('input', applyFilters);
+    filterStatus?.addEventListener('change', applyFilters);
+    blockedBtn?.addEventListener('click', () => { blockedBtn.classList.toggle('active'); applyFilters(); });
+    applyFilterBtn?.addEventListener('click', e => { e.stopPropagation(); applyFilters(); });
+
+    filterBtn?.addEventListener('click', e => {
+      e.stopPropagation();
+      filterPanel.style.display = filterPanel.style.display === 'block' ? 'none' : 'block';
+    });
+    document.addEventListener('click', () => { filterPanel.style.display = 'none'; });
+    filterPanel?.addEventListener('click', e => e.stopPropagation());
+
+    document.getElementById('userProfilePic')?.addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (file) previewProfilePic.src = URL.createObjectURL(file);
+    });
+
+    document.getElementById('addUserBtn')?.addEventListener('click', () => {
+      userForm.reset();
+      document.getElementById('userId').value = '';
+      previewProfilePic.src = '/images/default-avatar.png';
+      userModal.show();
+    });
+
+    // -------------------- Form Submit --------------------
+    userForm?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const id = document.getElementById('userId').value;
+      const username = document.getElementById('userName').value.trim();
+      const email = document.getElementById('userEmail').value.trim();
+      const status = document.getElementById('userStatus').value;
+      const profilePicFile = document.getElementById('userProfilePic').files[0];
+
+      if (!username || !email) return showMessage('All fields required', 'warning');
+
+      const formData = new FormData();
+      formData.append('username', username);
+      formData.append('email', email);
+      formData.append('status', status);
+      if (profilePicFile) formData.append('profile_pic', profilePicFile);
+
+      try {
+        const url = id ? `/adminmanage/update/${id}?_method=PUT` : '/adminmanage/add';
+        const res = await fetch(url, { method: 'POST', body: formData, credentials: 'same-origin' });
+        const data = await res.json();
+        if (!data.success) return showMessage('Failed to save user', 'danger');
+
+        if (id) {
+          const row = tbody.querySelector(`tr[data-id='${id}']`);
+          row.children[1].querySelector('img').src = data.profile_pic || row.children[1].querySelector('img').src;
+          row.children[2].innerText = username;
+          row.children[3].innerText = email;
+          updateStatusBadge(row.children[4].querySelector('.statusBadge'), status);
+          showMessage('User updated successfully', 'success');
+        } else {
+          const newRow = document.createElement('tr');
+          newRow.dataset.id = data.id;
+          newRow.innerHTML = `
+            <td class="row-index">${data.id}</td>
+            <td><img src="${data.profile_pic || '/images/default-avatar.png'}" class="rounded-circle" width="50" height="50" style="object-fit:cover; border:1px solid #ccc;"></td>
+            <td>${username}</td>
+            <td>${email}</td>
+            <td><span class="statusBadge">${status}</span></td>
+            <td>
+              <button class="btn btn-sm btn-primary editBtn" title="Edit"><i class="bi bi-pencil-square"></i></button>
+              <button class="btn btn-sm btn-danger deleteBtn" title="Delete"><i class="bi bi-trash"></i></button>
+              <button class="btn btn-sm btn-info changeStatusBtn" title="Update Status"><i class="bi bi-arrow-repeat"></i></button>
+            </td>`;
+          tbody.prepend(newRow);
+          attachRowEvents(newRow);
+          updateStatusBadge(newRow.querySelector('.statusBadge'), status);
+          showMessage('New user added successfully', 'success');
+        }
+
+        userModal.hide();
+        userForm.reset();
+        previewProfilePic.src = '/images/default-avatar.png';
+        applyFilters();
+      } catch (err) {
+        console.error(err);
+        showMessage('Error saving user', 'danger');
+      }
+    });
+
+    // -------------------- Initialize --------------------
+    tbody.querySelectorAll('tr[data-id]').forEach(row => attachRowEvents(row));
+    tbody.querySelectorAll('.statusBadge').forEach(span => updateStatusBadge(span, span.innerText));
+    applyFilters();
+  });
+</script>
+
+</body>
+</html> 

@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manage Questions - Admin Panel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/admin.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <style>
+    .statusPublished { color:#fff; background-color:#198754; padding:2px 6px; border-radius:5px; font-weight:bold; }
+    .statusPending { color:#212529; background-color:#ffc107; padding:2px 6px; border-radius:5px; font-weight:bold; }
+    .statusRejected { color:#fff; background-color:#dc3545; padding:2px 6px; border-radius:5px; font-weight:bold; }
+    .filter-panel, .status-list-panel { z-index: 1050; }
+    #filterBtn { z-index: 1100; position: relative; pointer-events: auto; }
+    @media (max-width: 760px) {
+  /* Sidebar collapses under navbar */
+  .sidebar {
+    width: 25%;
+    order: 2;
+  }
+}
+  </style>
+  <style>
+  .truncate-text {
+  display: -webkit-box;
+  display: box;             /* fallback for older specs */
+  -webkit-line-clamp: 2;
+  line-clamp: 2;            /* standard property */
+  -webkit-box-orient: vertical;
+  box-orient: vertical;     /* fallback */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  position: relative;
+  max-width: 300px; /* optional */
+}
+
+  .see-more {
+    color: #2563eb;
+    cursor: pointer;
+    font-size: 0.85rem;
+    margin-left: 5px;
+    white-space: nowrap;
+  }
+</style>
+
+</head>
+<body>
+  <%- include('partials/adminnavbar') %>
+
+  <div class="admin-container d-flex pt-3">
+   <!-- Sidebar -->
+  <nav class="container sidebar bg-dark text-light p-3" style="z-index: 1000;">
+      <ul class="nav flex-column">
+        <li class="nav-item mb-2">
+          <a href="/admin" class="nav-link active">
+            <i class="fa-solid fa-gauge"></i> Dashboard
+          </a>
+        </li>
+        <li class="nav-item mb-2"><a href="/admincommunity" class="nav-link"><i class="fa-solid fa-crown"></i> Master</a></li>
+        <li class="nav-item mb-2">
+          <a href="/adminmanage" class="nav-link">
+            <i class="fa-solid fa-users"></i> Users
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="/adminquestions" class="nav-link">
+            <i class="fa-solid fa-question"></i> Questions
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="/admincategories" class="nav-link">
+            <i class="fa-solid fa-tags"></i> Categories
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+  <a href="/updatecategory" class="nav-link active">
+    <i class="fa-solid fa-pen-to-square"></i> Update Category
+  </a>
+</li>
+        <li class="nav-item mb-2">
+          <a href="/addmentor" class="nav-link active">
+            <i class="fas fa-chalkboard-teacher"></i>   Add Mentor
+          </a>
+        </li>
+        <li class="nav-item mb-2 position-relative">
+  <a href="/adminfeedback" class="nav-link <%= (typeof feedbackCount !== 'undefined' && feedbackCount > 0) ? 'active' : '' %>">
+  <i class="fa-solid fa-comments"></i> Feedback
+  <% if (typeof feedbackCount !== 'undefined' && feedbackCount > 0) { %>
+    <span id="feedbackBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="left: 90% !important;">
+      <%= feedbackCount %>
+    </span>
+  <% } %>
+</a>
+</li>
+          <li class="nav-item mb-2">
+          <a href="/cmscommunity" class="nav-link">
+            <i class="fa-solid fa-users-gear"></i> Community
+          </a>
+        </li>
+        <li class="nav-item mb-2 position-relative">
+  <a href="/adminmentor" id="mentorLink" class="nav-link">
+    <i class="fa-solid fa-handshake"></i> Mentor Requests
+    <% if (typeof requestsCount !== 'undefined' && requestsCount > 0) { %>
+      <span id="mentorBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="left: 90% !important;">
+        <%= requestsCount %>
+      </span>
+    <% } %>
+  </a>
+</li>
+        <li class="nav-item mb-2 position-relative">
+          <a href="/admincontact" class="nav-link ">
+            <i class="fa-solid fa-envelope"></i> Contact Requests
+            <% if (typeof unacceptedCount !== 'undefined' && unacceptedCount > 0) { %>
+              <span id="contactBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="left: 90% !important;">
+                <%= unacceptedCount %>
+              </span>
+            <% } %>
+          </a>
+        </li>
+         <!-- Support Menu with Badge -->
+        <li class="nav-item mb-2 position-relative">
+          <a href="/adminsupport" class="nav-link">
+            <i class="fa-solid fa-headset"></i> Support
+            <% if (supportCount > 0) { %>
+              <span id="supportBadge" class="position-absolute badge rounded-pill bg-danger badge-position" style="left: 82% !important; top: -21%;">
+                <%= supportCount %>
+              </span>
+            <% } %>
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="/cms" class="nav-link">
+            <i class="fa-solid fa-house"></i> Cms
+          </a>
+        </li>
+        <li class="nav-item mt-auto">
+          <a href="/adminlogout" class="nav-link">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow-1 p-4" style="margin-bottom: 20px;">
+      <div id="messageBox" style="
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2000;
+"></div>
+
+      <div class="manage-questions-header mb-3">
+  <!-- Title --> <h1 class="mb-4 text-light" style="font-size:x-large;"> <i class="bi bi-patch-question-fill"></i> <span style="color:#2563eb;">Manage Questions</span> </h1>
+
+  <!-- Actions -->
+  <div class="manage-questions-actions">
+    <!-- Search -->
+    <div class="position-relative action-item">
+      <input type="text" id="liveSearch" class="form-control" placeholder="🔍 Search..">
+      <i class="fa fa-search position-absolute"></i>
+    </div>
+
+    <!-- Filter Button -->
+    <div class="position-relative action-item">
+      <button id="filterBtn" class="btn btn-warning d-flex align-items-center justify-content-center gap-1">
+        <i class="fa-solid fa-filter"></i> Filter
+      </button>
+      <div id="filterPanel" class="filter-panel position-absolute end-0 mt-2 bg-white shadow rounded p-3" style="display:none;">
+        <div class="mb-2">
+          <label style="color: black;">Title</label>
+          <input type="text" id="filterTitle" class="form-control" placeholder="Search title">
+        </div>
+        <div class="mb-2">
+          <label style="color: black;">Category</label>
+          <select id="filterCategory" class="form-select">
+            <option value="">All</option>
+            <% categories.forEach(cat => { %>
+              <option value="<%= cat.title %>"><%= cat.title %></option>
+            <% }) %>
+          </select>
+        </div>
+        <button id="applyFilter" class="btn btn-primary w-100">Apply Filter</button>
+      </div>
+    </div>
+
+    <!-- Status List Button -->
+    <div class="position-relative action-item">
+      <button id="statusListBtn" class="btn btn-info d-flex align-items-center justify-content-center gap-1">
+        <i class="fa-solid fa-list"></i> Status
+      </button>
+      <div id="statusListPanel" class="status-list-panel position-absolute end-0 mt-2 bg-white shadow rounded p-3" style="display:none;">
+        <button class="btn btn-success w-100 mb-1" data-status="Published">Published List</button>
+        <button class="btn btn-danger w-100 mb-1" data-status="Rejected">Rejected List</button>
+        <button class="btn btn-warning w-100" data-status="Pending">Pending List</button>
+      </div>
+    </div>
+
+    <!-- Add Question Button -->
+    <div class="action-item add-question-wrapper">
+      <button id="addQuestionBtn" class="btn btn-success">
+        <i class="fa fa-plus"></i> Add Question
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+/* ===== Header ===== */
+.manage-questions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.manage-questions-header h1 {
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.manage-questions-header h1 i {
+  font-size: 1.5rem;
+  color: #2563eb;
+}
+
+/* ===== Actions Row ===== */
+.manage-questions-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Each action item */
+.action-item {
+  flex: 1 1 auto;
+  min-width: 150px;
+  position: relative;
+}
+
+/* Inputs */
+.action-item input {
+  width: 100%;
+  border-radius: 6px;
+  height: 36px;
+  padding: 0 10px;
+}
+
+/* Search icon */
+.action-item i.fa-search {
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  position: absolute;
+  color: #888;
+  font-size: 14px;
+}
+
+/* Buttons */
+.action-item button {
+  width: 100%;
+  border-radius: 6px;
+  font-weight: 500;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+/* Add Question wrapper */
+.add-question-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 120px;
+}
+
+/* Panels */
+#filterPanel, #statusListPanel {
+  min-width: 220px;
+  z-index: 2000;
+  transition: all 0.3s ease;
+}
+
+/* ===== RESPONSIVE: small screens ===== */
+@media (max-width: 768px) {
+  .manage-questions-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .manage-questions-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .action-item {
+    min-width: 100%;
+  }
+
+  .action-item button {
+    font-size: 1rem;
+    padding: 0.5rem 0;
+  }
+
+  .action-item input {
+    height: 40px;
+  }
+
+  #filterPanel, #statusListPanel {
+    position: relative !important;
+    width: 100%;
+    top: auto;
+    right: 0;
+    left: 0;
+    margin-top: 0.5rem;
+  }
+
+  .add-question-wrapper {
+    justify-content: flex-start;
+    width: 100%;
+  }
+}
+</style>
+
+<script>
+   // ✅ Robust sidebar highlighting
+    document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+      const currentPath = window.location.pathname;
+      const linkPath = new URL(link.href).pathname;
+      if (linkPath === currentPath) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+
+  // ===============================
+// Live Search Functionality
+// ===============================
+const liveSearchInput = document.getElementById('liveSearch');
+
+liveSearchInput.addEventListener('input', () => {
+  const query = liveSearchInput.value.toLowerCase();
+  const rows = questionsTable.querySelectorAll('tr[data-id]');
+  let visibleCount = 0;
+
+  rows.forEach(row => {
+    const title = row.children[1].innerText.toLowerCase();
+    const description = row.children[2].innerText.toLowerCase();
+    const category = row.children[3].innerText.toLowerCase();
+    const userEmail = row.children[4].innerText.toLowerCase();
+
+    const matches = title.includes(query) || description.includes(query) || category.includes(query) || userEmail.includes(query);
+    row.style.display = matches ? '' : 'none';
+    if (matches) visibleCount++;
+  });
+
+  // Show "No questions found" message if nothing matches
+  let noRow = document.getElementById('noQuestionsMsg');
+  if (!noRow) {
+    noRow = document.createElement('tr');
+    noRow.id = 'noQuestionsMsg';
+    noRow.innerHTML = '<td colspan="8" class="text-center text-danger">No questions found</td>';
+    questionsTable.appendChild(noRow);
+  }
+  noRow.style.display = visibleCount === 0 ? '' : 'none';
+});
+
+</script>
+          
+
+      <!-- Questions Table -->
+      <div class="table-responsive bg-white rounded shadow-sm p-3">
+        <table class="table table-hover text-center align-middle" id="questionsTable">
+          <thead class="table-dark">
+            <tr>
+              <th>#ID</th>
+              <th>Title</th>
+              <th>Description</th>
+              <th>Category</th>
+              <th>User Email</th>
+              <th>Answer Count</th>
+              <th>View Count</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (questions && questions.length > 0) { %>
+              <% questions.forEach(q => { %>
+                <tr data-id="<%= q.id %>">
+                  <td>Q<%= q.id.toString().padStart(3,'0') %></td>
+                  <td><%= q.title %></td>
+                  <td>
+                    <div class="desc-wrapper truncate-text"><%= q.description %></div>
+                    <span class="see-more" style="display:none;">See more</span>
+                  </td>
+                  <td><%= q.category_title %></td>
+                  <td><%= q.user_email %></td>
+                  <td><%= q.answer_count %></td>
+                  <td><%= q.view_count %></td>
+                  <td>
+                    <span class="statusBadge <%= q.status==='Published'?'statusPublished':q.status==='Pending'?'statusPending':'statusRejected'%>">
+                      <%= q.status %>
+                    </span>
+                  </td>
+                  <td style="display:flex; gap:5px; flex-wrap:wrap;">
+                    <button class="btn btn-sm btn-primary editBtn" title="Edit"><i class="bi bi-pencil-square"></i></button>
+                    <button class="btn btn-sm btn-danger deleteBtn" title="Delete"><i class="bi bi-trash"></i></button>
+                    <button class="btn btn-sm btn-info changeStatusBtn" title="Update Status"><i class="bi bi-arrow-repeat"></i></button>
+                  </td>
+                </tr>
+              <% }) %>
+            <% } else { %>
+              <tr id="noQuestionsMsg"><td colspan="8" class="text-center text-danger">No questions found</td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+      <div class="d-flex justify-content-end mt-3">
+  <div id="paginationInfo" class="me-3"></div>
+  <nav>
+    <ul id="questionsPagination" class="pagination"></ul>
+  </nav>
+</div>
+
+    </main>
+  </div>
+<style>
+  /* Wrap search, buttons, and filters on smaller screens */
+@media (max-width: 992px) {
+  .d-flex.gap-2 {
+    flex-wrap: wrap; /* Wrap search input and buttons */
+    gap: 0.5rem !important;
+  }
+
+  /* Search input full width on smaller screens */
+  #liveSearch {
+    min-width: 100% !important;
+  }
+
+  /* Filter panel and status panel take full width */
+  #filterPanel, #statusListPanel {
+    min-width: 100% !important;
+    right: 0 !important;
+  }
+
+  /* Buttons stretch if wrapped */
+  #filterBtn, #statusListBtn, #addQuestionBtn {
+    flex: 1 1 auto;
+    min-width: 120px;
+  }
+
+  /* Reduce heading font size on smaller devices */
+  h1.mb-4 {
+    font-size: 1.25rem !important;
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 576px) {
+  /* Table font smaller */
+  table {
+    font-size: 0.85rem;
+  }
+
+  /* Action buttons smaller */
+  table td .btn {
+    padding: 0.25rem 0.4rem;
+    font-size: 0.75rem;
+  }
+
+  /* Truncate description for mobile */
+  .desc-wrapper {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100px;
+    display: inline-block;
+  }
+
+  /* Make table scrollable */
+  .table-responsive {
+    overflow-x: auto;
+  }
+}
+
+</style>
+  
+
+  <!-- Add/Edit Question Modal -->
+  <div class="modal fade" id="addQuestionModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-dark text-white">
+          <h5 class="modal-title"><i class="fa fa-plus"></i> Add / Edit Question</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="addQuestionForm">
+            <div class="mb-3">
+              <label for="questionTitle" class="form-label">Title</label>
+              <input type="text" id="questionTitle" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label for="questionDescription" class="form-label">Description</label>
+              <textarea id="questionDescription" class="form-control" required></textarea>
+            </div>
+            <div class="mb-3">
+              <label for="questionCategory" class="form-label">Category</label>
+              <select id="questionCategory" class="form-select" required>
+                <% categories.forEach(cat => { %>
+                  <option value="<%= cat.id %>"><%= cat.title %></option>
+                <% }) %>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input type="text" id="email" class="form-control" required>
+            </div>
+            <div class="d-flex justify-content-end">
+              <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-success">Save</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+      // ===============================
+// See More / See Less functionality
+// ===============================
+document.querySelectorAll('#questionsTable tbody tr').forEach(row => {
+  const descWrapper = row.querySelector('.desc-wrapper');
+  const seeMoreBtn = row.querySelector('.see-more');
+
+  if (descWrapper && seeMoreBtn) {
+    // Clone node to measure full height
+    const clone = descWrapper.cloneNode(true);
+    clone.style.cssText = "display:block; -webkit-line-clamp:unset; -webkit-box-orient:unset; max-height:none; position:absolute; visibility:hidden;";
+    document.body.appendChild(clone);
+    const fullHeight = clone.scrollHeight;
+    document.body.removeChild(clone);
+
+    if (fullHeight > descWrapper.clientHeight) {
+      seeMoreBtn.style.display = "inline"; // show See more
+      seeMoreBtn.addEventListener('click', () => {
+        const expanded = descWrapper.classList.toggle('expanded');
+        if (expanded) {
+          descWrapper.style.webkitLineClamp = "unset";
+          seeMoreBtn.textContent = "See less";
+        } else {
+          descWrapper.style.webkitLineClamp = "2";
+          seeMoreBtn.textContent = "See more";
+        }
+      });
+    }
+  }
+});
+
+  // ===============================
+  // DOM Elements
+  // ===============================
+  const filterBtn = document.getElementById('filterBtn');
+  const filterPanel = document.getElementById('filterPanel');
+  const statusListBtn = document.getElementById('statusListBtn');
+  const statusListPanel = document.getElementById('statusListPanel');
+  const applyFilter = document.getElementById('applyFilter');
+  const addQuestionBtn = document.getElementById('addQuestionBtn');
+  const addQuestionForm = document.getElementById('addQuestionForm');
+  const questionsTable = document.querySelector('#questionsTable tbody');
+  const statuses = ['Published', 'Pending', 'Rejected'];
+
+  // ===============================
+  // Panel toggles
+  // ===============================
+  filterBtn.addEventListener('click', e => { e.stopPropagation(); togglePanel(filterPanel); });
+  statusListBtn.addEventListener('click', e => { e.stopPropagation(); togglePanel(statusListPanel); });
+  document.addEventListener('click', () => { filterPanel.style.display='none'; statusListPanel.style.display='none'; });
+  filterPanel.addEventListener('click', e => e.stopPropagation());
+  statusListPanel.addEventListener('click', e => e.stopPropagation());
+  function togglePanel(panel){
+    const other = panel===filterPanel?statusListPanel:filterPanel;
+    panel.style.display = panel.style.display==='block'?'none':'block';
+    other.style.display='none';
+  }
+
+  // ===============================
+  // Filter functionality
+  // ===============================
+  applyFilter.addEventListener('click', () => {
+    const title = document.getElementById('filterTitle').value;
+    const category = document.getElementById('filterCategory').value;
+    filterQuestions(title, category);
+    filterPanel.style.display='none';
+  });
+
+  statusListPanel.querySelectorAll('button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    // Remove active from all
+    statusListPanel.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    // Apply status filter
+    const status = btn.dataset.status;
+    filterQuestions(document.getElementById('filterTitle').value, 
+                    document.getElementById('filterCategory').value,
+                    status);
+
+    statusListPanel.style.display = 'none';
+  });
+});
+
+
+  function filterQuestions(title='', category='', status=''){
+    const rows = questionsTable.querySelectorAll('tr[data-id]');
+    let visibleCount = 0;
+    rows.forEach(row=>{
+      const cells=row.querySelectorAll('td');
+      const rowTitle=cells[1].innerText.toLowerCase();
+      const rowCategory=cells[3].innerText;
+      const rowStatus=cells[7].querySelector('.statusBadge').innerText;
+      const matches = (!title || rowTitle.includes(title.toLowerCase())) &&
+                (!category || rowCategory.toLowerCase() === category.toLowerCase()) &&
+                (!status || rowStatus === status);
+      row.style.display=matches?'':'none';
+      if(matches) visibleCount++;
+    });
+    let noRow=document.getElementById('noQuestionsMsg');
+    if(!noRow){ noRow=document.createElement('tr'); noRow.id='noQuestionsMsg'; noRow.innerHTML='<td colspan="8" class="text-center text-danger">No questions found</td>'; questionsTable.appendChild(noRow);}
+    noRow.style.display = visibleCount===0?'':'none';
+  }
+
+  function updateStatusBadge(span,status){
+    span.classList.remove('statusPublished','statusPending','statusRejected');
+    span.classList.add(status==='Published'?'statusPublished':status==='Pending'?'statusPending':'statusRejected');
+    span.innerText=status;
+  }
+  
+document.addEventListener('DOMContentLoaded', () => {
+  const table = document.getElementById('questionsTable');
+  
+  function getFilteredRows() {
+    const query = document.getElementById('liveSearch')?.value.toLowerCase() || '';
+    const filterTitle = document.getElementById('filterTitle')?.value.toLowerCase() || '';
+    const filterCategory = document.getElementById('filterCategory')?.value || '';
+    const statusBtnActive = document.querySelector('.status-list-panel button.active');
+    const filterStatus = statusBtnActive ? statusBtnActive.dataset.status : '';
+
+    return Array.from(tbody.querySelectorAll('tr[data-id]')).filter(row => {
+      const cells = row.children;
+      const title = cells[1].innerText.toLowerCase();
+      const description = cells[2].innerText.toLowerCase();
+      const category = cells[3].innerText;
+      const status = cells[7].querySelector('.statusBadge').innerText;
+
+      const matchesSearch = !query || title.includes(query) || description.includes(query) || category.toLowerCase().includes(query);
+      const matchesFilter = (!filterTitle || title.includes(filterTitle)) &&
+                            (!filterCategory || category === filterCategory) &&
+                            (!filterStatus || status === filterStatus);
+
+      return matchesSearch && matchesFilter;
+    });
+  }
+
+  function renderTable() {
+    const filteredRows = getFilteredRows();
+    const totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+
+    // Hide all rows
+    Array.from(tbody.querySelectorAll('tr[data-id]')).forEach(r => r.style.display = 'none');
+
+    // Show current page rows
+    const start = (currentPage - 1) * rowsPerPage;
+    const end = start + rowsPerPage;
+    const pageRows = filteredRows.slice(start, end);
+    pageRows.forEach((row, index) => {
+      row.style.display = '';
+      // Update #ID column dynamically
+      row.children[0].innerText = `Q${(start + index + 1).toString().padStart(3,'0')}`;
+    });
+  }
+
+  // Event listeners
+  document.getElementById('liveSearch')?.addEventListener('input', () => { currentPage = 1; renderTable(); });
+  document.getElementById('applyFilter')?.addEventListener('click', () => { currentPage = 1; renderTable(); });
+  document.querySelectorAll('.status-list-panel button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.status-list-panel button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentPage = 1;
+      renderTable();
+    });
+  });
+
+  // Initial render
+  renderTable();
+});
+</script>
+  <script>
+  // ===============================
+  // Row actions
+  // ===============================
+  function attachRowEvents(row){
+    const statusSpan=row.querySelector('.statusBadge');
+
+    row.querySelector('.changeStatusBtn')?.addEventListener('click', async ()=>{
+      const newStatus=statuses[(statuses.indexOf(statusSpan.innerText)+1)%statuses.length];
+      try{
+        const res = await fetch(`/adminquestions/update-status/${row.dataset.id}`,{
+          method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify({status:newStatus})
+        });
+        const data = await res.json();
+        updateStatusBadge(statusSpan,newStatus);
+      }catch{ alert('⚠️ Error updating status'); }
+    });
+
+
+     row.querySelector('.editBtn')?.addEventListener('click', () => {
+  const modalEl = document.getElementById('addQuestionModal');
+  const addModal = new bootstrap.Modal(modalEl);
+  const addQuestionForm = document.getElementById('addQuestionForm');
+
+  // Populate modal fields
+  document.getElementById('questionTitle').value = row.children[1].innerText;
+  document.getElementById('questionDescription').value = row.children[2].innerText;
+  document.getElementById('questionCategory').value = row.children[3].innerText;
+  document.getElementById('email').value = row.children[4].innerText;
+
+  addModal.show();
+
+  // Remove any old listeners to prevent duplicate submissions
+  addQuestionForm.replaceWith(addQuestionForm.cloneNode(true));
+  const newForm = document.getElementById('addQuestionForm');
+
+  newForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const title = document.getElementById('questionTitle').value.trim();
+    const desc = document.getElementById('questionDescription').value.trim();
+    const cat = document.getElementById('questionCategory').value;
+    const user_email = document.getElementById('email').value.trim();
+
+    if (!title || !desc || !cat || !user_email)
+      return showQuestionMessage('All fields are required', 'error');
+
+    try {
+      const res = await fetch(`/adminquestions/update/${row.dataset.id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, description: desc, category: cat, user_email })
+      });
+
+      const data = await res.json();
+      if (!data.success) return showQuestionMessage('❌ Failed to update question', 'error');
+
+      row.children[1].innerText = title;
+      row.children[2].innerText = desc;
+      row.children[3].innerText = cat;
+      row.children[4].innerText = user_email;
+
+      addModal.hide();
+      showQuestionMessage('✅ Question updated successfully', 'success');
+    } catch {
+      showQuestionMessage('⚠️ Error updating question', 'error');
+    }
+  });
+});
+  }
+  document.querySelectorAll('#questionsTable tbody tr[data-id]').forEach(row=>attachRowEvents(row));
+  document.querySelectorAll('.statusBadge').forEach(span=>updateStatusBadge(span,span.innerText));
+
+  </script>
+  <!-- Notification Styles -->
+<style>
+  #questionMessage {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 1055;
+    padding: 10px 20px;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: 500;
+    display: none;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  #questionMessage.show { display: block; opacity: 1; transform: translateX(0); }
+  #questionMessage.success { background-color: #28a745; }
+  #questionMessage.error { background-color: #dc3545; }
+  #questionMessage.info { background-color: #007bff; }
+</style>
+
+<div id="questionMessage"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // ==============================
+  // ELEMENTS & CONSTANTS
+  // ==============================
+  const table = document.getElementById('questionsTable');
+  const tbody = table.querySelector('tbody');
+  const rowsPerPage = 15;
+  let currentPage = 1;
+
+  const paginationContainer = document.getElementById('questionsPagination');
+  const paginationInfo = document.getElementById('paginationInfo');
+  const addQuestionBtn = document.getElementById('addQuestionBtn');
+  const addQuestionForm = document.getElementById('addQuestionForm');
+  const searchInput = document.getElementById('liveSearch');
+
+  // ==============================
+  // MESSAGE HANDLER
+  // ==============================
+  function showMessage(msg, type = 'success', duration = 3000) {
+    const msgEl = document.getElementById('questionMessage');
+    if (!msgEl) return;
+    msgEl.innerText = msg;
+    msgEl.className = `show ${type}`;
+    setTimeout(() => msgEl.classList.remove('show'), duration);
+  }
+
+  // ==============================
+  // GET & FILTER ROWS
+  // ==============================
+  function getRows() {
+    return Array.from(tbody.querySelectorAll('tr[data-id]'));
+  }
+
+  function getFilteredRows() {
+    const query = searchInput?.value.toLowerCase() || '';
+    const filterTitle = document.getElementById('filterTitle')?.value.toLowerCase() || '';
+    const filterCategory = document.getElementById('filterCategory')?.value || '';
+    const statusBtnActive = document.querySelector('.status-list-panel button.active');
+    const filterStatus = statusBtnActive?.dataset.status || '';
+
+    return getRows().filter(row => {
+      const title = row.children[1].innerText.toLowerCase();
+      const desc = row.children[2].innerText.toLowerCase();
+      const category = row.children[3].innerText;
+      const status = row.children[7].querySelector('.statusBadge').innerText;
+
+      const matchesSearch = !query || title.includes(query) || desc.includes(query) || category.toLowerCase().includes(query);
+      const matchesFilter =
+        (!filterTitle || title.includes(filterTitle)) &&
+        (!filterCategory || category === filterCategory) &&
+        (!filterStatus || status === filterStatus);
+
+      return matchesSearch && matchesFilter;
+    });
+  }
+
+  // ==============================
+  // RENDER TABLE
+  // ==============================
+  function showPage(page, rows) {
+    const start = (page - 1) * rowsPerPage;
+    const end = start + rowsPerPage;
+
+    setTimeout(() => {
+      rows.forEach((row, index) => {
+        row.style.display = index >= start && index < end ? '' : 'none';
+      });
+
+      // No Data Row
+      let noRow = document.getElementById('noQuestionsMsg');
+      if (!noRow) {
+        noRow = document.createElement('tr');
+        noRow.id = 'noQuestionsMsg';
+        noRow.innerHTML = '<td colspan="9" class="text-center text-danger">No questions found</td>';
+        tbody.appendChild(noRow);
+      }
+      noRow.style.display = rows.length === 0 ? '' : 'none';
+
+      tbody.style.opacity = '1';
+      currentPage = page;
+      renderPagination(rows);
+      updatePaginationInfo(rows.length, page);
+    }, 150);
+  }
+
+  function updatePaginationInfo(totalRows, page) {
+    const start = totalRows === 0 ? 0 : (page - 1) * rowsPerPage + 1;
+    const end = Math.min(page * rowsPerPage, totalRows);
+    paginationInfo.textContent = `Showing ${start} to ${end} of ${totalRows} questions`;
+  }
+
+  function renderPagination(rows) {
+    const totalPages = Math.ceil(rows.length / rowsPerPage);
+    paginationContainer.innerHTML = '';
+    if (totalPages <= 1) return;
+
+    const createPageItem = (text, disabled, page) => {
+      const li = document.createElement('li');
+      li.className = `page-item ${disabled ? 'disabled' : ''} ${currentPage === page ? 'active' : ''}`;
+      li.innerHTML = `<a class="page-link" href="#">${text}</a>`;
+      li.addEventListener('click', e => {
+        e.preventDefault();
+        if (!disabled) showPage(page, rows);
+      });
+      return li;
+    };
+
+    // Prev
+    paginationContainer.appendChild(createPageItem('«', currentPage === 1, currentPage - 1));
+
+    // Pages (max 5)
+    const maxVisible = 5;
+    let startPage = Math.max(currentPage - 2, 1);
+    let endPage = Math.min(startPage + maxVisible - 1, totalPages);
+    if (endPage - startPage < maxVisible - 1) startPage = Math.max(endPage - maxVisible + 1, 1);
+
+    for (let i = startPage; i <= endPage; i++) {
+      paginationContainer.appendChild(createPageItem(i, false, i));
+    }
+
+    // Next
+    paginationContainer.appendChild(createPageItem('»', currentPage === totalPages, currentPage + 1));
+  }
+
+  // ==============================
+  // FILTER & SEARCH EVENTS
+  // ==============================
+  function debounce(fn, delay) {
+    let timeout;
+    return (...args) => {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => fn(...args), delay);
+    };
+  }
+
+  searchInput?.addEventListener('input', debounce(() => {
+    const rows = getFilteredRows();
+    showPage(1, rows);
+  }, 200));
+
+  document.getElementById('applyFilter')?.addEventListener('click', () => {
+    const rows = getFilteredRows();
+    showPage(1, rows);
+  });
+
+  document.querySelectorAll('.status-list-panel button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.status-list-panel button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const rows = getFilteredRows();
+      showPage(1, rows);
+    });
+  });
+
+  // ==============================
+  // ROW ACTIONS (Add/Edit/Delete/Status)
+  // ==============================
+  function attachRowEvents(row) {
+    const statusSpan = row.querySelector('.statusBadge');
+    const statuses = ['Published', 'Pending', 'Rejected'];
+
+    // Change Status
+    row.querySelector('.changeStatusBtn')?.addEventListener('click', async () => {
+      const newStatus = statuses[(statuses.indexOf(statusSpan.innerText) + 1) % statuses.length];
+      try {
+        const res = await fetch(`/adminquestions/update-status/${row.dataset.id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: newStatus })
+        });
+        const data = await res.json();
+        if (data.success) {
+          statusSpan.className = `statusBadge ${
+            newStatus === 'Published' ? 'statusPublished' :
+            newStatus === 'Pending' ? 'statusPending' : 'statusRejected'
+          }`;
+          statusSpan.innerText = newStatus;
+          showMessage(`Status updated to ${newStatus}`, 'success');
+        }
+      } catch {
+        showMessage('⚠️ Error updating status', 'error');
+      }
+    });
+
+    // Delete
+    row.querySelector('.deleteBtn')?.addEventListener('click', async () => {
+      if (!confirm('Are you sure you want to delete this question?')) return;
+      try {
+        const res = await fetch(`/adminquestions/delete/${row.dataset.id}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (data.success) {
+          row.remove();
+          showMessage('Question deleted successfully', 'success');
+          const rows = getFilteredRows();
+          showPage(currentPage, rows);
+        } else showMessage('❌ Failed to delete question', 'error');
+      } catch {
+        showMessage('⚠️ Error deleting question', 'error');
+      }
+    });
+
+    // Edit
+    row.querySelector('.editBtn')?.addEventListener('click', () => {
+      const modalEl = document.getElementById('addQuestionModal');
+      const addModal = new bootstrap.Modal(modalEl);
+      addQuestionForm.reset();
+
+      document.getElementById('questionTitle').value = row.children[1].innerText;
+      document.getElementById('questionDescription').value = row.children[2].innerText;
+      document.getElementById('questionCategory').value = row.children[3].innerText;
+      document.getElementById('email').value = row.children[4].innerText;
+
+      addModal.show();
+
+      const handler = async e => {
+        e.preventDefault();
+        const title = document.getElementById('questionTitle').value.trim();
+        const desc = document.getElementById('questionDescription').value.trim();
+        const cat = document.getElementById('questionCategory').value;
+        const email = document.getElementById('email').value.trim();
+        if (!title || !desc || !cat || !email) return showMessage('All fields are required', 'error');
+
+        try {
+          const res = await fetch(`/adminquestions/update/${row.dataset.id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ title, description: desc, category: cat, user_email: email })
+          });
+          const data = await res.json();
+          if (!data.success) return showMessage('❌ Failed to update question', 'error');
+
+          row.children[1].innerText = title;
+          row.children[2].innerText = desc;
+          row.children[3].innerText = cat;
+          row.children[4].innerText = email;
+
+          addModal.hide();
+          showMessage('Question updated successfully', 'success');
+          const rows = getFilteredRows();
+          showPage(currentPage, rows);
+        } catch {
+          showMessage('⚠️ Error updating question', 'error');
+        }
+        addQuestionForm.removeEventListener('submit', handler);
+      };
+
+      addQuestionForm.addEventListener('submit', handler);
+    });
+  }
+
+  // Attach existing rows
+  getRows().forEach(row => attachRowEvents(row));
+
+  // ==============================
+  // ADD NEW QUESTION
+  // ==============================
+  addQuestionBtn.addEventListener('click', () => {
+    const addModal = new bootstrap.Modal(document.getElementById('addQuestionModal'));
+    addQuestionForm.reset();
+    addModal.show();
+  });
+
+  addQuestionForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const title = document.getElementById('questionTitle').value.trim();
+    const desc = document.getElementById('questionDescription').value.trim();
+    const cat = document.getElementById('questionCategory').value;
+    const email = document.getElementById('email').value.trim();
+    if (!title || !desc || !email) return showMessage('Title, Email and Description cannot be empty', 'error');
+
+    try {
+      const res = await fetch('/adminquestions/add', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, description: desc, category: cat, user_email: email })
+      });
+      const data = await res.json();
+      if (!data.success) return showMessage('❌ Failed to save question', 'error');
+
+      const newRow = document.createElement('tr');
+      newRow.dataset.id = data.insertId;
+      newRow.innerHTML = `
+        <td>Q${String(data.insertId).padStart(3, '0')}</td>
+        <td>${title}</td>
+        <td><div class="desc-wrapper truncate-text">${desc}</div><span class="see-more" style="display:none;">See more</span></td>
+        <td>${cat}</td>
+        <td>${email}</td>
+        <td>0</td>
+        <td>0</td>
+        <td><span class="statusBadge statusPending">Pending</span></td>
+        <td style="display:flex; gap:5px; flex-wrap:wrap;">
+          <button class="btn btn-sm btn-primary editBtn" title="Edit"><i class="bi bi-pencil-square"></i></button>
+          <button class="btn btn-sm btn-danger deleteBtn" title="Delete"><i class="bi bi-trash"></i></button>
+          <button class="btn btn-sm btn-info changeStatusBtn" title="Update Status"><i class="bi bi-arrow-repeat"></i></button>
+        </td>`;
+      tbody.appendChild(newRow);
+      attachRowEvents(newRow);
+      bootstrap.Modal.getInstance(document.getElementById('addQuestionModal')).hide();
+      showMessage('Question added successfully', 'success');
+      const rows = getFilteredRows();
+      showPage(currentPage, rows);
+    } catch {
+      showMessage('⚠️ Failed to add question', 'error');
+    }
+  });
+
+  // ==============================
+  // INITIAL RENDER
+  // ==============================
+  showPage(1, getFilteredRows());
+
+  // ==============================
+  // OBSERVER FOR DYNAMIC ROWS
+  // ==============================
+  const observer = new MutationObserver(() => {
+    const rows = getFilteredRows();
+    showPage(currentPage, rows);
+  });
+  observer.observe(tbody, { childList: true, subtree: true });
+});
+</script>
+
+</body>
+</html>

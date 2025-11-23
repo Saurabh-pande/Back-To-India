@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Update Category - Back To India Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/admin.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+  <%- include('partials/adminnavbar') %>
+
+  <div class="container-fluid d-flex gap-3 mt-3">
+    <!-- Sidebar -->
+    <nav class="container sidebar bg-dark text-light p-3" style="z-index: 1000;">
+      <ul class="nav flex-column">
+        <li class="nav-item mb-2"><a href="/admin" class="nav-link active"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+        <li class="nav-item mb-2"><a href="/admincommunity" class="nav-link"><i class="fa-solid fa-crown"></i> Master</a></li>
+        <li class="nav-item mb-2"><a href="/adminmanage" class="nav-link"><i class="fa-solid fa-users"></i> Users</a></li>
+        <li class="nav-item mb-2"><a href="/adminquestions" class="nav-link"><i class="fa-solid fa-question"></i> Questions</a></li>
+        <li class="nav-item mb-2"><a href="/admincategories" class="nav-link"><i class="fa-solid fa-tags"></i> Categories</a></li>
+        <li class="nav-item mb-2"><a href="/updatecategory" class="nav-link active"><i class="fa-solid fa-pen-to-square"></i> Update Category</a></li>
+        <li class="nav-item mb-2"><a href="/addmentor" class="nav-link active"><i class="fas fa-chalkboard-teacher"></i> Add Mentor</a></li>
+
+        <!-- Feedback -->
+        <li class="nav-item mb-2 position-relative">
+          <a href="/adminfeedback" class="nav-link <%= feedbackCount > 0 ? 'active' : '' %>">
+            <i class="fa-solid fa-comments"></i> Feedback
+            <% if (feedbackCount > 0) { %>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="left:90%!important;"><%= feedbackCount %></span>
+            <% } %>
+          </a>
+        </li>
+
+        <li class="nav-item mb-2"><a href="/cmscommunity" class="nav-link"><i class="fa-solid fa-users-gear"></i> Community</a></li>
+
+        <!-- Mentor Requests -->
+        <li class="nav-item mb-2 position-relative">
+          <a href="/adminmentor" class="nav-link">
+            <i class="fa-solid fa-handshake"></i> Mentor Requests
+            <% if (requestsCount > 0) { %>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="left:90%!important;"><%= requestsCount %></span>
+            <% } %>
+          </a>
+        </li>
+
+        <!-- Contact Requests -->
+        <li class="nav-item mb-2 position-relative">
+          <a href="/admincontact" class="nav-link">
+            <i class="fa-solid fa-envelope"></i> Contact Requests
+            <% if (unacceptedCount > 0) { %>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="left:90%!important;"><%= unacceptedCount %></span>
+            <% } %>
+          </a>
+        </li>
+
+        <!-- Support -->
+        <li class="nav-item mb-2 position-relative">
+          <a href="/adminsupport" class="nav-link">
+            <i class="fa-solid fa-headset"></i> Support
+            <% if (supportCount > 0) { %>
+              <span class="position-absolute badge rounded-pill bg-danger badge-position" style="left:82%!important; top:-21%;"><%= supportCount %></span>
+            <% } %>
+          </a>
+        </li>
+
+        <li class="nav-item mb-2"><a href="/cms" class="nav-link"><i class="fa-solid fa-house"></i> CMS</a></li>
+        <li class="nav-item mt-auto"><a href="/adminlogout" class="nav-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+      </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow-1 p-4 bg-light rounded shadow-sm">
+      <h3 class="mb-4">Manage Category Data</h3>
+
+      <!-- Category Selector -->
+      <div class="mb-3">
+        <label for="categorySelect" class="form-label">Select Category</label>
+        <select id="categorySelect" class="form-control">
+          <option value="">-- Select Category --</option>
+          <% categories.forEach(cat => { %>
+            <option value="<%= cat.link_url.replace('/', '') %>"><%= cat.title %></option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div class="row gap-3">
+        <!-- Dynamic Form -->
+        <div class="col-lg-4 bg-white p-3 rounded shadow-sm">
+          <form id="dynamicForm"></form>
+        </div>
+
+        <!-- Dynamic Table -->
+        <div class="col-lg-7 table-responsive bg-white p-3 rounded shadow-sm">
+          <table id="dynamicTable" class="table table-hover text-center align-middle">
+            <thead class="table-dark">
+              <tr id="tableHeader"></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const categorySelect = document.getElementById('categorySelect');
+    const dynamicForm = document.getElementById('dynamicForm');
+    const dynamicTable = document.querySelector('#dynamicTable tbody');
+    const tableHeader = document.getElementById('tableHeader');
+    const formContainer = document.querySelector('.col-lg-4');
+
+    let currentCategory = '';
+    let currentFields = [];
+    let currentIdField = '';
+    let editId = null;
+
+    const addButton = document.createElement('button');
+    addButton.className = 'btn btn-success mb-3 w-100';
+    addButton.innerHTML = '<i class="fa fa-plus-circle"></i> Add New Entry';
+    addButton.style.display = 'none';
+    formContainer.prepend(addButton);
+
+    const fieldTemplates = {
+      category_id: { label: 'Category', type: 'select' },
+      sector: { label: 'Title / Sector', type: 'text' },
+      description: { label: 'Description', type: 'textarea' },
+      work_culture_title: { label: 'Work Culture Title', type: 'text' },
+      work_culture_description: { label: 'Work Culture Description', type: 'textarea' },
+      name: { label: 'Name', type: 'text' },
+      address: { label: 'Address', type: 'text' },
+      city: { label: 'City', type: 'text' },
+      state: { label: 'State', type: 'text' },
+      country: { label: 'Country', type: 'text' },
+      latitude: { label: 'Latitude', type: 'number', step: '0.0000001' },
+      longitude: { label: 'Longitude', type: 'number', step: '0.0000001' }
+    };
+
+    function showMessage(message, type='success') {
+      let msgBox = document.getElementById('showMessage');
+      if (!msgBox) {
+        msgBox = document.createElement('div');
+        msgBox.id = 'showMessage';
+        msgBox.className = `alert alert-${type} position-fixed top-0 end-0 m-4 shadow-lg`;
+        msgBox.style.display = 'none';
+        msgBox.style.zIndex = '2000';
+        msgBox.style.transition = 'opacity 0.3s ease';
+        document.body.appendChild(msgBox);
+      }
+      msgBox.textContent = message;
+      msgBox.className = `alert alert-${type} position-fixed top-0 end-0 m-4 shadow-lg`;
+      msgBox.style.display = 'block';
+      msgBox.style.opacity = '1';
+      setTimeout(() => {
+        msgBox.style.opacity = '0';
+        setTimeout(() => msgBox.style.display='none', 300);
+      }, 3000);
+    }
+
+    function createField(name) {
+      const info = fieldTemplates[name] || { label: name, type: 'text' };
+      const div = document.createElement('div');
+      div.classList.add('mb-3');
+
+      const label = document.createElement('label');
+      label.textContent = info.label;
+      label.classList.add('form-label');
+      div.appendChild(label);
+
+      let input;
+      if (info.type === 'textarea') input = document.createElement('textarea'), input.rows=2;
+      else if (info.type === 'select') {
+        input = document.createElement('select');
+        input.classList.add('form-select');
+        input.id = 'form_' + name;
+        input.innerHTML = '<option value="">-- Select --</option>';
+        categories.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c.id;
+          opt.textContent = c.title;
+          input.appendChild(opt);
+        });
+      } else input = document.createElement('input'), input.type = info.type, info.step && (input.step = info.step);
+
+      input.classList.add('form-control');
+      if(info.type!=='select') input.id='form_'+name;
+      div.appendChild(input);
+      return div;
+    }
+
+    function renderFormFields(fields){
+      dynamicForm.innerHTML='';
+      fields.forEach(f=>dynamicForm.appendChild(createField(f)));
+      const submitBtn=document.createElement('button');
+      submitBtn.type='submit';
+      submitBtn.id='submitBtn';
+      submitBtn.className='btn btn-primary w-100';
+      submitBtn.textContent='Add Entry';
+      dynamicForm.appendChild(submitBtn);
+    }
+
+    function renderTableHeader(fields){
+      tableHeader.innerHTML='';
+      ['No.','ID',...fields.map(f=>fieldTemplates[f]?.label||f),'Actions'].forEach(text=>{
+        const th=document.createElement('th');
+        th.textContent=text;
+        tableHeader.appendChild(th);
+      });
+    }
+
+   async function fetchData(){
+  if(!currentCategory) return;
+  let url = `/updatecategory/manageData/${currentCategory}`;
+
+  // ✅ If category is NOT static, it's dynamic — backend will use dynamic_pages
+  const staticCats = ['job','housing','school','health','education','hills','tax','map'];
+  if(!staticCats.includes(currentCategory) && document.getElementById('form_category_id')) {
+    url += `?category_id=${document.getElementById('form_category_id').value}`;
+  }
+
+  const res = await fetch(url);
+  const data = await res.json();
+  if(!data.success) return showMessage('Failed to fetch data.', 'danger');
+
+  dynamicTable.innerHTML='';
+  data.data.forEach((item,index)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td>${index+1}</td>
+      <td>${item[data.idField]}</td>
+      ${currentFields.map(f=>`<td>${item[f]||''}</td>`).join('')}
+      <td>
+        <button class="btn btn-sm btn-warning me-2"><i class="fa fa-edit"></i></button>
+        <button class="btn btn-sm btn-danger"><i class="fa fa-trash"></i></button>
+      </td>
+    `;
+    const [editBtn,deleteBtn]=tr.querySelectorAll('button');
+    editBtn.onclick=()=>fillFormForEdit(item);
+    deleteBtn.onclick=()=>deleteEntry(item[data.idField]);
+    dynamicTable.appendChild(tr);
+  });
+}
+
+    function fillFormForEdit(item){
+      editId=item[currentIdField];
+      currentFields.forEach(f=>{ const input=document.getElementById('form_'+f); input && (input.value=item[f]||''); });
+      const submitBtn=document.getElementById('submitBtn');
+      submitBtn.textContent='Update Entry';
+      submitBtn.classList.replace('btn-primary','btn-success');
+      showMessage(`Editing entry #${editId}`,'warning');
+      dynamicForm.scrollIntoView({behavior:'smooth'});
+    }
+
+    addButton.addEventListener('click',()=>{
+      editId=null;
+      dynamicForm.reset();
+      const submitBtn=document.getElementById('submitBtn');
+      if(submitBtn) submitBtn.textContent='Add Entry', submitBtn.classList.replace('btn-success','btn-primary');
+      showMessage('Ready to add a new entry','info');
+      dynamicForm.scrollIntoView({behavior:'smooth'});
+    });
+
+    async function deleteEntry(id){
+      if(!confirm('Are you sure you want to delete this entry?')) return;
+      const res=await fetch(`/updatecategory/manageData/${currentCategory}/${id}`,{method:'DELETE'});
+      const data=await res.json();
+      if(data.success){ showMessage('Entry deleted successfully!','success'); fetchData(); } 
+      else showMessage('Failed to delete entry.','danger');
+    }
+
+    dynamicForm.addEventListener('submit', async e=>{
+      e.preventDefault();
+      if(!currentCategory) return showMessage('Please select a category first.','danger');
+      const payload={};
+      currentFields.forEach(f=>payload[f]=document.getElementById('form_'+f).value.trim());
+      const method=editId?'PUT':'POST';
+      const url=editId?`/updatecategory/manageData/${currentCategory}/${editId}`:`/updatecategory/manageData/${currentCategory}`;
+      const res=await fetch(url,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      const data=await res.json();
+      if(data.success){
+        fetchData();
+        dynamicForm.reset();
+        editId=null;
+        const submitBtn=document.getElementById('submitBtn');
+        submitBtn.textContent='Add Entry';
+        submitBtn.classList.replace('btn-success','btn-primary');
+        showMessage(method==='PUT'?'Entry updated successfully!':'New entry added successfully!','success');
+      } else showMessage('Operation failed. Try again.','danger');
+    });
+
+    categorySelect.addEventListener('change', async ()=>{
+      currentCategory=categorySelect.value;
+      if(!currentCategory) return;
+      const res=await fetch(`/updatecategory/manageData/${currentCategory}`);
+      const data=await res.json();
+      if(!data.success) return showMessage('Failed to fetch category data.','danger');
+      currentFields=data.fields;
+      currentIdField=data.idField;
+      renderFormFields(currentFields);
+      renderTableHeader(currentFields);
+      addButton.style.display='block';
+      fetchData();
+    });
+
+    // ===== Sidebar Highlighting =====
+    const currentPath = window.location.pathname;
+    document.querySelectorAll('.sidebar .nav-link').forEach(link=>{
+      const linkPath = new URL(link.href).pathname;
+      link.classList.toggle('active', linkPath===currentPath);
+    });
+
+    // ===== Category Tab Clicks =====
+    const categoryLinks=document.querySelectorAll('.category-link');
+    const categoryContent=document.getElementById('categoryContent');
+    categoryLinks.forEach(link=>{
+      link.addEventListener('click', async e=>{
+        e.preventDefault();
+        const category=link.dataset.category;
+        try{
+          const res=await fetch(`/admincommunity/page/${category}`);
+          if(!res.ok) throw new Error('Failed to load category page.');
+          const html=await res.text();
+          categoryContent.innerHTML=html;
+        }catch(err){
+          console.error(err);
+          categoryContent.innerHTML='<p class="text-danger">Failed to load category content.</p>';
+        }
+      });
+    });
+  });
+  </script>
+</body>
+</html>

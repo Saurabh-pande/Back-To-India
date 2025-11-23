@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Back To India</title>
+  <link rel="stylesheet" href="loginstyle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-box">
+      <h1 class="brand">Back To India</h1>
+      <h2>Welcome Back</h2>
+      <p class="subtitle">Sign in to access your dashboard</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" required>
+        </div>
+
+        <div class="form-options">
+          <label><input type="checkbox"> Remember me</label>
+          <a href="#">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn"><a href="home.html">Login</a></button>
+        <p class="signup-text">Don’t have an account? <a href="signup.html">Sign up</a></p>
+      </form>
+    </div>
+
+    <div class="info-box">
+      <h2>Why Join Us?</h2>
+      <ul>
+        <li>🌍 Connect with Indians moving back home</li>
+        <li>🏠 Explore housing, schools, and jobs</li>
+        <li>💬 Join community discussions & forums</li>
+        <li>📈 Access curated relocation checklists</li>
+        <li>🔒 Safe & secure platform</li>
+      </ul>
+
+      <div class="extra-sections">
+        <div>
+          <h3>Need Help?</h3>
+          <p>Visit our <a href="#">Help Center</a> or contact <a href="#">Support</a>.</p>  
+        </div>
+        <div>
+          <h3>About Us</h3>
+          <p>Back To India helps families and professionals transition smoothly while returning home.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Back To India. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Redirect on login
+    const loginForm = document.getElementById("loginForm");
+
+    loginForm.addEventListener("submit", function(e) {
+      e.preventDefault(); // prevent form reload
+
+      // Optionally, you can check email/password here
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      // For testing, this will redirect for any email/password
+      window.location.href = "home.html"; // <-- replace with your actual admin page URL
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up - Back To India</title>
+  <link rel="stylesheet" href="/css/signup.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="signup-container">
+    <div class="signup-box">
+      <h1 class="brand">Back To India</h1>
+      <h2>Create Account</h2>
+      <p class="subtitle">Sign up to access your dashboard</p>
+
+      <form method="POST" action="/signupRoutes">
+        <div class="form-group">
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" name="username" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        </div>
+
+        <div class="form-group">
+          <label for="confirm-password">Confirm Password</label>
+          <input type="password" id="confirm-password" name="confirmPassword" placeholder="Confirm your password" required>
+          <p id="password-message" style="margin-top:5px;font-size:14px;"></p>
+        </div>
+
+        <button type="submit" class="btn">Sign Up</button>
+        <p class="login-text">Already have an account? <a href="/login">Login</a></p>
+      </form>
+    </div>
+
+    <div class="info-box">
+      <h2>Why Join Us?</h2>
+      <ul>
+        <li>🌍 Connect with Indians moving back home</li>
+        <li>🏠 Explore housing, schools, and jobs</li>
+        <li>💬 Join community discussions & forums</li>
+        <li>📈 Access curated relocation checklists</li>
+        <li>🔒 Safe & secure platform</li>
+      </ul>
+
+      <div class="extra-sections">
+        <div>
+          <h3>Need Help?</h3>
+          <p>Visit our <a href="/loginhelpcenter">Help Center</a> or contact <a href="/support">Support</a>.</p>
+        </div>
+        <div>
+          <h3>About Us</h3>
+          <p>Back To India helps families and professionals transition smoothly while returning home.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Back To India. All rights reserved.</p>
+  </footer>
+
+  <script>
+     const password = document.getElementById('password');
+  const confirmPassword = document.getElementById('confirm-password');
+  const passwordMessage = document.getElementById('password-message');
+
+  function checkPasswordMatch() {
+    if (confirmPassword.value === "") {
+      passwordMessage.textContent = "";
+      return false;
+    }
+    if (password.value === confirmPassword.value) {
+      passwordMessage.textContent = "Passwords match ✅";
+      passwordMessage.style.color = "green";
+      return true;
+    } else {
+      passwordMessage.textContent = "Passwords do not match ❌";
+      passwordMessage.style.color = "red";
+      return false;
+    }
+  }
+
+  password.addEventListener('input', checkPasswordMatch);
+  confirmPassword.addEventListener('input', checkPasswordMatch);
+  
+  </script>
+</body>
+</html>

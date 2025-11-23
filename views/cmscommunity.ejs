@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Admin Community Master - Back To India</title>
+
+<!-- Bootstrap & Fonts -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="/css/admin.css">
+
+<style>
+.my-4 { margin-left: 110px; }
+.admin-container { min-height: 100vh; }
+#iconPreview i, #editIconPreview i { vertical-align: middle; margin-right: 5px; }
+@media(max-width: 767px) { .container.my-4 { margin-left: 0; padding: 10px; } }
+
+.category-link.active {
+  background-color: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+}
+
+</style>
+</head>
+<body>
+
+<%- include('partials/adminnavbar') %>
+
+<div class="admin-container d-flex">
+
+ <!-- Sidebar -->
+  <nav class="container sidebar bg-dark text-light p-3" style="z-index: 1000;">
+      <ul class="nav flex-column">
+        <li class="nav-item mb-2">
+          <a href="/admin" class="nav-link">
+            <i class="fa-solid fa-gauge"></i> Dashboard
+          </a>
+        </li>
+        <li class="nav-item mb-2"><a href="/admincommunity" class="nav-link"><i class="fa-solid fa-crown"></i> Master</a></li>
+        <li class="nav-item mb-2">
+          <a href="/adminmanage" class="nav-link">
+            <i class="fa-solid fa-users"></i> Users
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="/adminquestions" class="nav-link">
+            <i class="fa-solid fa-question"></i> Questions
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="/admincategories" class="nav-link">
+            <i class="fa-solid fa-tags"></i> Categories
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+  <a href="/updatecategory" class="nav-link active">
+    <i class="fa-solid fa-pen-to-square"></i> Update Category
+  </a>
+</li>
+        <li class="nav-item mb-2">
+          <a href="/addmentor" class="nav-link active">
+            <i class="fas fa-chalkboard-teacher"></i>   Add Mentor
+          </a>
+        </li>
+        <li class="nav-item mb-2 position-relative">
+  <a href="/adminfeedback" class="nav-link <%= (typeof feedbackCount !== 'undefined' && feedbackCount > 0) ? 'active' : '' %>">
+  <i class="fa-solid fa-comments"></i> Feedback
+  <% if (typeof feedbackCount !== 'undefined' && feedbackCount > 0) { %>
+    <span id="feedbackBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="left: 90% !important;">
+      <%= feedbackCount %>
+    </span>
+  <% } %>
+</a>
+</li>
+
+          <li class="nav-item mb-2">
+          <a href="/cmscommunity" class="nav-link">
+            <i class="fa-solid fa-users-gear"></i> Community
+          </a>
+        </li>
+        <li class="nav-item mb-2 position-relative">
+  <a href="/adminmentor" id="mentorLink" class="nav-link">
+    <i class="fa-solid fa-handshake"></i> Mentor Requests
+    <% if (typeof requestsCount !== 'undefined' && requestsCount > 0) { %>
+      <span id="mentorBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="left: 90% !important;">
+        <%= requestsCount %>
+      </span>
+    <% } %>
+  </a>
+</li>
+        <li class="nav-item mb-2 position-relative">
+          <a href="/admincontact" class="nav-link ">
+            <i class="fa-solid fa-envelope"></i> Contact Requests
+            <% if (typeof unacceptedCount !== 'undefined' && unacceptedCount > 0) { %>
+              <span id="contactBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="left: 90% !important;">
+                <%= unacceptedCount %>
+              </span>
+            <% } %>
+          </a>
+        </li>
+         <!-- Support Menu with Badge -->
+        <li class="nav-item mb-2 position-relative">
+          <a href="/adminsupport" class="nav-link">
+            <i class="fa-solid fa-headset"></i> Support
+            <% if (supportCount > 0) { %>
+              <span id="supportBadge" class="position-absolute badge rounded-pill bg-danger badge-position" style="left: 82% !important; top: -21%;">
+                <%= supportCount %>
+              </span>
+            <% } %>
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="/cms" class="nav-link">
+            <i class="fa-solid fa-house"></i> Cms
+          </a>
+        </li>
+        <li class="nav-item mt-auto">
+          <a href="/adminlogout" class="nav-link">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+<div class="container my-4">
+
+  <h1 class="mb-4 text-light">
+    <i class="fa-solid fa-users-gear"></i>
+    <span style="color: #2563eb;"> Community </span>
+  </h1>
+
+  <div class="row g-4">
+
+  <!-- Add Form -->
+  <div class="col-md-6">
+    <div class="card shadow-sm p-4 h-100" style="border-radius: 10px; border: 1px solid #e0e0e0;">
+      <h5 class="mb-4">Add Community Category</h5>
+
+      <form id="categoryForm">
+
+        <!-- Row 1: Select Category + Category Name -->
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label fw-bold">Select Category Type</label>
+            <select id="categorySelect" class="form-select">
+              <option value="">-- Select a category --</option>
+              <% categories.forEach(cat => { %>
+                <option value="<%= cat.community_id %>"><%= cat.category %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold">Category Name</label>
+            <input type="text" id="catName" class="form-control" required>
+          </div>
+        </div>
+
+        <!-- Row 2: Icon + Link -->
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label fw-bold">Select Icon</label>
+            <select id="catIcon" class="form-select">
+      <option value="">-- Select an icon --</option>
+
+      <!-- General Icons -->
+      <option value="fa-solid fa-people-group">👥 People Group</option>
+      <option value="fa-solid fa-star">⭐ Star</option>
+      <option value="fa-solid fa-heart">❤️ Heart</option>
+      <option value="fa-solid fa-user">👤 User</option>
+      <option value="fa-solid fa-users">👥 Users</option>
+      <option value="fa-solid fa-comments">💬 Comments</option>
+      <option value="fa-solid fa-envelope">✉️ Envelope</option>
+      <option value="fa-solid fa-phone">📞 Phone</option>
+      <option value="fa-solid fa-house">🏠 House</option>
+      <option value="fa-solid fa-briefcase">💼 Briefcase</option>
+      <option value="fa-solid fa-globe">🌍 Globe</option>
+
+      <!-- Technology Icons -->
+      <option value="fa-solid fa-computer">💻 Computer</option>
+      <option value="fa-solid fa-mobile">📱 Mobile</option>
+      <option value="fa-solid fa-camera">📷 Camera</option>
+      <option value="fa-solid fa-robot">🤖 Robot</option>
+      <option value="fa-solid fa-microchip">💾 Microchip</option>
+      <option value="fa-solid fa-keyboard">⌨️ Keyboard</option>
+      <option value="fa-solid fa-cloud">☁️ Cloud</option>
+      <option value="fa-solid fa-wifi">📶 WiFi</option>
+      <option value="fa-solid fa-code">💻 Code</option>
+      <option value="fa-solid fa-database">🗄️ Database</option>
+
+      <!-- Business & Finance -->
+      <option value="fa-solid fa-coins">🪙 Coins</option>
+      <option value="fa-solid fa-chart-line">📈 Chart Line</option>
+      <option value="fa-solid fa-credit-card">💳 Credit Card</option>
+      <option value="fa-solid fa-wallet">👛 Wallet</option>
+      <option value="fa-solid fa-store">🏪 Store</option>
+      <option value="fa-solid fa-money-bill">💵 Money Bill</option>
+      <option value="fa-solid fa-briefcase">💼 Briefcase</option>
+      <option value="fa-solid fa-handshake">🤝 Handshake</option>
+      <option value="fa-solid fa-file-invoice">🧾 Invoice</option>
+      <option value="fa-solid fa-building">🏢 Building</option>
+
+      <!-- Education -->
+      <option value="fa-solid fa-book">📚 Book</option>
+      <option value="fa-solid fa-graduation-cap">🎓 Graduation Cap</option>
+      <option value="fa-solid fa-chalkboard">🖋️ Chalkboard</option>
+      <option value="fa-solid fa-pencil">✏️ Pencil</option>
+      <option value="fa-solid fa-ruler">📏 Ruler</option>
+      <option value="fa-solid fa-flask">⚗️ Flask</option>
+      <option value="fa-solid fa-lightbulb">💡 Lightbulb</option>
+      <option value="fa-solid fa-brain">🧠 Brain</option>
+      <option value="fa-solid fa-microscope">🔬 Microscope</option>
+      <option value="fa-solid fa-atom">⚛️ Atom</option>
+
+      <!-- Travel & Places -->
+      <option value="fa-solid fa-plane">✈️ Plane</option>
+      <option value="fa-solid fa-car">🚗 Car</option>
+      <option value="fa-solid fa-bus">🚌 Bus</option>
+      <option value="fa-solid fa-train">🚆 Train</option>
+      <option value="fa-solid fa-ship">🚢 Ship</option>
+      <option value="fa-solid fa-map">🗺️ Map</option>
+      <option value="fa-solid fa-location-dot">📍 Location</option>
+      <option value="fa-solid fa-mountain">🏔️ Mountain</option>
+      <option value="fa-solid fa-tree">🌳 Tree</option>
+      <option value="fa-solid fa-city">🏙️ City</option>
+
+      <!-- Sports & Entertainment -->
+      <option value="fa-solid fa-football">🏈 Football</option>
+      <option value="fa-solid fa-basketball">🏀 Basketball</option>
+      <option value="fa-solid fa-table-tennis">🏓 Table Tennis</option>
+      <option value="fa-solid fa-music">🎵 Music</option>
+      <option value="fa-solid fa-film">🎬 Film</option>
+      <option value="fa-solid fa-gamepad">🎮 Gamepad</option>
+      <option value="fa-solid fa-palette">🎨 Palette</option>
+      <option value="fa-solid fa-guitar">🎸 Guitar</option>
+      <option value="fa-solid fa-medal">🏅 Medal</option>
+      <option value="fa-solid fa-fire">🔥 Fire</option>
+
+      <!-- Miscellaneous -->
+      <option value="fa-solid fa-clock">⏰ Clock</option>
+      <option value="fa-solid fa-calendar">📅 Calendar</option>
+      <option value="fa-solid fa-bell">🔔 Bell</option>
+      <option value="fa-solid fa-paperclip">📎 Paperclip</option>
+      <option value="fa-solid fa-trash">🗑️ Trash</option>
+      <option value="fa-solid fa-lock">🔒 Lock</option>
+      <option value="fa-solid fa-unlock">🔓 Unlock</option>
+      <option value="fa-solid fa-cog">⚙️ Cog</option>
+      <option value="fa-solid fa-bolt">⚡ Bolt</option>
+      <option value="fa-solid fa-circle-info">ℹ️ Info</option>
+
+      </select>
+            <div id="iconPreview" class="mt-2" style="font-size: 1.5rem;"></div>
+          </div>
+          <div class="col-md-6">
+          <label class="form-label fw-bold">Link</label>
+          <input type="text" id="catLink" name="link" class="form-control" readonly placeholder="Auto-generated link">
+        </div>
+      </div>
+
+      <!-- Row 3: Description -->
+      <div class="mb-3">
+        <label class="form-label fw-bold">Description</label>
+        <textarea id="catDescription" name="description" class="form-control" rows="2" placeholder="Enter category description"></textarea>
+      </div>
+
+      <!-- Row 4: Button Name -->
+      <div class="mb-3">
+        <label class="form-label fw-bold">Button Name</label>
+        <input type="text" id="catButtonName" name="button_name" class="form-control" placeholder="Enter button name">
+      </div>
+
+      <!-- Row 5: Background Image -->
+      <div class="mb-3" style="display: none;">
+        <label class="form-label fw-bold">Background Image</label>
+        <input type="file" id="catBgImage" name="bg_image" class="form-control" accept="image/*">
+        <img id="catBgPreview" src="" alt="Preview" style="display:none; margin-top:10px; max-width:100%; border-radius:6px;">
+      </div>
+
+      <!-- Row 6: Page Header + Page Description -->
+      <div class="row g-3 mb-3" style="display: none;">
+        <div class="col-md-6">
+          <label class="form-label fw-bold">Page Header</label>
+          <input type="text" id="catPageHeader" name="page_header" class="form-control" placeholder="Page Header">
+        </div>
+        <div class="col-md-6" style="display: none;">
+          <label class="form-label fw-bold">Page Description</label>
+          <textarea id="catPageDescription" name="page_description" class="form-control" rows="2" placeholder="Page Description"></textarea>
+        </div>
+      </div>
+
+      <!-- Row 7: Global Title + Global Content -->
+      <div class="row g-3 mb-3" style="display: none;">
+        <div class="col-md-6">
+          <label class="form-label fw-bold">Main Heading</label>
+          <input type="text" id="catGlobalTitle" name="globalTitle" class="form-control" placeholder="Global Section Title">
+        </div>
+        <div class="col-md-6" style="display: none;">
+          <label class="form-label fw-bold">Main Description</label>
+          <textarea id="catGlobalContent" name="globalContent" class="form-control" rows="2" placeholder="Global Content"></textarea>
+        </div>
+      </div>
+
+      <!-- Row 8: Global Sub Content -->
+      <div class="mb-3" style="display: none;">
+        <label class="form-label fw-bold">Main Sub Description</label>
+        <textarea id="catGlobalSubContent" name="globalSubContent" class="form-control" rows="2" placeholder="Global Sub Content"></textarea>
+      </div>
+
+      <div class="d-flex justify-content-end mt-3">
+        <button type="submit" class="btn btn-success px-4">
+          <i class="fa-solid fa-plus"></i>&nbsp;Add Category
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+ <!-- Table: Show Community Categories -->
+<div class="container col-md-6" style="margin-top: 22px;">
+  <div class="card shadow-sm p-4 h-100" style="border-radius: 10px; border: 1px solid #e0e0e0;">
+    <h5 class="mb-3">Community Categories</h5>
+<table class="table table-bordered table-hover" id="communityTable">
+  <thead class="table-light">
+    <tr>
+      <th>#</th> <!-- Auto-number -->
+      <th>Category</th>
+      <th>Description</th>
+      <th>Icon</th>
+      <th>Button Name</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% savedCategories.forEach(cat => { %>
+      <tr data-id="<%= cat.community_id %>">
+        <td></td> <!-- Auto-number handled by JS -->
+        <td><%= cat.category %></td>
+        <td><%= cat.description %></td>
+        <td><i class="<%= cat.icon %>" style="color:#2563eb"></i></td>
+        <td><%= cat.button_name %></td>
+        <td>
+          <button class="btn btn-sm me-1 updateBtn" data-id="<%= cat.community_id %>" style="background-color:#ffc107;">
+            <i class="fa-solid fa-pen-to-square me-1"></i> Update
+          </button>
+          <button class="btn btn-sm btn-danger deleteBtn" data-id="<%= cat.community_id %>">
+            <i class="fa-solid fa-trash me-1"></i> Delete
+          </button>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<!-- Pagination -->
+<nav id="paginationNav" class="mt-3"></nav>
+
+  </div>
+</div>
+</div>
+<style>
+          /* Fixed bottom container for Select Icon and Preview */
+.fixed-bottom-icon-bar {
+  position: fixed;
+  bottom: 0;
+  left: 110px; /* Adjust if sidebar width changes */
+  right: 0;
+  height: 120px; /* Set desired height */
+  background-color: #fff;
+  border-top: 2px solid #ddd;
+  padding: 15px 25px;
+  box-shadow: 0 -3px 10px rgba(0,0,0,0.1);
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* For smaller screens */
+@media (max-width: 768px) {
+  .fixed-bottom-icon-bar {
+    left: 0;
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+            #catLink[readonly] {
+              background-color: #e9ecef;
+              cursor: not-allowed;
+            }
+          </style>
+  </div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+  const table = document.getElementById('communityTable');
+  const tbody = table.querySelector('tbody');
+  const paginationNav = document.getElementById('paginationNav');
+  let rows = Array.from(tbody.querySelectorAll('tr'));
+  const rowsPerPage = 5; // number of rows per page
+  let currentPage = 1;
+
+  function displayPage(page = 1) {
+    currentPage = page;
+    const start = (page - 1) * rowsPerPage;
+    const end = start + rowsPerPage;
+
+    rows.forEach((row, idx) => {
+      row.style.display = idx >= start && idx < end ? '' : 'none';
+    });
+
+    renderPagination();
+    updateCount();
+  }
+
+  function renderPagination() {
+  const pageCount = Math.ceil(rows.length / rowsPerPage);
+  if (pageCount <= 1) {
+    paginationNav.innerHTML = '';
+    return;
+  }
+
+  const maxButtons = 2; // max number of page buttons visible
+  let startPage = Math.max(currentPage - Math.floor(maxButtons / 2), 1);
+  let endPage = startPage + maxButtons - 1;
+
+  if (endPage > pageCount) {
+    endPage = pageCount;
+    startPage = Math.max(endPage - maxButtons + 1, 1);
+  }
+
+  let html = '<ul class="pagination">';
+
+  // Previous button (always visible, disabled if first page)
+  html += `<li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+             <a class="page-link" href="#" data-page="${currentPage - 1}">« Prev</a>
+           </li>`;
+
+  if (startPage > 1) {
+    html += `<li class="page-item"><a class="page-link" href="#" data-page="1">1</a></li>`;
+    if (startPage > 2) html += `<li class="page-item disabled"><span class="page-link">…</span></li>`;
+  }
+
+  for (let i = startPage; i <= endPage; i++) {
+    html += `<li class="page-item ${i === currentPage ? 'active' : ''}">
+               <a class="page-link" href="#" data-page="${i}">${i}</a>
+             </li>`;
+  }
+
+  if (endPage < pageCount) {
+    if (endPage < pageCount - 1) html += `<li class="page-item disabled"><span class="page-link">…</span></li>`;
+    html += `<li class="page-item"><a class="page-link" href="#" data-page="${pageCount}">${pageCount}</a></li>`;
+  }
+
+  // Next button (always visible, disabled if last page)
+  html += `<li class="page-item ${currentPage === pageCount ? 'disabled' : ''}">
+             <a class="page-link" href="#" data-page="${currentPage + 1}">Next »</a>
+           </li>`;
+
+  html += '</ul>';
+  paginationNav.innerHTML = html;
+
+  // Click events (do nothing if disabled)
+  paginationNav.querySelectorAll('a.page-link').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const li = link.parentElement;
+      if (li.classList.contains('disabled')) return; // ignore click if disabled
+      const page = parseInt(link.dataset.page);
+      displayPage(page);
+    });
+  });
+}
+  function updateCount() {
+    const totalRows = rows.length;
+    const showing = rows.filter(row => row.style.display !== 'none').length;
+    let rowCount = document.getElementById('rowCount');
+    if (!rowCount) {
+      rowCount = document.createElement('p');
+      rowCount.id = 'rowCount';
+      rowCount.className = 'mt-2 text-muted';
+      table.parentElement.appendChild(rowCount);
+    }
+  }
+
+  function refreshRows() {
+    rows = Array.from(tbody.querySelectorAll('tr'));
+    if (currentPage > Math.ceil(rows.length / rowsPerPage)) {
+      currentPage = 1;
+    }
+    displayPage(currentPage);
+  }
+
+  // Initial display
+  displayPage(1);
+});
+
+document.getElementById("catIcon").addEventListener("change", function () {
+  const iconClass = this.value;
+  const preview = document.getElementById("iconPreview");
+  if (iconClass) {
+    preview.innerHTML = `<i class="${iconClass}" style="font-size:24px;"></i> <span class="ms-2">${iconClass}</span>`;
+  } else {
+    preview.innerHTML = "";
+  }
+});
+</script>
+<style>
+.card {
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.form-control, .form-select {
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+}
+#iconPreview i {
+  font-size: 24px;
+  color: #2563eb;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+</style>
+
+<!-- ========================= -->
+<!-- UPDATE COMMUNITY MODAL -->
+<!-- ========================= -->
+<div id="updateModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <h4 id="modalTitle" class="mb-3">Edit Category</h4>
+
+    <form id="updateForm" enctype="multipart/form-data">
+      <input type="hidden" id="modalCommunityId" name="community_id" />
+
+      <div class="row g-3">
+        <!-- Category -->
+        <div class="col-md-6">  
+          <label>Category</label>
+          <input type="text" id="modalCategory" name="category" class="form-control" required placeholder="Category Name">
+        </div>
+
+        <!-- Icon -->
+        <div class="col-md-6">
+          <label>Icon</label>
+          <select id="modalIconSelect" name="icon" class="form-control">
+            <option value="">-- Select an icon --</option>
+      <!-- General Icons -->
+      <option value="fa-solid fa-people-group">👥 People Group</option>
+      <option value="fa-solid fa-star">⭐ Star</option>
+      <option value="fa-solid fa-heart">❤️ Heart</option>
+      <option value="fa-solid fa-user">👤 User</option>
+      <option value="fa-solid fa-users">👥 Users</option>
+      <option value="fa-solid fa-comments">💬 Comments</option>
+      <option value="fa-solid fa-envelope">✉️ Envelope</option>
+      <option value="fa-solid fa-phone">📞 Phone</option>
+      <option value="fa-solid fa-house">🏠 House</option>
+      <option value="fa-solid fa-briefcase">💼 Briefcase</option>
+      <option value="fa-solid fa-globe">🌍 Globe</option>
+
+      <!-- Technology Icons -->
+      <option value="fa-solid fa-computer">💻 Computer</option>
+      <option value="fa-solid fa-mobile">📱 Mobile</option>
+      <option value="fa-solid fa-camera">📷 Camera</option>
+      <option value="fa-solid fa-robot">🤖 Robot</option>
+      <option value="fa-solid fa-microchip">💾 Microchip</option>
+      <option value="fa-solid fa-keyboard">⌨️ Keyboard</option>
+      <option value="fa-solid fa-cloud">☁️ Cloud</option>
+      <option value="fa-solid fa-wifi">📶 WiFi</option>
+      <option value="fa-solid fa-code">💻 Code</option>
+      <option value="fa-solid fa-database">🗄️ Database</option>
+
+      <!-- Business & Finance -->
+      <option value="fa-solid fa-coins">🪙 Coins</option>
+      <option value="fa-solid fa-chart-line">📈 Chart Line</option>
+      <option value="fa-solid fa-credit-card">💳 Credit Card</option>
+      <option value="fa-solid fa-wallet">👛 Wallet</option>
+      <option value="fa-solid fa-store">🏪 Store</option>
+      <option value="fa-solid fa-money-bill">💵 Money Bill</option>
+      <option value="fa-solid fa-briefcase">💼 Briefcase</option>
+      <option value="fa-solid fa-handshake">🤝 Handshake</option>
+      <option value="fa-solid fa-file-invoice">🧾 Invoice</option>
+      <option value="fa-solid fa-building">🏢 Building</option>
+
+      <!-- Education -->
+      <option value="fa-solid fa-book">📚 Book</option>
+      <option value="fa-solid fa-graduation-cap">🎓 Graduation Cap</option>
+      <option value="fa-solid fa-chalkboard">🖋️ Chalkboard</option>
+      <option value="fa-solid fa-pencil">✏️ Pencil</option>
+      <option value="fa-solid fa-ruler">📏 Ruler</option>
+      <option value="fa-solid fa-flask">⚗️ Flask</option>
+      <option value="fa-solid fa-lightbulb">💡 Lightbulb</option>
+      <option value="fa-solid fa-brain">🧠 Brain</option>
+      <option value="fa-solid fa-microscope">🔬 Microscope</option>
+      <option value="fa-solid fa-atom">⚛️ Atom</option>
+
+      <!-- Travel & Places -->
+      <option value="fa-solid fa-plane">✈️ Plane</option>
+      <option value="fa-solid fa-car">🚗 Car</option>
+      <option value="fa-solid fa-bus">🚌 Bus</option>
+      <option value="fa-solid fa-train">🚆 Train</option>
+      <option value="fa-solid fa-ship">🚢 Ship</option>
+      <option value="fa-solid fa-map">🗺️ Map</option>
+      <option value="fa-solid fa-location-dot">📍 Location</option>
+      <option value="fa-solid fa-mountain">🏔️ Mountain</option>
+      <option value="fa-solid fa-tree">🌳 Tree</option>
+      <option value="fa-solid fa-city">🏙️ City</option>
+
+      <!-- Sports & Entertainment -->
+      <option value="fa-solid fa-football">🏈 Football</option>
+      <option value="fa-solid fa-basketball">🏀 Basketball</option>
+      <option value="fa-solid fa-table-tennis">🏓 Table Tennis</option>
+      <option value="fa-solid fa-music">🎵 Music</option>
+      <option value="fa-solid fa-film">🎬 Film</option>
+      <option value="fa-solid fa-gamepad">🎮 Gamepad</option>
+      <option value="fa-solid fa-palette">🎨 Palette</option>
+      <option value="fa-solid fa-guitar">🎸 Guitar</option>
+      <option value="fa-solid fa-medal">🏅 Medal</option>
+      <option value="fa-solid fa-fire">🔥 Fire</option>
+
+      <!-- Miscellaneous -->
+      <option value="fa-solid fa-clock">⏰ Clock</option>
+      <option value="fa-solid fa-calendar">📅 Calendar</option>
+      <option value="fa-solid fa-bell">🔔 Bell</option>
+      <option value="fa-solid fa-paperclip">📎 Paperclip</option>
+      <option value="fa-solid fa-trash">🗑️ Trash</option>
+      <option value="fa-solid fa-lock">🔒 Lock</option>
+      <option value="fa-solid fa-unlock">🔓 Unlock</option>
+      <option value="fa-solid fa-cog">⚙️ Cog</option>
+      <option value="fa-solid fa-bolt">⚡ Bolt</option>
+      <option value="fa-solid fa-circle-info">ℹ️ Info</option>
+      </select>
+          <div id="modalIconPreview" class="mt-2" style="font-size: 1.5rem;"></div>
+        </div>
+
+     <!-- Description -->
+        <div class="col-md-12">
+          <label>Description</label>
+          <textarea id="modalDescription" name="description" class="form-control" rows="2" placeholder="Enter category description"></textarea>
+        </div>
+
+        <!-- Button Name -->
+        <div class="col-md-6">
+          <label>Button Name</label>
+          <input type="text" id="modalButtonName" name="button_name" class="form-control" placeholder="Button text (e.g., Explore)">
+        </div>
+
+        <!-- Background Image -->
+        <div class="col-md-6">
+          <label>Background Image</label>
+          <input type="file" id="modalBgImage" name="bg_image" class="form-control" accept="image/*">
+          <img id="bgPreview" src="" alt="Preview" style="margin-top:10px; max-width:100%; border-radius:6px;">
+        </div>
+
+        <!-- Page Header -->
+        <div class="col-md-6">
+          <label>Page Header</label>
+          <input type="text" id="modalPageHeader" name="page_header" class="form-control" placeholder="Page Header">
+        </div>
+
+        <!-- Page Description -->
+        <div class="col-md-6">
+          <label>Page Description</label>
+          <textarea id="modalPageDescription" name="page_description" class="form-control" rows="2" placeholder="Page Description"></textarea>
+        </div>
+
+        <!-- Global Title -->
+        <div class="col-md-6">
+          <label>Main Heading</label>
+          <input type="text" id="modalGlobalTitle" name="globalTitle" class="form-control" placeholder="Global Section Title">
+        </div>
+
+        <!-- Global Content -->
+        <div class="col-md-6">
+          <label>Main Description</label>
+          <textarea id="modalGlobalContent" name="globalContent" class="form-control" rows="2" placeholder="Global Content"></textarea>
+        </div>
+
+        <!-- Global Sub Content -->
+        <div class="col-md-12">
+          <label>Main Sub Description</label>
+          <textarea id="modalGlobalSubContent" name="globalSubContent" class="form-control" rows="2" placeholder="Global Sub Content"></textarea>
+        </div>
+      </div>
+
+      <div class="text-center mt-4">
+        <button type="submit" class="btn btn-primary px-4">Update Category</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+const updateModal = document.getElementById('updateModal');
+const closeModal = updateModal.querySelector('.close-modal');
+const updateForm = document.getElementById('updateForm');
+const bgInput = document.getElementById('modalBgImage');
+const bgPreview = document.getElementById('bgPreview');
+const communityTableBody = document.getElementById('communityTable')?.querySelector('tbody');
+const iconSelect = document.getElementById('modalIconSelect');
+const iconPreview = document.getElementById('modalIconPreview');
+
+// ===== Show image preview =====
+bgInput?.addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      bgPreview.src = e.target.result;
+      bgPreview.style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  } else {
+    bgPreview.src = '';
+    bgPreview.style.display = 'none';
+  }
+});
+
+// ===== Show icon preview =====
+iconSelect?.addEventListener('change', () => {
+  iconPreview.className = iconSelect.value || '';
+});
+
+// ===== Open modal and populate form =====
+async function openUpdateModal(id = '') {
+  clearModalFields();
+  document.getElementById('modalCommunityId').value = id;
+
+  if (id) {
+    try {
+      const res = await fetch(`/cmscommunity/modal/${id}`);
+      const data = await res.json();
+
+      if (data.success && data.category) {
+        populateModalFields(data.category);
+      } else {
+        alert(data.error || 'Failed to fetch category data.');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Error fetching category data.');
+    }
+  }
+
+  document.getElementById('modalTitle').innerText = id ? 'Edit Category' : 'Add New Category';
+  updateModal.style.display = 'block';
+}
+
+// ===== Clear modal fields =====
+function clearModalFields() {
+  [
+    'modalCategory', 'modalDescription', 'modalButtonName', 
+    'modalPageHeader', 'modalPageDescription', 
+    'modalGlobalTitle', 'modalGlobalContent', 'modalGlobalSubContent'
+  ].forEach(id => document.getElementById(id).value = '');
+
+  document.getElementById('modalCommunityId').value = '';
+  iconSelect.value = '';
+  iconPreview.className = '';
+  bgPreview.src = '';
+  bgPreview.style.display = 'none';
+}
+
+// ===== Populate modal fields =====
+function populateModalFields(cat) {
+  document.getElementById('modalCategory').value = cat.category || '';
+  document.getElementById('modalDescription').value = cat.description || '';
+  iconSelect.value = cat.icon || '';
+  iconPreview.className = cat.icon || '';
+  document.getElementById('modalButtonName').value = cat.button_name || '';
+  document.getElementById('modalPageHeader').value = cat.page_header || '';
+  document.getElementById('modalPageDescription').value = cat.page_description || '';
+  document.getElementById('modalGlobalTitle').value = cat.globalTitle || '';
+  document.getElementById('modalGlobalContent').value = cat.globalContent || '';
+  document.getElementById('modalGlobalSubContent').value = cat.globalSubContent || '';
+
+  if (cat.bg_image) {
+    bgPreview.src = `/uploads/${cat.bg_image}`;
+    bgPreview.style.display = 'block';
+  }
+}
+
+// ===== Delete category =====
+function deleteCategory(id, row) {
+  if (!confirm('Are you sure you want to delete this category?')) return;
+  fetch(`/cmscommunity/delete/${id}`, { method: 'DELETE' })
+    .then(res => res.json())
+    .then(result => {
+      if (result.success) {
+        alert('Category deleted successfully!');
+        row.remove();
+      } else {
+        alert(result.error || 'Delete failed!');
+      }
+    })
+    .catch(err => {
+      console.error(err);
+      alert('Error deleting category.');
+    });
+}
+
+// ===== Event binding for edit buttons =====
+document.querySelectorAll('.updateBtn').forEach(btn => {
+  btn.addEventListener('click', () => openUpdateModal(btn.dataset.id || ''));
+});
+
+// ===== Event delegation for table buttons =====
+communityTableBody?.addEventListener('click', e => {
+  const target = e.target.closest('button');
+  if (!target) return;
+  const row = target.closest('tr');
+  if (!row) return;
+
+  const id = target.dataset.id;
+  if (!id) return;
+
+  if (target.classList.contains('deleteBtn')) deleteCategory(id, row);
+});
+
+// ===== Close modal =====
+closeModal?.addEventListener('click', () => updateModal.style.display = 'none');
+window.addEventListener('click', e => {
+  if (e.target === updateModal) updateModal.style.display = 'none';
+});
+
+// ===== Submit form =====
+updateForm?.addEventListener('submit', async e => {
+  e.preventDefault();
+  const id = document.getElementById('modalCommunityId').value;
+  const formData = new FormData(updateForm);
+
+  try {
+    const res = await fetch(id ? `/cmscommunity/add/${id}` : '/cmscommunity/add', {
+      method: id ? 'PUT' : 'POST',
+      body: formData
+    });
+
+    const result = await res.json();
+    if (result.success) {
+      alert('Category saved successfully!');
+      location.reload();
+    } else {
+      alert(result.error || 'Save failed!');
+    }
+  } catch (err) {
+    console.error('❌ Error saving category:', err);
+    alert('Error saving category.');
+  }
+});
+</script>
+<style>
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1050;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: rgba(0, 0, 0, 0.5);
+}
+.modal-content {
+  background: #fff;
+  margin: 5% auto;
+  padding: 25px;
+  border-radius: 10px;
+  max-width: 800px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+.close-modal {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  cursor: pointer;
+}
+label {
+  font-weight: 600;
+}
+</style>
+
+<!-- Toast Message -->
+<div id="cmsMessage"></div>
+
+<style>
+  #cmsMessage {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    padding: 10px 15px;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: bold;
+    display: none;
+    opacity: 0;
+    transform: translateX(50px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+  #cmsMessage.show { display: block; opacity: 1; transform: translateX(0); }
+  #cmsMessage.success { background-color: #28a745; }
+  #cmsMessage.error { background-color: #dc3545; }
+  #cmsMessage.info { background-color: #007bff; }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // ===== Elements =====
+  const categorySelect = document.getElementById('categorySelect');
+  const catName = document.getElementById('catName');
+  const catDescription = document.getElementById('catDescription');
+  const catIcon = document.getElementById('catIcon');
+  const catLink = document.getElementById('catLink');
+  const catButtonName = document.getElementById('catButtonName');
+  const catBgImage = document.getElementById('catBgImage');
+  const catBgPreview = document.getElementById('catBgPreview');
+  const catPageHeader = document.getElementById('catPageHeader');
+  const catPageDescription = document.getElementById('catPageDescription');
+  const catGlobalTitle = document.getElementById('catGlobalTitle');
+  const catGlobalContent = document.getElementById('catGlobalContent');
+  const catGlobalSubContent = document.getElementById('catGlobalSubContent');
+  const iconPreview = document.getElementById('iconPreview');
+  const form = document.getElementById('categoryForm');
+  const cmsMessage = document.getElementById('cmsMessage');
+
+  // ===== Toast helper =====
+  function showCmsMessage(msg, type='success', duration=3000) {
+    cmsMessage.textContent = msg;
+    cmsMessage.className = `show ${type}`;
+    setTimeout(() => cmsMessage.className = '', duration);
+  }
+
+  // ===== Icon Preview =====
+  catIcon.addEventListener('input', () => {
+    iconPreview.innerHTML = catIcon.value 
+      ? `<i class="${catIcon.value}" style="font-size:24px;color:#2563eb;"></i>` 
+      : '';
+  });
+
+  // ===== Background Image Preview =====
+  catBgImage.addEventListener('change', () => {
+    const file = catBgImage.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        catBgPreview.src = e.target.result;
+        catBgPreview.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    } else {
+      catBgPreview.src = '';
+      catBgPreview.style.display = 'none';
+    }
+  });
+
+  // ===== Auto-generate Link =====
+  function generateLink(name) {
+    const categoryLower = name.trim().toLowerCase();
+    let prefix = '/forum';
+    if (categoryLower.includes('group')) prefix = '/groups';
+    else if (categoryLower.includes('mentor') || categoryLower.includes('mentorship')) prefix = '/mentorship';
+    else if (categoryLower.includes('story') || categoryLower.includes('stories')) prefix = '/stories';
+    const slug = categoryLower.replace(/\s+/g, '-').replace(/[^\w-]+/g, '');
+    return `${prefix}/${slug}`;
+  }
+  catName.addEventListener('input', () => {
+    catLink.value = generateLink(catName.value);
+  });
+
+  // ===== Load Category Info on Select =====
+  categorySelect.addEventListener('change', async () => {
+    const id = categorySelect.value;
+
+    if (!id) {
+      form.reset();
+      iconPreview.innerHTML = '';
+      catLink.value = '';
+      catBgPreview.style.display = 'none';
+      return;
+    }
+    try {
+      const res = await fetch(`/cmscommunity/get/${id}`);
+      const cat = await res.json();
+
+      // Fill form fields
+      catName.value = cat.category || '';
+      catDescription.value = cat.description || '';
+      catIcon.value = cat.icon || '';
+      catButtonName.value = cat.button_name || '';
+      catPageHeader.value = cat.page_header || '';
+      catPageDescription.value = cat.page_description || '';
+      catGlobalTitle.value = cat.globalTitle || '';
+      catGlobalContent.value = cat.globalContent || '';
+      catGlobalSubContent.value = cat.globalSubContent || '';
+
+      iconPreview.innerHTML = cat.icon ? `<i class="${cat.icon}" style="font-size:24px;color:#2563eb;"></i>` : '';
+      catLink.value = generateLink(cat.category || '');
+      if (cat.bg_image) {
+        catBgPreview.src = cat.bg_image;
+        catBgPreview.style.display = 'block';
+      } else {
+        catBgPreview.style.display = 'none';
+      }
+    } catch (err) {
+      showCmsMessage('❌ Failed to fetch category.', 'error');
+      console.error(err);
+    }
+  });
+
+  // ===== Submit Form =====
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const id = categorySelect.value;
+    if (!id) return showCmsMessage('⚠️ Select a category first!', 'info');
+    const catNameValue = catName.value.trim();
+    if (!catNameValue) return showCmsMessage('⚠️ Enter category name!', 'info');
+
+    const formData = new FormData();
+    formData.append('category_id', id);
+    formData.append('category', catNameValue);
+    formData.append('description', catDescription.value.trim());
+    formData.append('icon', catIcon.value.trim());
+    formData.append('button_name', catButtonName.value.trim());
+    formData.append('link', catLink.value.trim());
+    formData.append('page_header', catPageHeader.value.trim());
+    formData.append('page_description', catPageDescription.value.trim());
+    formData.append('globalTitle', catGlobalTitle.value.trim());
+    formData.append('globalContent', catGlobalContent.value.trim());
+    formData.append('globalSubContent', catGlobalSubContent.value.trim());
+
+    if (catBgImage.files[0]) {
+      formData.append('bg_image', catBgImage.files[0]);
+    }
+    try {
+      const res = await fetch('/cmscommunity/add', {
+        method: 'POST',
+        body: formData
+      });
+      const data = await res.json();
+      if (data.success) {
+        showCmsMessage('✅ Category added successfully!', 'success');
+        form.reset();
+        iconPreview.innerHTML = '';
+        catBgPreview.style.display = 'none';
+        catLink.value = '';
+        location.reload();
+      } else {
+        throw new Error(data.error || 'Failed to add category');
+      }
+    } catch (err) {
+      showCmsMessage(`❌ ${err.message}`, 'error');
+    }
+  });
+
+  // ===== Sidebar Active Link Highlight =====
+  document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+    const currentPath = window.location.pathname;
+    const linkPath = new URL(link.href).pathname;
+    link.classList.toggle('active', linkPath === currentPath);
+  });
+});
+</script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+$(document).ready(function() {
+  // Function to renumber the ID column
+  function renumberRows() {
+    $('#communityTable tbody tr').each(function(index) {
+      $(this).find('td:first').text(index + 1);
+    });
+  }
+
+  renumberRows(); // Initial numbering
+
+  // DELETE Row
+  $('#communityTable').on('click', '.deleteBtn', function() {
+    const id = $(this).data('id');
+    const row = $(this).closest('tr');
+
+    $.ajax({
+      url: '/community/delete/' + id,
+      type: 'DELETE',
+      success: function(res) {
+        row.remove();
+        renumberRows();
+      },
+      error: function(err) {
+        alert('Failed to delete');
+      }
+    });
+  });
+
+  // UPDATE Row (example: open modal with prefilled data)
+  $('#communityTable').on('click', '.updateBtn', function() {
+    const id = $(this).data('id');
+    // You can fetch the category data via Ajax and fill a modal form
+    $.get('/community/' + id, function(data) {
+      // Open modal and prefill inputs
+      $('#updateModal input[name="category"]').val(data.category);
+      $('#updateModal input[name="description"]').val(data.description);
+      $('#updateModal input[name="icon"]').val(data.icon);
+      $('#updateModal input[name="button_name"]').val(data.button_name);
+      $('#updateModal').modal('show');
+      $('#updateModal').data('id', id);
+    });
+  });
+
+  // SAVE Update
+  $('#saveUpdateBtn').on('click', function() {
+    const id = $('#updateModal').data('id');
+    const updatedData = {
+      category: $('#updateModal input[name="category"]').val(),
+      description: $('#updateModal input[name="description"]').val(),
+      icon: $('#updateModal input[name="icon"]').val(),
+      button_name: $('#updateModal input[name="button_name"]').val()
+    };
+
+    $.ajax({
+      url: '/community/update/' + id,
+      type: 'PUT',
+      data: updatedData,
+      success: function(res) {
+        const row = $('#communityTable tbody tr[data-id="'+id+'"]');
+        row.find('td:nth-child(2)').text(updatedData.category);
+        row.find('td:nth-child(3)').text(updatedData.description);
+        row.find('td:nth-child(4) i').attr('class', updatedData.icon);
+        row.find('td:nth-child(5)').text(updatedData.button_name);
+        $('#updateModal').modal('hide');
+      },
+      error: function(err) {
+        alert('Failed to update');
+      }
+    });
+  });
+
+  // ADD New Row
+  $('#addCategoryForm').on('submit', function(e) {
+    e.preventDefault();
+    const newData = {
+      category: $('#addCategoryForm input[name="category"]').val(),
+      description: $('#addCategoryForm input[name="description"]').val(),
+      icon: $('#addCategoryForm input[name="icon"]').val(),
+      button_name: $('#addCategoryForm input[name="button_name"]').val()
+    };
+
+    $.post('/community/add', newData, function(res) {
+      const newRow = `<tr data-id="${res.community_id}">
+        <td></td>
+        <td>${res.category}</td>
+        <td>${res.description}</td>
+        <td><i class="${res.icon}" style="color:#2563eb"></i></td>
+        <td>${res.button_name}</td>
+        <td>
+          <button class="btn btn-sm me-1 updateBtn" data-id="${res.community_id}" style="background-color:#ffc107;">
+            <i class="fa-solid fa-pen-to-square me-1"></i> Update
+          </button>
+          <button class="btn btn-sm btn-danger deleteBtn" data-id="${res.community_id}">
+            <i class="fa-solid fa-trash me-1"></i> Delete
+          </button>
+        </td>
+      </tr>`;
+      $('#communityTable tbody').append(newRow);
+      renumberRows();
+      $('#addCategoryForm')[0].reset();
+    });
+  });
+});
+</script>
+</body>
+</html>

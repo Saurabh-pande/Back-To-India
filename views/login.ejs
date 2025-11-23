@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Back To India</title>
+  <link rel="stylesheet" href="/css/loginstyle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-box">
+      <h1 class="brand">Back To India</h1>
+      <h2>Welcome Back</h2>
+      <p class="subtitle">Sign in to access your dashboard</p>
+
+      <% if (typeof message !== 'undefined' && message) { %>
+  <p id="success-message" style="color: green; font-size: 14px; margin-bottom: 10px;"><%= message %></p>
+<% } %>
+
+
+      <form method="POST" action="/login">
+        <div class="form-group">
+          <label for="login">Email or Username</label>
+          <input type="text" id="login" name="login" placeholder="Enter your email or username" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        </div>
+
+        <div class="form-options">
+          <label><input type="checkbox"> Remember me</label>
+          <a href="/forgetpassword">Forgot password?</a>
+        </div>
+
+        <% if (typeof errorMessage !== 'undefined') { %>
+          <p style="color:red; margin-bottom:10px;"><%= errorMessage %></p>
+        <% } %>
+
+        <button type="submit" class="btn">Login</button>
+        <p class="signup-text">Don’t have an account? <a href="/signup">Sign up</a></p>
+      </form>
+
+    </div>
+
+    <div class="info-box">
+      <h2>Why Join Us?</h2>
+      <ul>
+        <li>🌍 Connect with Indians moving back home</li>
+        <li>🏠 Explore housing, schools, and jobs</li>
+        <li>💬 Join community discussions & forums</li>
+        <li>📈 Access curated relocation checklists</li>
+        <li>🔒 Safe & secure platform</li>
+      </ul>
+
+      <div class="extra-sections">
+        <div>
+          <h3>Need Help?</h3>
+          <p>Visit our <a href="/loginhelpcenter">Help Center</a> or contact <a href="/support">Support</a>.</p>
+        </div>
+        <div>
+          <h3>About Us</h3>
+          <p>Back To India helps families and professionals transition smoothly while returning home.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Back To India. All rights reserved.</p>
+  </footer>
+
+<script>
+  const loginForm = document.getElementById("loginForm");
+loginForm.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  // Here you can check credentials if needed
+  localStorage.setItem("isLoggedIn", "true"); // <-- mark user as logged in
+  window.location.href = "/"; // redirect to home page
+});
+  </script> 
+
+  <script>
+  const urlParams = new URLSearchParams(window.location.search);
+  const message = urlParams.get('message');
+
+  if (message) {
+    const msgElement = document.createElement('p');
+    msgElement.id = 'success-message';
+    msgElement.style.color = 'green';
+    msgElement.style.fontSize = '14px';
+    msgElement.style.marginBottom = '10px';
+    msgElement.textContent = message;
+
+    const loginBox = document.querySelector('.login-box');
+    loginBox.insertBefore(msgElement, loginBox.firstChild);
+
+    setTimeout(() => {
+      msgElement.remove();
+    }, 3000); // disappear after 3 seconds
+  }
+</script>
+
+</body>
+</html>

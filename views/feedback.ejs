@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Feedbacks - Back To India</title>
+
+  <link rel="stylesheet" href="/css/style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+
+  <style>
+    .feedback-item {
+      background: #fff;
+      border-radius: 15px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .feedback-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+    .feedback-message { font-style: italic; }
+    .feedback-rating { color: #f5b50a; }
+    .feedback-author { font-weight: bold; color:#222; font-size:0.9rem; }
+    .pagination { margin: 0; }
+  </style>
+</head>
+<body>
+  
+  <%- include('partials/navbar') %>
+
+  <header class="page-header" style="
+        height: 40vh; 
+        border-radius: 0;
+        display: flex; 
+        flex-direction: column; 
+        align-items: center; 
+        justify-content: center;
+        color: white; 
+        text-align: center;
+        background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                    url('/images/feedback.webp') no-repeat center center;
+        background-size: cover;
+    ">
+    <h1 style="margin-top: 40px !important;">💬 User Feedback</h1>
+    <p style="font-size: 1.2rem; margin-top: 10px;">Your opinions help us improve every day!</p>
+  </header>
+
+  <div class="container py-5">
+    <h1 class="text-center mb-4">💬 All Feedbacks</h1>
+
+    <!-- Feedback Grid -->
+    <div class="row g-4" id="feedbackGrid">
+      <% if (feedback.length > 0) { %>
+        <% feedback.forEach(fb => { %>
+          <div class="col-md-4 feedback-card" data-id="<%= fb.feedback_id %>">
+            <div class="feedback-item p-4 shadow-sm rounded">
+              <p class="feedback-message">"<%= fb.feedback_text %>"</p>
+              
+              <div class="feedback-rating mb-2">
+                <% for(let i=1; i<=5; i++) { %>
+                  <% if(i <= fb.rating) { %>
+                    <i class="fa-solid fa-star"></i>
+                  <% } else { %>
+                    <i class="fa-regular fa-star"></i>
+                  <% } %>
+                <% } %>
+              </div>
+
+              <p class="feedback-author">- <%= fb.user_name %>, <%= fb.user_email %></p>
+            </div>
+          </div>
+        <% }) %>
+      <% } else { %>
+        <p class="text-center">No feedbacks available.</p>
+      <% } %>
+    </div>
+
+    <!-- Pagination Container -->
+    <div id="feedbackPagination" class="mt-4"></div>
+  </div>
+
+  <%- include('partials/footer') %>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const feedbackGrid = document.getElementById('feedbackGrid');
+  const paginationContainer = document.getElementById('feedbackPagination');
+
+  let itemsPerPage = 6;
+  let currentPage = 1;
+
+  const updateItemsPerPage = () => {
+    const width = window.innerWidth;
+    if (width < 576) itemsPerPage = 1;
+    else if (width < 768) itemsPerPage = 2;
+    else if (width < 992) itemsPerPage = 3;
+    else itemsPerPage = 21;
+  };
+
+  const renderFeedback = () => {
+    updateItemsPerPage();
+
+    const feedbackCards = Array.from(feedbackGrid.querySelectorAll('.feedback-card'));
+    const totalPages = Math.ceil(feedbackCards.length / itemsPerPage);
+
+    if (currentPage > totalPages) currentPage = totalPages || 1;
+
+    feedbackCards.forEach((card, index) => {
+      card.style.display = (index >= (currentPage - 1) * itemsPerPage && index < currentPage * itemsPerPage) ? '' : 'none';
+    });
+
+    renderPagination(totalPages);
+  };
+
+  const renderPagination = (totalPages) => {
+    paginationContainer.innerHTML = '';
+    if (totalPages <= 1) return;
+
+    const ul = document.createElement('ul');
+    ul.className = 'pagination justify-content-end';
+
+    const createLi = (text, disabled, pageNum) => {
+      const li = document.createElement('li');
+      li.className = `page-item ${disabled ? 'disabled' : ''} ${currentPage === pageNum ? 'active' : ''}`;
+      li.innerHTML = `<a class="page-link" href="#">${text}</a>`;
+      li.addEventListener('click', e => {
+        e.preventDefault();
+        if (!disabled && pageNum >= 1 && pageNum <= totalPages) {
+          currentPage = pageNum;
+          renderFeedback();
+          window.scrollTo({ top: feedbackGrid.offsetTop - 100, behavior: 'smooth' });
+        }
+      });
+      return li;
+    };
+
+    // Prev
+    ul.appendChild(createLi('«', currentPage === 1, currentPage - 1));
+
+    // Page numbers (max 5 visible)
+    const maxVisible = 5;
+    let startPage = Math.max(currentPage - 2, 1);
+    let endPage = Math.min(startPage + maxVisible - 1, totalPages);
+    if (endPage - startPage < maxVisible - 1) startPage = Math.max(endPage - maxVisible + 1, 1);
+
+    for (let i = startPage; i <= endPage; i++) {
+      ul.appendChild(createLi(i, false, i));
+    }
+
+    // Next
+    ul.appendChild(createLi('»', currentPage === totalPages, currentPage + 1));
+
+    paginationContainer.appendChild(ul);
+  };
+
+  // Re-render on resize
+  window.addEventListener('resize', () => {
+    renderFeedback();
+  });
+
+  // Initial render
+  renderFeedback();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>School Questions - Back To India</title>
+
+  <link rel="stylesheet" href="/css/questionsstyle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<style>
+   body {
+  background-color: #f8fafc;
+  color: #333;
+  font-family: "Poppins", sans-serif;
+}
+
+/* 🏠 HEADER */
+.header {
+  position: relative;
+  height: 320px;
+  background: linear-gradient(to right, rgba(0,0,0,0.6), rgba(0,0,0,0.3)),
+                  url('/images/photo-1503676260728-1c00da094a0b.avif') center/cover no-repeat;
+  color: #fff;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px;
+}
+
+.header h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 2.8rem;
+  letter-spacing: 1px;
+}
+
+.header p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+/* SECTION STYLES */
+.content-section, .info-section, .top-housing-section {
+  background-color: #fff;
+  padding: 70px 20px;
+}
+
+.info-section h2, .top-housing-section h2, .content-section h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 35px;
+  text-align: center;
+}
+
+/* 🔹 Highlight Box */
+.highlight-box {
+  display: flex;
+  align-items: center;
+  background: #f1f5ff;
+  border-left: 5px solid #007bff;
+  padding: 20px 25px;
+  border-radius: 10px;
+  margin-top: 30px;
+  transition: all 0.3s ease;
+}
+
+.highlight-box:hover {
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.highlight-box i {
+  color: #007bff;
+  font-size: 2rem;
+  margin-right: 18px;
+}
+
+/* 💎 Cards */
+.card {
+  line-height: 2;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  transition: all 0.4s ease;
+  border: none;
+  background: linear-gradient(145deg, #ffffff, #f9f9f9);
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  text-align: center;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+
+.card i {
+  line-height: 1;
+  margin-bottom: 15px;
+}
+
+.card-title {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+  color: #222;
+}
+
+.card-text {
+  color: #555;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+  </style> 
+<body>
+  <%- include('partials/navbar') %>
+
+  <!-- 🏫 HEADER -->
+<header class="header">
+  <h1><%= category.name %></h1>
+  <p><%= category.description %></p>
+</header>
+
+<!-- 🌍 Schools Overview -->
+<section class="content-section text-center">
+  <div class="container">
+    <h2><%= category.title %></h2>
+    <p class="lead mb-4"><%= category.lead %></p>
+    <p><%= category.details %></p>
+
+    <% if (category.highlight) { %>
+      <div class="highlight-box">
+        <i class="<%= category.highlight.icon %>"></i>
+        <div>
+          <strong>Key Insight:</strong> <%= category.highlight.text %>
+        </div>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<!-- 🏆 School Boards & Types (Services Section) -->
+<section class="<%= category.servicesSectionClass %>">
+  <div class="container">
+    <h2 class="text-center fw-bold" style="line-height: 3; font-family: 'Orbitron', sans-serif;"><%= category.servicesTitle %></h2>
+    <div class="row g-4 text-center">
+      <% if (category.services && category.services.length > 0) { %>
+        <% category.services.forEach(service => { %>
+          <div class="col-md-4">
+            <div class="card p-4 h-100">
+              <i class="<%= service.icon %> fa-2xl mb-3" style="color:#007bff;"></i>
+              <h5><%= service.title %></h5>
+              <p><%= service.description %></p>
+            </div>
+          </div>
+        <% }) %>
+      <% } else { %>
+        <p class="text-center">No school boards/types available.</p>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<!-- 💡 School Tips (Types Section) -->
+<section class="info-section">
+  <div class="container">
+    <h2><%= category.typesTitle %></h2>
+    <div class="row g-4">
+      <% if (category.types && category.types.length > 0) { %>
+        <% category.types.forEach(type => { %>
+          <div class="<%= type.colClass || 'col-md-4' %>">
+            <div class="card p-4 h-100">
+              <i class="<%= type.icon %> fa-2xl mb-3" style="color:#007bff;"></i>
+              <h5><%= type.title %></h5>
+              <p><%= type.description %></p>
+            </div>
+          </div>
+        <% }) %>
+      <% } else { %>
+        <p class="text-center">No tips available.</p>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<!-- 💬 Recent School Questions -->
+<section class="info-section">
+  <div class="container">
+    <h2 class="text-center mb-4">Recent <%= category.name %>-related Questions</h2>
+    <div id="<%= category.questionsContainerId %>" class="row g-4">
+      <% if (questions && questions.length > 0) { %>
+        <% questions.forEach(q => { %>
+          <div class="col-md-6 col-lg-4 mb-4">
+            <a href="/questions/<%= q.id %>" class="text-decoration-none text-dark">
+              <div class="card p-3 h-100 shadow-sm border-0">
+                <div class="d-flex align-items-center mb-2">
+                  <% if (q.profile_pic) { %>
+                    <img src="<%= q.profile_pic %>" class="rounded-circle me-2" width="40" height="40" alt="<%= q.username %>">
+                  <% } else { %>
+                    <img src="/images/default-avatar.png" class="rounded-circle me-2" width="40" height="40" alt="User">
+                  <% } %>
+                  <strong><%= q.username || 'Anonymous' %></strong>
+                  <span class="ms-auto text-muted">
+                    <i class="fa-regular fa-eye"></i> <%= q.view_count || 0 %> Views
+                  </span>
+                </div>
+                <h5 class="card-title mt-2"><%= q.title %></h5>
+                <p class="card-text">
+                  <%= q.description && q.description.length > 100 ? q.description.substring(0,100) + "..." : q.description || "No description provided." %>
+                </p>
+              </div>
+            </a>
+          </div>
+        <% }) %>
+      <% } else { %>
+        <p class="text-center mt-3">No school-related questions yet. Be the first to ask!</p>
+      <% } %>
+    </div>
+
+    <!-- Pagination Controls -->
+    <nav aria-label="<%= category.name %> Questions pagination">
+      <ul id="<%= category.paginationId %>" class="pagination justify-content-center mt-4"></ul>
+    </nav>
+  </div>
+</section>
+
+<script>
+  const schoolQuestions = <%- JSON.stringify(questions || []) %>;
+  const schoolPerPage = 15;
+  let schoolCurrentPage = 1;
+
+  function renderSchoolQuestions(page = 1) {
+    schoolCurrentPage = page;
+    const container = document.getElementById('schoolQuestionsContainer');
+    container.innerHTML = '';
+    const start = (page - 1) * schoolPerPage;
+    const end = start + schoolPerPage;
+    const pageQuestions = schoolQuestions.slice(start, end);
+
+    if (pageQuestions.length === 0) {
+      container.innerHTML = '<p class="text-center mt-3">No school-related questions yet. Be the first to ask!</p>';
+      return;
+    }
+
+    pageQuestions.forEach(q => {
+      const col = document.createElement('div');
+      col.className = 'col-md-6 col-lg-4 mb-4';
+
+      const userPic = q.profile_pic 
+        ? `<img src="${q.profile_pic}" class="rounded-circle me-2" width="40" height="40" alt="${q.username}">`
+        : `<img src="/images/default-avatar.png" class="rounded-circle me-2" width="40" height="40" alt="User">`;
+
+      col.innerHTML = `
+        <a href="/questions/${q.id}" class="text-decoration-none">
+          <div class="card p-3 h-100 shadow-sm border-0">
+            <div class="d-flex align-items-center mb-2">
+              ${userPic}
+              <strong class="text-dark">${q.username || 'Anonymous'}</strong>
+              <span class="ms-auto text-muted"><i class="fa-regular fa-eye"></i> ${q.view_count || 0} Views</span>
+            </div>
+            <h5 class="card-title mt-2 text-dark">${q.title}</h5>
+            <p class="card-text text-dark">${q.description && q.description.length > 100 ? q.description.substring(0,100) + "..." : q.description || "No description provided."}</p>
+          </div>
+        </a>
+      `;
+      container.appendChild(col);
+    });
+
+    renderSchoolPagination();
+  }
+
+  function renderSchoolPagination() {
+    const totalPages = Math.ceil(schoolQuestions.length / schoolPerPage);
+    const pagination = document.getElementById('schoolPaginationControls');
+    pagination.innerHTML = '';
+    if (totalPages <= 1) return;
+
+    // Previous
+    const prevLi = document.createElement('li');
+    prevLi.className = `page-item ${schoolCurrentPage === 1 ? 'disabled' : ''}`;
+    prevLi.innerHTML = `<a class="page-link" href="#">Prev</a>`;
+    prevLi.addEventListener('click', e => {
+      e.preventDefault();
+      if (schoolCurrentPage > 1) renderSchoolQuestions(schoolCurrentPage - 1);
+    });
+    pagination.appendChild(prevLi);
+
+    // Page numbers (max 5 visible)
+    const maxVisible = 5;
+    let startPage = Math.max(schoolCurrentPage - 2, 1);
+    let endPage = Math.min(startPage + maxVisible - 1, totalPages);
+    if (endPage - startPage < maxVisible - 1) startPage = Math.max(endPage - maxVisible + 1, 1);
+
+    for (let i = startPage; i <= endPage; i++) {
+      const li = document.createElement('li');
+      li.className = `page-item ${i === schoolCurrentPage ? 'active' : ''}`;
+      li.innerHTML = `<a class="page-link" href="#">${i}</a>`;
+      li.addEventListener('click', e => {
+        e.preventDefault();
+        renderSchoolQuestions(i);
+      });
+      pagination.appendChild(li);
+    }
+
+    // Next
+    const nextLi = document.createElement('li');
+    nextLi.className = `page-item ${schoolCurrentPage === totalPages ? 'disabled' : ''}`;
+    nextLi.innerHTML = `<a class="page-link" href="#">Next</a>`;
+    nextLi.addEventListener('click', e => {
+      e.preventDefault();
+      if (schoolCurrentPage < totalPages) renderSchoolQuestions(schoolCurrentPage + 1);
+    });
+    pagination.appendChild(nextLi);
+  }
+
+  // Initial render
+  renderSchoolQuestions(schoolCurrentPage);
+</script>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

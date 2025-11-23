@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login</title>
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/adminlogin.css">
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <h2><i class="bi bi-person-lock"></i> Admin Login</h2>
+      <form id="loginForm">
+        <div class="mb-3">
+          <label for="email" class="form-label">Email / Username</label>
+          <input type="text" class="form-control" id="email" placeholder="Enter email or username" required>
+          <small id="emailHelp" class="form-text text-danger d-none">Invalid email format</small>
+        </div>
+
+        <div class="mb-3 position-relative">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" class="form-control" id="password" placeholder="Enter password" required>
+          <i class="bi bi-eye-slash toggle-password" id="togglePassword"></i>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="form-check">
+            <input type="checkbox" class="form-check-input" id="rememberMe">
+            <label for="rememberMe" class="form-check-label">Remember Me</label>
+          </div>
+          <a href="#" class="forgot-password">Forgot Password?</a>
+        </div>
+
+        <!-- Login Button -->
+        <button type="submit" class="btn btn-custom w-100 mb-3">
+          <a href="/admin" style="text-decoration: none; color: white;">Login</a>
+        </button>
+
+        <!-- Signup Text -->
+        <p class="signup-text text-center">
+          Don’t have an account? <a href="/adminsignup">Signup</a>
+        </p>
+
+      </form>
+    </div>
+  </div>
+  <!-- JavaScript -->
+  <script>
+  // Show/Hide password
+    const togglePassword = document.querySelector("#togglePassword");
+    const passwordField = document.querySelector("#password");
+    togglePassword.addEventListener("click", () => {
+      const type = passwordField.getAttribute("type") === "password" ? "text" : "password";
+      passwordField.setAttribute("type", type);
+      togglePassword.classList.toggle("bi-eye");
+    });
+
+    // Email validation
+    const emailInput = document.querySelector("#email");
+    const emailHelp = document.querySelector("#emailHelp");
+    emailInput.addEventListener("input", () => {
+      const regex = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!regex.test(emailInput.value) && !emailInput.value.includes("admin")) {
+        emailHelp.classList.remove("d-none");
+      } else {
+        emailHelp.classList.add("d-none");
+      }
+    });
+
+    // Login form validation
+    document.querySelector("#loginForm").addEventListener("submit", (e) => {
+      e.preventDefault(); // stop form from submitting
+
+      const email = emailInput.value.trim();
+      const password = passwordField.value.trim();
+
+      if (email === "" || password === "") {
+        alert("Please fill in all required fields.");
+        return;
+      }
+
+      // If valid → redirect
+      window.location.href = "/admin";
+    });
+
+</script>
+</body>
+</html>

@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Feedback - Back To India</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/admin.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <style>
+    .truncate-text {
+      display: -webkit-box;
+      display: box; /* fallback */
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      position: relative;
+      max-width: 300px;
+    }
+    .see-more {
+      color: #2563eb;
+      cursor: pointer;
+      font-size: 0.85rem;
+      margin-left: 5px;
+      white-space: nowrap;
+    }
+    @media (max-width: 760px) {
+  /* Sidebar collapses under navbar */
+  .sidebar {
+    width: 25%;
+    order: 2;
+  }
+}
+  </style>
+</head>
+<body>
+  <%- include('partials/adminnavbar') %>
+
+  <div class="admin-container d-flex">
+    <!-- Sidebar -->
+  <nav class="container sidebar bg-dark text-light p-3" style="z-index: 1000;">
+      <ul class="nav flex-column">
+        <li class="nav-item mb-2">
+          <a href="/admin" class="nav-link active">
+            <i class="fa-solid fa-gauge"></i> Dashboard
+          </a>
+        </li>
+        <li class="nav-item mb-2"><a href="/admincommunity" class="nav-link"><i class="fa-solid fa-crown"></i> Master</a></li>
+        <li class="nav-item mb-2">
+          <a href="/adminmanage" class="nav-link">
+            <i class="fa-solid fa-users"></i> Users
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="/adminquestions" class="nav-link">
+            <i class="fa-solid fa-question"></i> Questions
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="/admincategories" class="nav-link">
+            <i class="fa-solid fa-tags"></i> Categories
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+  <a href="/updatecategory" class="nav-link active">
+    <i class="fa-solid fa-pen-to-square"></i> Update Category
+  </a>
+</li>
+        <li class="nav-item mb-2">
+          <a href="/addmentor" class="nav-link active">
+            <i class="fas fa-chalkboard-teacher"></i>   Add Mentor
+          </a>
+        </li>
+        <li class="nav-item mb-2 position-relative">
+  <a href="/adminfeedback" class="nav-link active">
+  <i class="fa-solid fa-comments"></i> Feedback
+ 
+</a>
+</li>
+
+          <li class="nav-item mb-2">
+          <a href="/cmscommunity" class="nav-link">
+            <i class="fa-solid fa-users-gear"></i> Community
+          </a>
+        </li>
+        <li class="nav-item mb-2 position-relative">
+  <a href="/adminmentor" id="mentorLink" class="nav-link">
+    <i class="fa-solid fa-handshake"></i> Mentor Requests
+    <% if (typeof requestsCount !== 'undefined' && requestsCount > 0) { %>
+      <span id="mentorBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="left: 90% !important;">
+        <%= requestsCount %>
+      </span>
+    <% } %>
+  </a>
+</li>
+        <li class="nav-item mb-2 position-relative">
+          <a href="/admincontact" class="nav-link ">
+            <i class="fa-solid fa-envelope"></i> Contact Requests
+            <% if (typeof unacceptedCount !== 'undefined' && unacceptedCount > 0) { %>
+              <span id="contactBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="left: 90% !important;">
+                <%= unacceptedCount %>
+              </span>
+            <% } %>
+          </a>
+        </li>
+         <!-- Support Menu with Badge -->
+        <li class="nav-item mb-2 position-relative">
+          <a href="/adminsupport" class="nav-link">
+            <i class="fa-solid fa-headset"></i> Support
+            <% if (supportCount > 0) { %>
+              <span id="supportBadge" class="position-absolute badge rounded-pill bg-danger badge-position" style="left: 82% !important; top: -21%;">
+                <%= supportCount %>
+              </span>
+            <% } %>
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="/cms" class="nav-link">
+            <i class="fa-solid fa-house"></i> Cms
+          </a>
+        </li>
+        <li class="nav-item mt-auto">
+          <a href="/adminlogout" class="nav-link">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </a>
+        </li>
+      </ul>
+    </nav>
+    
+
+    <main class="flex-grow-1 p-4" style="margin-bottom: 20px;">
+  <div class="feedback-header mb-3 d-flex flex-wrap justify-content-between align-items-start gap-2">
+  <!-- Title -->
+  <h1 class="mb-4 text-light" style="font-size: x-large; letter-spacing: 0.5px;">
+    <i class="bi bi-chat-dots-fill"></i>
+    <span style="color: #2563eb;">Feedback Management</span>
+  </h1>
+
+  <!-- Actions: Search + Add Button -->
+  <div class="feedback-actions d-flex flex-wrap gap-2" style="align-items: center; width: auto;">
+    <!-- Search -->
+    <div class="position-relative flex-grow-1" style="min-width: 220px; max-width: 320px;">
+      <input type="text" id="feedbackSearch" class="form-control" placeholder="🔍 Search feedback...">
+      <i class="fa fa-search position-absolute" 
+         style="top: 50%; right: 12px; transform: translateY(-50%); color: #888;"></i>
+    </div>
+
+    <!-- Add Button -->
+    <button id="addFeedbackBtn" class="btn btn-success flex-shrink-0">
+      <i class="fa fa-plus"></i> Add Feedback
+    </button>
+  </div>
+</div>
+
+<style>
+/* ===== Feedback Header & Actions ===== */
+.feedback-header {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.feedback-header h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.8rem;
+}
+
+.feedback-header h1 i {
+  color: #2563eb;
+}
+
+/* Actions container */
+.feedback-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* Search input */
+.feedback-actions .flex-grow-1 input {
+  width: 100%;
+  padding-right: 35px;
+  border-radius: 8px;
+}
+
+/* Button */
+.feedback-actions button {
+  flex-shrink: 0;
+  border-radius: 8px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .feedback-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .feedback-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .feedback-actions button {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .feedback-actions .flex-grow-1 {
+    width: 100%;
+  }
+}
+</style>
+
+
+  <!-- Table -->
+  <div class="table-responsive bg-white rounded shadow-sm p-3">
+    <table class="table table-hover align-middle" id="feedbackTable">
+      <thead class="table-dark">
+        <tr>
+          <th>#</th>
+          <th>User</th>
+          <th>Email</th>
+          <th>Feedback</th>
+          <th>Rating</th>
+          <th>Feedback Date</th>
+          <th class="text-center">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (feedbacks && feedbacks.length > 0) { %>
+          <% feedbacks.slice().reverse().forEach((fb) => { %>
+            <tr data-id="<%= fb.feedback_id %>">
+              <th scope="row"><%= fb.feedback_id %></th>
+              <td><%= fb.user_name %></td>
+              <td><%= fb.user_email %></td>
+              <td>
+                <div class="desc-wrapper truncate-text"><%= fb.feedback_text %></div>
+                <span class="see-more" style="display:none;">See more</span>
+              </td>
+              <td><%= fb.rating || 0 %></td>
+              <td><%= fb.feedback_date instanceof Date ? fb.feedback_date.toISOString().split('T')[0] : fb.feedback_date %></td>
+              <td class="text-center">
+                <button type="button" class="btn btn-sm btn-danger delete-btn">Delete</button>
+              </td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr>
+            <td colspan="7" class="text-center text-danger">No feedback found</td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination Controls -->
+  <div id="feedbackPagination" class="mt-3 d-flex justify-content-end"></div>
+</main>
+
+<style>
+/* Stack search + button on small screens */
+@media (max-width: 576px) {
+  .d-flex.flex-wrap {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  #feedbackSearch {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+  #addFeedbackBtn {
+    width: 100%;
+  }
+}
+</style>
+
+  
+  <!-- Toast Container -->
+  <div id="toastContainer" style="position: fixed; top: 20px; right: 20px; z-index: 1055;"></div>
+
+  <!-- Add Feedback Modal -->
+  <div class="modal fade" id="addFeedbackModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-dark text-white">
+          <h5 class="modal-title"><i class="fa fa-plus"></i> Add New Feedback</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="addFeedbackForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="feedbackUser" class="form-label">User Name</label>
+                <input type="text" id="feedbackUser" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label for="feedbackEmail" class="form-label">Email</label>
+                <input type="email" id="feedbackEmail" class="form-control" required>
+              </div>
+              <div class="col-12">
+                <label for="feedbackText" class="form-label">Feedback</label>
+                <textarea id="feedbackText" class="form-control" required></textarea>
+              </div>
+              <div class="col-md-4">
+                <label for="feedbackRating" class="form-label">Rating</label>
+                <input type="number" id="feedbackRating" class="form-control" min="0" max="5" value="0">
+              </div>
+              <div class="d-flex justify-content-end mt-3">
+                <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-success"><i class="fa fa-save"></i> Save</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+   // ✅ Robust sidebar highlighting
+    document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+      const currentPath = window.location.pathname;
+      const linkPath = new URL(link.href).pathname;
+      if (linkPath === currentPath) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const tableBody = document.querySelector("#feedbackTable tbody");
+  const paginationContainer = document.getElementById("feedbackPagination");
+  const searchInput = document.getElementById("feedbackSearch");
+  const rowsPerPage = 15;
+  let currentPage = 1;
+
+  // Get all feedback rows with data-id
+  function getRows() {
+    return Array.from(tableBody.querySelectorAll("tr[data-id]"));
+  }
+
+  // Filter rows based on search input
+  function filterRows(query) {
+    return getRows().filter(row => {
+      return [...row.querySelectorAll("td")].some(td =>
+        td.textContent.toLowerCase().includes(query)
+      );
+    });
+  }
+
+  // Show page with correct rows
+  function showPage(page, rows) {
+    const start = (page - 1) * rowsPerPage;
+    const end = start + rowsPerPage;
+
+    rows.forEach((row, idx) => {
+      row.style.display = idx >= start && idx < end ? "table-row" : "none";
+    });
+
+    // "No feedback found" row
+    let noRow = document.getElementById("noFeedbackMsg");
+    if (!noRow) {
+      noRow = document.createElement("tr");
+      noRow.id = "noFeedbackMsg";
+      noRow.innerHTML = `<td colspan="7" class="text-center text-danger">No feedback found</td>`;
+      tableBody.appendChild(noRow);
+    }
+    noRow.style.display = rows.length === 0 ? "" : "none";
+
+    currentPage = page;
+    renderPagination(rows);
+  }
+
+  // Render pagination buttons
+  function renderPagination(rows) {
+    const totalPages = Math.ceil(rows.length / rowsPerPage);
+    paginationContainer.innerHTML = "";
+    if (totalPages <= 1) return;
+
+    const ul = document.createElement("ul");
+    ul.className = "pagination justify-content-center";
+
+    const createLi = (text, disabled, pageNum) => {
+      const li = document.createElement("li");
+      li.className = `page-item ${disabled ? "disabled" : ""} ${currentPage === pageNum ? "active" : ""}`;
+      li.innerHTML = `<a class="page-link" href="#">${text}</a>`;
+      li.addEventListener("click", e => {
+        e.preventDefault();
+        if (!disabled) showPage(pageNum, rows);
+      });
+      return li;
+    };
+
+    // Previous button
+    ul.appendChild(createLi("«", currentPage === 1, currentPage - 1));
+
+    // Max 5 visible pages
+    const maxVisible = 5;
+    let startPage = Math.max(currentPage - 2, 1);
+    let endPage = Math.min(startPage + maxVisible - 1, totalPages);
+    if (endPage - startPage < maxVisible - 1) startPage = Math.max(endPage - maxVisible + 1, 1);
+
+    for (let i = startPage; i <= endPage; i++) {
+      ul.appendChild(createLi(i, false, i));
+    }
+
+    // Next button
+    ul.appendChild(createLi("»", currentPage === totalPages, currentPage + 1));
+
+    paginationContainer.appendChild(ul);
+  }
+
+  // Update table whenever search input changes
+  searchInput.addEventListener("input", () => {
+    const query = searchInput.value.toLowerCase();
+    const filteredRows = filterRows(query);
+    showPage(1, filteredRows);
+  });
+
+  // Initial load
+  const allRows = getRows();
+  showPage(1, allRows);
+
+
+  // Live search input with debounce
+  let searchTimeout;
+  searchInput?.addEventListener("input", () => {
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(() => {
+      const query = searchInput.value.toLowerCase();
+      const filteredRows = filterRows(query);
+
+      // Hide all rows first
+      allRows.forEach(row => (row.style.display = "none"));
+      filteredRows.forEach(row => (row.style.display = "table-row"));
+
+      // Show filtered rows with updated pagination
+      showPage(1, filteredRows);
+    }, 200);
+  });
+
+  // Observe dynamic changes in table rows
+  const observer = new MutationObserver(() => {
+    allRows = getRows();
+    const query = searchInput.value.toLowerCase();
+    const filtered = filterRows(query);
+    showPage(currentPage, filtered);
+  });
+  observer.observe(tableBody, { childList: true, subtree: true });
+});
+</script>
+
+<script>
+  function updateRowNumbers() {
+  feedbackTableBody.querySelectorAll('tr[data-id]').forEach((row, index) => {
+    row.querySelector('th').textContent = index + 1;
+  });
+}
+
+  // ===============================
+// Live Search for Feedback Table
+// ===============================
+const feedbackSearch = document.getElementById('feedbackSearch');
+
+feedbackSearch.addEventListener('input', () => {
+  const query = feedbackSearch.value.toLowerCase();
+  const rows = feedbackTableBody.querySelectorAll('tr[data-id]');
+  let visibleCount = 0;
+
+  rows.forEach(row => {
+    const user = row.cells[1].innerText.toLowerCase();
+    const email = row.cells[2].innerText.toLowerCase();
+    const feedbackText = row.cells[3].innerText.toLowerCase();
+    const rating = row.cells[4].innerText.toLowerCase();
+
+    const matches = user.includes(query) || email.includes(query) || feedbackText.includes(query) || rating.includes(query);
+    row.style.display = matches ? '' : 'none';
+    if (matches) visibleCount++;
+  });
+
+  // "No results" row
+  let noRow = document.getElementById('noFeedbackMsg');
+  if (!noRow) {
+    noRow = document.createElement('tr');
+    noRow.id = 'noFeedbackMsg';
+    noRow.innerHTML = `<td colspan="7" class="text-center text-danger">No feedback found</td>`;
+    feedbackTableBody.appendChild(noRow);
+  }
+  noRow.style.display = visibleCount === 0 ? '' : 'none';
+});
+
+</script>
+<script>
+const feedbackTableBody = document.querySelector('#feedbackTable tbody');
+const addFeedbackBtn = document.getElementById('addFeedbackBtn');
+const addFeedbackForm = document.getElementById('addFeedbackForm');
+
+// -------------------
+// Notifications
+// -------------------
+function showNotification(msg,type='info'){
+  const toastContainer = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast align-items-center text-bg-${type} border-0 show`;
+  toast.style.minWidth = '200px';
+  toast.innerHTML = `<div class="d-flex">
+    <div class="toast-body">${msg}</div>
+    <button type="button" class="btn-close btn-close-white me-2 m-auto" onclick="toast.remove()"></button>
+  </div>`;
+  toastContainer.appendChild(toast);
+  setTimeout(()=>toast.remove(),4000);
+}
+
+// -------------------
+// Row Helpers
+// -------------------
+function updateRowNumbers(){ feedbackTableBody.querySelectorAll('tr').forEach((row,index)=>{row.querySelector('th').textContent=index+1;}); }
+function createAcceptedBadge(){ const span=document.createElement('span'); span.className='badge bg-success'; span.textContent='Accepted'; return span; }
+function initSeeMore(row){
+  const descWrapper=row.querySelector('.desc-wrapper');
+  const seeMoreBtn=row.querySelector('.see-more');
+  if(!descWrapper||!seeMoreBtn)return;
+  const clone=descWrapper.cloneNode(true);
+  clone.style.cssText="display:block; -webkit-line-clamp:unset; line-clamp:unset; -webkit-box-orient:unset; max-height:none; position:absolute; visibility:hidden;";
+  document.body.appendChild(clone);
+  const fullHeight=clone.scrollHeight;
+  document.body.removeChild(clone);
+  if(fullHeight>descWrapper.clientHeight){
+    seeMoreBtn.style.display="inline";
+    seeMoreBtn.addEventListener('click',()=>{
+      const expanded=descWrapper.classList.toggle('expanded');
+      if(expanded){ descWrapper.style.webkitLineClamp="unset"; descWrapper.style.lineClamp="unset"; seeMoreBtn.textContent="See less"; }
+      else{ descWrapper.style.webkitLineClamp="2"; descWrapper.style.lineClamp="2"; seeMoreBtn.textContent="See more"; }
+    });
+  }
+}
+feedbackTableBody.querySelectorAll('tr').forEach(initSeeMore);
+
+// -------------------
+// Accept/Delete Event
+// -------------------
+feedbackTableBody.addEventListener('click', async(e)=>{
+  const row=e.target.closest('tr'); if(!row) return;
+  const id=row.dataset.id; if(!id) return;
+
+  if(e.target.closest('.delete-btn')){
+    try{
+      const res=await fetch(`/adminfeedback/delete/${id}`,{method:"POST"});
+      const data=await res.json();
+      if(data.success){ row.remove(); updateRowNumbers(); showNotification(`Feedback #${id} deleted`,'success'); decrementFeedbackBadge(); }
+    }catch(err){ console.error(err); showNotification(`Feedback #${id} deleted`,'danger'); }
+  }
+});
+
+// -------------------
+// Add Feedback Modal & AJAX
+// -------------------
+addFeedbackBtn.addEventListener('click',()=>{ addFeedbackForm.reset(); new bootstrap.Modal(document.getElementById('addFeedbackModal')).show(); });
+
+// Add new feedback
+addFeedbackForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = document.getElementById('feedbackUser').value.trim();
+  const email = document.getElementById('feedbackEmail').value.trim();
+  const message = document.getElementById('feedbackText').value.trim();
+  const rating = parseInt(document.getElementById('feedbackRating').value) || 0;
+  if (!name || !email || !message) {
+    showNotification("All fields are required", "warning");
+    return;
+  }
+
+  try {
+    const res = await fetch("/adminfeedback/add", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, message, rating })
+    });
+    const data = await res.json();
+    if (data.success) {
+      const fb = data.feedback;
+      const newRow = document.createElement('tr');
+      newRow.setAttribute('data-id', fb.feedback_id); // use correct DB id
+      newRow.innerHTML = `
+        <th scope="row">${fb.feedback_id}</th> 
+        <td>${fb.user_name}</td>
+        <td>${fb.user_email}</td>
+        <td>
+          <div class="desc-wrapper truncate-text">${fb.feedback_text}</div>
+          <span class="see-more" style="display:none;">See more</span>
+        </td>
+        <td>${fb.rating}</td>
+        <td>${fb.feedback_date}</td>
+        <td class="text-center">
+          <button type="button" class="btn btn-sm btn-danger delete-btn">Delete</button>
+        </td>`;
+      
+      feedbackTableBody.prepend(newRow); // newest on top
+      initSeeMore(newRow);
+
+      bootstrap.Modal.getInstance(document.getElementById('addFeedbackModal')).hide();
+      showNotification("Feedback added successfully", "success");
+      incrementFeedbackBadge();
+    }
+  } catch (err) {
+    console.error(err);
+    showNotification("Server error while adding feedback", "danger");
+  }
+});
+
+</script>
+</body>
+</html>

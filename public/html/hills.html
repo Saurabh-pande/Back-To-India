@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hills - Back To India</title>
+  <link rel="stylesheet" href="healthstyle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Trajan+Pro&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+  <!-- Navbar -->
+ <nav class="navbar">
+    <div class="navbar-logo">&nbsp;&nbsp;Back To India</div>
+
+    <div class="navbar-toggle" id="hamburger">
+      <i class="fa-solid fa-bars" style="color: white;"></i>
+    </div>
+       <div class="navbar-links" id="navbarLinks">
+  <a href="home.html">Home</a>
+
+  <div class="dropdown">
+    <a href="categories.html">Categories</a>
+    <div class="dropdown-content">
+      <a href="job.html">Jobs</a>
+      <a href="school.html">Schools</a>
+      <a href="housing.html">Housing</a>
+      <a href="tax.html">Tax</a>
+      <a href="housing.html">Housing</a>
+      <a href="health.html">Health Care</a>
+      <a href="map.html">Map</a>
+      <a href="hills.html">Hills</a>
+      <a href="education.html">Higher Education</a>
+    </div>
+  </div>
+  <a href="questions.html">Questions</a>
+    <a href="community.html">Community</a>
+  <a href="contact.html">Contact</a>
+</div>
+    </div>
+  </nav>
+
+
+  <!-- Header -->
+  <header class="header">
+    <div class="slideshow" style="background-image: url('photo-1506744038136-46273834b3fb.jpeg');"></div>
+    <div class="header-content">
+      <h1>Explore the Hills of India</h1>
+      <p>Discover serene hill stations, trekking spots, and nature escapes.</p>
+    </div>
+  </header>
+
+  <!-- Main Section -->
+  <section class="info-section">
+    <h2>Popular Hill Destinations</h2>
+    <div class="grid-container">
+      <div class="card">
+        <h3>Manali, Himachal Pradesh</h3>
+        <p>A beautiful town surrounded by snow-capped mountains, popular for adventure and tranquility.</p>
+      </div>
+      <div class="card">
+        <h3>Darjeeling, West Bengal</h3>
+        <p>Famous for its tea gardens and panoramic views of the Himalayas, including Mount Kanchenjunga.</p>
+      </div>
+      <div class="card">
+        <h3>Shimla, Himachal Pradesh</h3>
+        <p>Once the summer capital of British India, Shimla offers colonial charm and cool mountain air.</p>
+      </div>
+      <div class="card">
+        <h3>Ooty, Tamil Nadu</h3>
+        <p>A hill station known for its botanical gardens, rolling hills, and pleasant weather year-round.</p>
+      </div>
+      <div class="card">
+        <h3>Munnar, Kerala</h3>
+        <p>Famous for its lush tea plantations and misty hills in the Western Ghats.</p>
+      </div>
+      <div class="card">
+        <h3>Coorg, Karnataka</h3>
+        <p>A serene region known as the Scotland of India, rich in coffee plantations and waterfalls.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tips Section -->
+  <section class="info-section" style="background-color:#f1f5f8;">
+    <h2>Travel Tips for Hills</h2>
+    <div class="grid-container">
+      <div class="card">
+        <h3>Best Time to Visit</h3>
+        <p>Spring and autumn months offer the best weather, avoiding monsoon and extreme cold.</p>
+      </div>
+      <div class="card">
+        <h3>Health Precautions</h3>
+        <p>Stay hydrated, carry warm clothing, and be cautious of altitude sickness in higher hills.</p>
+      </div>
+      <div class="card">
+        <h3>Local Culture</h3>
+        <p>Respect local traditions and support sustainable tourism to preserve natural beauty.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 Back To India. All rights reserved.</p>
+  </footer>
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navbarLinks = document.getElementById('navbarLinks');
+
+    hamburger.addEventListener('click', () => {
+      navbarLinks.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>

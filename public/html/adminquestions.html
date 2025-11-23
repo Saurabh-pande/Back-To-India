@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manage Questions - Admin Panel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+<body>
+  <!-- Top Navbar -->
+  <nav class="navbar navbar-dark bg-dark w-100 shadow-sm fixed-top" style="z-index: 1100;">
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+      <button class="btn btn-dark d-lg-none" id="sidebarToggle" type="button"><i class="fa-solid fa-bars"></i></button>
+      <span class="navbar-brand fw-bold text-center mx-auto d-lg-none" style="pointer-events: none;">Back To India - Admin</span>
+      <span class="navbar-brand fw-bold d-none d-lg-block">Back To India - Admin</span>
+      <ul class="navbar-nav ms-auto d-flex flex-row">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="fa-solid fa-user-shield"></i> Admin
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="adminprofile.html"><i class="fa fa-user me-2"></i> Profile</a></li>
+            <li><a class="dropdown-item" href="adminsettings.html"><i class="fa fa-cog me-2"></i> Settings</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="adminlogin.html"><i class="fa fa-sign-out-alt me-2"></i> Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="admin-container d-flex">
+    <!-- Sidebar -->
+    <nav class="sidebar bg-dark text-light p-3" style="z-index: 1000;">
+      <ul class="nav flex-column">
+        <li class="nav-item mb-2"><a href="admin.html" class="nav-link"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+        <li class="nav-item mb-2"><a href="adminmanage.html" class="nav-link"><i class="fa-solid fa-users"></i> Users</a></li>
+        <li class="nav-item mb-2"><a href="adminquestions.html" class="nav-link active"><i class="fa-solid fa-question"></i> Questions</a></li>
+        <li class="nav-item mb-2"><a href="admincategories.html" class="nav-link"><i class="fa-solid fa-tags"></i> Categories</a></li>
+        <li class="nav-item mb-2"><a href="adminfeedback.html" class="nav-link"><i class="fa-solid fa-comments"></i> Feedback</a></li>
+        <li class="nav-item mb-2"><a href="cms.html" class="nav-link"><i class="fa-solid fa-file-lines"></i> CMS</a></li>
+        <li class="nav-item mt-auto"><a href="login.html" class="nav-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+      </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow-1 p-4">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h1 class="mb-4 text-light" style="font-size: x-large;">
+          <i class="bi bi-patch-question-fill"></i>
+          <span style="color: #2563eb;">Manage Questions</span>
+        </h1>
+
+        <div class="d-flex gap-2">
+          <!-- Filter Button -->
+          <div class="filter-container position-relative">
+            <button id="filterBtn" class="btn btn-warning"><i class="fa-solid fa-filter"></i> Filter</button>
+            <div id="filterPanel" class="filter-panel position-absolute end-0 mt-2 bg-white shadow rounded p-3" style="display: none; z-index: 100;">
+              <div class="filter-item mb-2">
+                <label>Question Title</label>
+                <input type="text" id="filterTitle" class="form-control" placeholder="Search question title">
+              </div>
+              <div class="filter-item mb-2">
+                <label>Category</label>
+                <select id="filterCategory" class="form-select">
+                  <option value="">All</option>
+                  <option value="Travel">Travel</option>
+                  <option value="Education">Education</option>
+                  <option value="Jobs">Jobs</option>
+                </select>
+              </div>
+              <div class="filter-item mb-2">
+                <label>Status</label>
+                <select id="filterStatus" class="form-select">
+                  <option value="">All</option>
+                  <option value="Published">Published</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Rejected">Rejected</option>
+                </select>
+              </div>
+              <button id="applyFilter" class="btn btn-primary w-100">Apply Filter</button>
+            </div>
+          </div>
+
+          <!-- Status List Button -->
+          <div class="status-list-container position-relative">
+            <button id="statusListBtn" class="btn btn-info">Status List</button>
+            <div id="statusListPanel" class="position-absolute end-0 mt-2 bg-white shadow rounded p-3" style="display:none; z-index:100;">
+              <button class="btn btn-success w-100 mb-1" data-status="Published">Published List</button>
+              <button class="btn btn-danger w-100 mb-1" data-status="Rejected">Rejected List</button>
+              <button class="btn btn-warning w-100" data-status="Pending">Pending List</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-responsive bg-white rounded shadow-sm p-3">
+        <table class="table table-hover text-center align-middle" id="questionsTable">
+          <thead class="table-dark">
+            <tr>
+              <th>#ID</th>
+              <th>Question Title</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Q001</td>
+              <td>How to apply for Indian visa?</td>
+              <td>Travel</td>
+              <td>Published</td>
+              <td>
+                <button class="btn btn-sm btn-primary changeStatusBtn" title="Change Status"><i class="bi bi-arrow-repeat"></i></button>
+                <button class="btn btn-sm btn-danger deleteBtn" title="Delete"><i class="bi bi-trash"></i></button>
+              </td>
+            </tr>
+            <tr>
+              <td>Q002</td>
+              <td>Best schools in Bangalore?</td>
+              <td>Education</td>
+              <td>Pending</td>
+              <td>
+                <button class="btn btn-sm btn-primary changeStatusBtn" title="Change Status"><i class="bi bi-arrow-repeat"></i></button>
+                <button class="btn btn-sm btn-danger deleteBtn" title="Delete"><i class="bi bi-trash"></i></button>
+              </td>
+            </tr>
+            <tr>
+              <td>Q003</td>
+              <td>Jobs in India after studies?</td>
+              <td>Jobs</td>
+              <td>Rejected</td>
+              <td>
+                <button class="btn btn-sm btn-primary changeStatusBtn" title="Change Status"><i class="bi bi-arrow-repeat"></i></button>
+                <button class="btn btn-sm btn-danger deleteBtn" title="Delete"><i class="bi bi-trash"></i></button>
+              </td>
+            </tr>
+            <tr id="noUserMsg" style="display:none;">
+              <td colspan="5" class="text-center text-danger">No question found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <div style="background-color: #212529; position: fixed; bottom: 0px; width: 100%; color: #fcd34e;">
+    <h5 style="float: right; font-size: x-small; padding: 12px;">Developed By Nyxora Technology Pvt. ltd</h5>
+  </div>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const sidebar = document.querySelector('.sidebar');
+    const toggleBtn = document.getElementById('sidebarToggle');
+    toggleBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
+
+    const filterBtn = document.getElementById('filterBtn');
+    const filterPanel = document.getElementById('filterPanel');
+    const applyFilter = document.getElementById('applyFilter');
+
+    filterBtn.addEventListener('click', () => {
+      filterPanel.style.display = filterPanel.style.display === 'block' ? 'none' : 'block';
+    });
+
+    const statusListBtn = document.getElementById('statusListBtn');
+    const statusListPanel = document.getElementById('statusListPanel');
+
+    statusListBtn.addEventListener('click', () => {
+      statusListPanel.style.display = statusListPanel.style.display === 'block' ? 'none' : 'block';
+    });
+
+    statusListPanel.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const status = btn.dataset.status;
+        filterQuestions(null, null, status);
+        statusListPanel.style.display = 'none';
+      });
+    });
+
+    applyFilter.addEventListener('click', () => {
+      const title = document.getElementById('filterTitle').value;
+      const category = document.getElementById('filterCategory').value;
+      const status = document.getElementById('filterStatus').value;
+      filterQuestions(title, category, status);
+      filterPanel.style.display = 'none';
+    });
+
+    document.addEventListener('click', function(event){
+      if(!filterPanel.contains(event.target) && !filterBtn.contains(event.target)){
+        filterPanel.style.display='none';
+      }
+      if(!statusListPanel.contains(event.target) && !statusListBtn.contains(event.target)){
+        statusListPanel.style.display='none';
+      }
+    });
+
+    function filterQuestions(title='', category='', status=''){
+      const table = document.querySelector('#questionsTable tbody');
+      const rows = table.querySelectorAll('tr:not(#noUserMsg)');
+      let visibleCount=0;
+
+      rows.forEach(row=>{
+        const cells = row.querySelectorAll('td');
+        const rowTitle = cells[1].innerText.toLowerCase();
+        const rowCategory = cells[2].innerText;
+        const rowStatus = cells[3].innerText;
+
+        const matchesTitle = !title || rowTitle.includes(title.toLowerCase());
+        const matchesCategory = !category || rowCategory===category;
+        const matchesStatus = !status || rowStatus===status;
+
+        row.style.display = matchesTitle && matchesCategory && matchesStatus ? '' : 'none';
+        if(row.style.display!== 'none') visibleCount++;
+      });
+
+      document.getElementById('noUserMsg').style.display = visibleCount===0 ? '' : 'none';
+    }
+
+    // Automatic Change Status functionality
+    const statuses = ['Published','Pending','Rejected'];
+    document.querySelectorAll('.changeStatusBtn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const row = btn.closest('tr');
+        let currentStatus = row.cells[3].innerText;
+        let nextIndex = (statuses.indexOf(currentStatus)+1)%statuses.length;
+        row.cells[3].innerText = statuses[nextIndex];
+      });
+    });
+
+    // Delete functionality
+    document.querySelectorAll('.deleteBtn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        if(confirm('Are you sure you want to delete this question?')){
+          const row = btn.closest('tr');
+          row.remove();
+          filterQuestions(); // update no user found message
+        }
+      });
+    });
+  </script>
+</body>
+</html>

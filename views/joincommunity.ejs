@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join Community - Back To India</title>
+  <link rel="stylesheet" href="/css/joinstyle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Trajan+Pro&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" />
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- Fonts & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Trajan+Pro&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <%- include('partials/navbar') %>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="slideshow"></div>
+    <div class="header-content">
+      <h1>Join Our Community</h1>
+      <p>Collaborate, connect & grow with others returning to India</p>
+    </div>
+  </div>
+
+  <!-- JOIN FORM SECTION -->
+  <section class="info-section">
+    <h2>Become a Member</h2>
+    <p style="margin-bottom: 2rem;">Fill out this short form to join the Back To India community. Choose your preferred platform after submitting!</p>
+    <form id="communityForm" style="max-width: 600px; margin: auto;">
+      <input type="text" id="name" placeholder="Full Name" required />
+      <input type="email" id="email" placeholder="Email Address" required />
+      <input type="text" id="city" placeholder="City you're returning to" required />
+      <textarea id="reason" placeholder="Tell us why you're joining..."></textarea>
+      <button type="submit" class="btn-2">Join Community</button>
+    </form>
+
+    <!-- Success message + options -->
+    <div id="joinOptions" style="display:none; text-align:center; margin-top:20px;">
+      <h3>Thank you for joining! Choose your platform:</h3>
+      <a href="https://t.me/yourTelegramChannel" target="_blank" class="btn btn-primary me-2"><i class="fa-brands fa-telegram"></i> Telegram</a>
+      <a href="https://chat.whatsapp.com/yourWhatsAppInviteLink" target="_blank" class="btn btn-success"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+    </div>
+  </section>
+
+
+<%- include('partials/footer') %>
+<style>
+ .feedback-section {
+  padding: 50px 20px;
+  background: #f9f9f9;
+  text-align: center;
+}
+
+.feedback-section h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.feedback-container {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-behavior: smooth;
+}
+
+.feedback-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.feedback-container::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.feedback-container::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.feedback-item {
+  flex: 0 0 300px;
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feedback-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.feedback-message {
+  font-style: italic;
+  font-size: 1rem;
+  color: #444;
+  margin-bottom: 15px;
+}
+
+.feedback-rating {
+  color: #f5b50a; /* gold star color */
+  margin-bottom: 10px;
+}
+
+.feedback-rating i {
+  margin-right: 2px;
+}
+
+.feedback-author {
+  font-weight: bold;
+  color: #222;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .feedback-item {
+    flex: 0 0 250px;
+  }
+}
+
+@media (max-width: 576px) {
+  .feedback-item {
+    flex: 0 0 200px;
+  }
+}
+
+</style>
+<script>
+  const feedbackModal = document.getElementById("feedbackModal");
+  const feedbackBtn = document.getElementById("feedbackBtn"); // make sure you have a button with this ID
+  const closeBtn = feedbackModal.querySelector(".close-feedback");
+  const feedbackForm = document.getElementById("feedbackForm");
+
+  feedbackBtn.onclick = () => feedbackModal.style.display = "block";
+  closeBtn.onclick = () => feedbackModal.style.display = "none";
+  window.onclick = (e) => { if (e.target === feedbackModal) feedbackModal.style.display = "none"; }
+
+  feedbackForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("feedbackName").value.trim();
+    const email = document.getElementById("feedbackEmail").value.trim();
+    const message = document.getElementById("feedbackMessage").value.trim();
+
+    if (!name || !email || !message) {
+      alert("Please fill in all fields!");
+      return;
+    }
+
+    try {
+      const res = await fetch("/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message })
+      });
+
+      const data = await res.json();
+      if (data.success) {
+        alert(data.message);
+        feedbackForm.reset();
+        feedbackModal.style.display = "none";
+      } else {
+        alert("Error: " + data.error);
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Server error");
+    }
+  });
+</script>
+
+  <!-- JS -->
+  <script>
+    const form = document.getElementById("communityForm");
+    const joinOptions = document.getElementById("joinOptions");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const city = document.getElementById("city").value.trim();
+      const reason = document.getElementById("reason").value.trim();
+
+      if (!name || !email || !city) return alert("Please fill in all required fields.");
+
+      try {
+        const res = await fetch("/community/join", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, city, reason })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          form.style.display = "none";
+          joinOptions.style.display = "block"; // Show Telegram & WhatsApp options
+        } else {
+          alert(data.msg || "Error joining community");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Server error. Try again later.");
+      }
+    });
+  </script>
+</body>
+</html>

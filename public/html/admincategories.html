@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Panel - Back To India</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+<body>
+  <!-- Top Navbar -->
+  <nav class="navbar navbar-dark bg-dark w-100 shadow-sm fixed-top" style="z-index: 1100;">
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+      <button class="btn btn-dark d-lg-none" id="sidebarToggle" type="button">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <span class="navbar-brand fw-bold text-center mx-auto d-lg-none" style="pointer-events: none;">
+        Back To India - Admin
+      </span>
+      <span class="navbar-brand fw-bold d-none d-lg-block">
+        Back To India - Admin
+      </span>
+
+      <ul class="navbar-nav ms-auto d-flex flex-row">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="fa-solid fa-user-shield"></i> Admin
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="adminprofile.html"><i class="fa fa-user me-2"></i> Profile</a></li>
+            <li><a class="dropdown-item" href="adminsettings.html"><i class="fa fa-cog me-2"></i> Settings</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="adminlogin.html"><i class="fa fa-sign-out-alt me-2"></i> Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="admin-container d-flex">
+    <!-- Sidebar -->
+    <nav class="sidebar bg-dark text-light p-3" style="z-index: 1000;">
+      <ul class="nav flex-column">
+        <li class="nav-item mb-2">
+          <a href="admin.html" class="nav-link">
+            <i class="fa-solid fa-gauge"></i> Dashboard
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="adminmanage.html" class="nav-link">
+            <i class="fa-solid fa-users"></i> Users
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="adminquestions.html" class="nav-link">
+            <i class="fa-solid fa-question"></i> Questions
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="admincategories.html" class="nav-link active">
+            <i class="fa-solid fa-tags"></i> Categories
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="adminfeedback.html" class="nav-link">
+            <i class="fa-solid fa-comments"></i> Feedback
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="cms.html" class="nav-link">
+            <i class="fa-solid fa-file-lines"></i> CMS
+          </a>
+        </li>
+        <li class="nav-item mt-auto">
+          <a href="login.html" class="nav-link">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <main class="flex-grow-1 p-4">
+      <!-- Header + Filter + Quick List -->
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h1 class="mb-4 text-light" style="font-size: x-large;">
+          <i class="fa-solid fa-tags"></i>
+          <span style="color: #2563eb;">Manage Categories</span>
+        </h1>
+
+        <div class="d-flex filter-container position-relative">
+          <!-- Filter Button -->
+          <div class="me-2 position-relative">
+            <button id="filterBtn" class="btn btn-warning">
+              <i class="fa-solid fa-filter"></i> Filter
+            </button>
+            <div id="filterPanel" class="filter-panel position-absolute end-0 mt-2 bg-white shadow rounded p-3" style="display: none; z-index: 100;">
+              <div class="filter-item mb-2">
+                <label>Category Name</label>
+                <input type="text" id="filterName" class="form-control" placeholder="Search category name">
+              </div>
+              <div class="filter-item mb-2">
+                <label>Status</label>
+                <select id="filterStatus" class="form-select">
+                  <option value="">All</option>
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+              </div>
+              <button id="applyFilter" class="btn btn-primary w-100">Apply Filter</button>
+            </div>
+          </div>
+
+          <!-- Quick List with Bootstrap-styled sub-buttons -->
+          <div class="position-relative ms-2">
+            <button id="quickListBtn" class="btn btn-info">Quick List <i class="fa fa-caret-down"></i></button>
+            <div id="quickSubButtons" class="position-absolute mt-2 d-none" style="right:0; z-index:100;">
+              <button id="activeList" class="btn btn-primary w-100 mb-1">Active List</button>
+              <button id="inactiveList" class="btn btn-secondary w-100">Inactive List</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table Card -->
+      <div class="table-responsive bg-white rounded shadow-sm p-3">
+        <table id="categoriesTable" class="table table-hover text-center align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>#ID</th>
+              <th>Category Name</th>
+              <th>Description</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>C001</td>
+              <td contenteditable="false">Travel</td>
+              <td contenteditable="false">Questions related to travel and visa</td>
+              <td><span class="badge bg-success">Active</span></td>
+              <td>
+                <button class="btn btn-sm btn-warning me-1 edit-btn" title="Edit"><i class="bi bi-pencil-square"></i></button>
+                <button class="btn btn-sm btn-success me-1 status-btn" title="Change Status"><i class="bi bi-arrow-repeat"></i></button>
+                <button class="btn btn-sm btn-danger delete-btn" title="Delete"><i class="bi bi-trash"></i></button>
+              </td>
+            </tr>
+            <tr>
+              <td>C002</td>
+              <td contenteditable="false">Education</td>
+              <td contenteditable="false">Information about schools, colleges, and education</td>
+              <td><span class="badge bg-success">Active</span></td>
+              <td>
+                <button class="btn btn-sm btn-warning me-1 edit-btn" title="Edit"><i class="bi bi-pencil-square"></i></button>
+                <button class="btn btn-sm btn-success me-1 status-btn" title="Change Status"><i class="bi bi-arrow-repeat"></i></button>
+                <button class="btn btn-sm btn-danger delete-btn" title="Delete"><i class="bi bi-trash"></i></button>
+              </td>
+            </tr>
+            <tr>
+              <td>C003</td>
+              <td contenteditable="false">Jobs</td>
+              <td contenteditable="false">Job-related queries and career advice</td>
+              <td><span class="badge bg-danger">Inactive</span></td>
+              <td>
+                <button class="btn btn-sm btn-warning me-1 edit-btn" title="Edit"><i class="bi bi-pencil-square"></i></button>
+                <button class="btn btn-sm btn-success me-1 status-btn" title="Change Status"><i class="bi bi-arrow-repeat"></i></button>
+                <button class="btn btn-sm btn-danger delete-btn" title="Delete"><i class="bi bi-trash"></i></button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <div style="background-color: #212529; position: fixed; bottom: 0px; width: 100%; color: #fcd34e;">
+    <h5 style="float: right; font-size: x-small; padding: 12px;">
+      Developed By Nyxora Technology Pvt. ltd
+    </h5>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const sidebar = document.querySelector('.sidebar');
+    const toggleBtn = document.getElementById('sidebarToggle');
+    toggleBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
+
+    const filterBtn = document.getElementById('filterBtn');
+    const filterPanel = document.getElementById('filterPanel');
+    filterBtn.addEventListener('click', () => {
+      filterPanel.style.display = filterPanel.style.display === 'block' ? 'none' : 'block';
+    });
+
+    const applyFilter = document.getElementById('applyFilter');
+    applyFilter.addEventListener('click', () => {
+      const name = document.getElementById('filterName').value.toLowerCase();
+      const status = document.getElementById('filterStatus').value;
+      document.querySelectorAll('#categoriesTable tbody tr').forEach(row => {
+        const rowName = row.cells[1].innerText.toLowerCase();
+        const rowStatus = row.cells[3].innerText;
+        row.style.display = (rowName.includes(name) && (status === "" || rowStatus === status)) ? '' : 'none';
+      });
+      filterPanel.style.display = 'none';
+      currentQuickFilter = '';
+    });
+
+    document.addEventListener('click', e => {
+      if(!filterPanel.contains(e.target) && !filterBtn.contains(e.target)) filterPanel.style.display = 'none';
+    });
+
+    // Inline Edit
+    document.querySelectorAll('.edit-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('tr');
+        row.querySelectorAll('td[contenteditable]').forEach(cell => {
+          cell.contentEditable = true;
+          cell.focus();
+        });
+      });
+    });
+
+    // Delete Row
+    document.querySelectorAll('.delete-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if(confirm('Are you sure you want to delete this category?')) btn.closest('tr').remove();
+      });
+    });
+
+    // Change Status
+    let currentQuickFilter = '';
+    document.querySelectorAll('.status-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('tr');
+        const statusCell = row.querySelector('td:nth-child(4) span');
+        if(statusCell.classList.contains('bg-success')){
+          statusCell.classList.replace('bg-success', 'bg-danger');
+          statusCell.textContent = 'Inactive';
+        } else {
+          statusCell.classList.replace('bg-danger', 'bg-success');
+          statusCell.textContent = 'Active';
+        }
+        if(currentQuickFilter){
+          const status = statusCell.textContent;
+          row.style.display = (status === currentQuickFilter) ? '' : 'none';
+        }
+      });
+    });
+
+    // Quick List Bootstrap-styled sub-buttons
+    const quickListBtn = document.getElementById('quickListBtn');
+    const quickSubButtons = document.getElementById('quickSubButtons');
+
+    quickListBtn.addEventListener('click', () => {
+      quickSubButtons.classList.toggle('d-none');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!quickListBtn.contains(e.target) && !quickSubButtons.contains(e.target)) {
+        quickSubButtons.classList.add('d-none');
+      }
+    });
+
+    document.getElementById('activeList').addEventListener('click', () => {
+      currentQuickFilter = 'Active';
+      document.querySelectorAll('#categoriesTable tbody tr').forEach(row => {
+        row.style.display = row.cells[3].innerText === 'Active' ? '' : 'none';
+      });
+      quickSubButtons.classList.add('d-none');
+    });
+
+    document.getElementById('inactiveList').addEventListener('click', () => {
+      currentQuickFilter = 'Inactive';
+      document.querySelectorAll('#categoriesTable tbody tr').forEach(row => {
+        row.style.display = row.cells[3].innerText === 'Inactive' ? '' : 'none';
+      });
+      quickSubButtons.classList.add('d-none');
+    });
+  </script>
+</body>
+</html>

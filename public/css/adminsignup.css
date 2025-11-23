@@ -1,0 +1,101 @@
+/* Full page background setup */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.6)),
+              url("https://images.unsplash.com/photo-1508780709619-79562169bc64?auto=format&fit=crop&w=1600&q=80")
+              no-repeat center center fixed;
+  background-size: cover;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Signup text */
+.signup-text {
+  font-size: 0.95rem;
+  color: #f0f0f0;
+}
+
+.signup-text a {
+  color: #1e90ff;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.signup-text a:hover {
+  color: #63b3ff;
+  text-decoration: underline;
+}
+
+/* Center container */
+.signup-container {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Glassmorphism card */
+.signup-card {
+  background: rgba(255, 255, 255, 0.19);
+  backdrop-filter: blur(10px);
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0px 8px 25px rgba(0,0,0,0.4);
+  width: 100%;
+  max-width: 420px;
+  color: white;
+}
+
+.signup-card h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-weight: bold;
+  color: #fff;
+}
+
+/* Input styling */
+.form-control {
+  background: rgba(255, 255, 255, 0.85);
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  transition: 0.3s;
+}
+
+.form-control:focus {
+  background: white;
+  box-shadow: 0 0 10px rgba(0,123,255,0.6);
+  outline: none;
+}
+
+/* Button */
+.btn-custom {
+  background: linear-gradient(90deg, #ff416c, #ff4b2b);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 16px;
+  transition: 0.3s ease-in-out;
+}
+
+.btn-custom:hover {
+  background: linear-gradient(90deg, #d63447, #c62d1f);
+  transform: scale(1.05);
+}
+
+/* Toggle password icon */
+.toggle-password {
+  position: absolute;
+  top: 38px;
+  right: 15px;
+  line-height: 2;
+  cursor: pointer;
+  font-size: 18px;
+  color: #333;
+}

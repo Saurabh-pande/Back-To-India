@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Questions - Back To India</title>
+
+  <link rel="stylesheet" href="/css/questionsstyle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"/>
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- Fonts & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Trajan+Pro&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <style>
+.questions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.questions-row.fade-out {
+  opacity: 0;
+  transform: translateY(15px);
+}
+
+.questions-row.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+<style>
+/* ================= Question Cards Styling ================= */
+.card {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  position: relative;
+  background: linear-gradient(145deg, #ffffff, #f3f3f3);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+
+/* User Info */
+.card-body .d-flex.align-items-center img {
+  border-radius: 50%;
+  border: 2px solid #fdd835;
+  padding: 2px;
+}
+
+/* Question Title */
+.card-title a {
+  color: #0a66c2;
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.card-title a:hover {
+  color: #fdd835;
+  text-decoration: underline;
+}
+
+/* Question Description */
+.card-text {
+  color: #444;
+  font-size: 0.95rem;
+  margin: 10px 0;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Categories */
+.card-body p strong {
+  font-weight: 600;
+}
+
+.card-body a.text-primary {
+  color: #2563eb;
+  text-decoration: none;
+  font-size: 0.85rem;
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: #e6f0ff;
+  margin-right: 4px;
+  transition: all 0.3s ease;
+}
+
+.card-body a.text-primary:hover {
+  background: #d4e3ff;
+  color: #0a66c2;
+}
+
+/* Meta Info */
+.card-body .small.text-muted {
+  font-size: 0.8rem;
+  color: #555;
+}
+
+.card-body .fa-eye {
+  margin-right: 4px;
+}
+
+/* See More / See Less Button */
+.see-more {
+  color: #2563eb;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+  .card-title {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .card-body p.card-text {
+    font-size: 0.9rem;
+  }
+}
+</style>
+
+<style>
+  /* Container */
+.top-questions-page {
+  padding: 40px 20px;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f3f7fa !important;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Post Question Button */
+#postQuestionBtn {
+  background: linear-gradient(90deg, #607d8b, #455a64);
+  color: #fff;
+  border: none;
+  padding: 0.8rem 1.8rem;
+  font-size: 1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+}
+#postQuestionBtn:hover {
+  background: linear-gradient(90deg, #455a64, #37474f);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.18);
+}
+
+/* Search Bar */
+.top-bar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+#searchInput {
+  width: 100%;
+  max-width: 600px;
+  padding: 12px 18px;
+  border-radius: 30px;
+  border: 1px solid #ccc;
+  box-shadow: inset 0 3px 6px rgba(0,0,0,0.05);
+  font-size: 1rem;
+  transition: all 0.35s ease;
+}
+#searchInput:focus {
+  outline: none;
+  border-color: #fdd835;
+  box-shadow: 0 0 12px rgba(253,216,53,0.35);
+}
+
+/* Question Cards */
+.questions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.question-item {
+  background: #fff;
+  padding: 22px 28px;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.07);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.35s ease;
+}
+.question-item:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+/* Question Title */
+.question-title a {
+  color: #0a66c2;
+  font-weight: 600;
+  font-size: 1.22rem;
+  text-decoration: none;
+  transition: color 0.3s ease, text-decoration 0.3s ease;
+}
+.question-title a:hover {
+  text-decoration: underline;
+  color: #fdd835;
+}
+
+/* Question Description */
+.question-desc {
+  font-size: 0.96rem;
+  color: #333;
+  margin: 10px 0 14px;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  line-clamp: 5 ;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* Metadata */
+.question-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.86rem;
+  color: #555;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+.question-meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.3s ease;
+}
+.question-meta .answers a {
+  color: #0a66c2;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.question-meta .answers a:hover {
+  text-decoration: underline;
+}
+.question-meta .category {
+  background: #e0e0e0;
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  color: #222;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+.question-meta .category:hover {
+  background: #d1d5db;
+  transform: scale(1.02);
+}
+.question-meta .views i {
+  color: #777;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .question-meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+</style>
+
+  <style>
+    .questions-list {
+  margin-top: 20px;
+}
+
+.question-item {
+  width: 100%;
+  border-bottom: 1px solid #ddd;
+  padding: 15px 0;
+}
+
+.question-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.question-title a {
+  text-decoration: none;
+  color: #1a73e8;
+}
+
+.question-title a:hover {
+  text-decoration: underline;
+}
+
+.question-desc {
+  font-size: 0.95rem;
+  color: #333;
+
+  display: -webkit-box;        /* For WebKit browsers */
+  display: box;                /* Fallback */
+  
+  -webkit-line-clamp: 5;       /* Chrome, Safari */
+  line-clamp: 5;               /* Standard property */
+  
+  -webkit-box-orient: vertical;
+  box-orient: vertical;        /* Fallback */
+  
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 8px;
+}
+
+
+.question-meta {
+  font-size: 0.85rem;
+  color: #555;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.question-meta .answers a {
+  color: #1a73e8;
+  text-decoration: none;
+}
+
+.question-meta .answers a:hover {
+  text-decoration: underline;
+}
+
+  /* Truncated description */
+.truncate-text {
+  display: -webkit-box;
+  display: box; /* fallback */
+  -webkit-line-clamp: 5;   /* show only 5 lines */
+  line-clamp: 5;
+  -webkit-box-orient: vertical;
+  box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  position: relative;
+}
+
+/* See more link */
+.see-more {
+  color: #2563eb;
+  cursor: pointer;
+  font-size: 0.9rem;
+  margin-top: 4px;
+  display: inline-block;
+}
+</style>
+
+<%- include('partials/navbar') %>
+
+<div class="head text-center my-4 mt-0">
+  <h2 class="heading">🧠 Frequently Asked Questions</h2>
+</div>
+
+<!-- Post Question Button -->
+<div class="text-center mb-3">
+  <button id="postQuestionBtn" class="btn btn-warning btn-lg">Post Your Question</button>
+</div>
+
+<section class="top-questions-page container">
+  <div class="top-bar mb-3">
+    <input type="text" id="searchInput" class="form-control" placeholder="🔍 Search questions...">
+  </div>
+
+  <div class="questions-list container">
+    <div class="question-row row g-4">
+      <% if (questions && questions.length > 0) { %>
+        <% questions.forEach(question => { %>
+          <div class="col-md-4">
+            <a href="/questions/<%= question.id %>" class="text-decoration-none text-dark">
+              <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                  <!-- User Info -->
+                  <% if (question.user?.profile_pic) { %>
+                    <div class="d-flex align-items-center mb-2">
+                      <img src="<%= question.user?.profile_pic || '/images/default-avatar.png' %>" 
+                           alt="<%= question.user?.username || 'Anonymous' %>" 
+                           class="rounded-circle me-2" style="width:40px; height:40px; object-fit:cover;">
+                      <strong><%= question.user?.username || 'Anonymous' %></strong>
+                    </div>
+                  <% } %>
+
+                  <!-- Question Title -->
+                  <h5 class="card-title mt-2">
+                    <%= question.title %>
+                  </h5>
+
+                  <!-- Question Description -->
+                  <p class="card-text text-truncate" style="max-height: 60px; overflow:hidden;">
+                    <%= question.description %>
+                  </p>
+
+                  <!-- Categories -->
+                  <p class="mb-1">
+                    <strong>Category:</strong>
+                    <% if (question.categories && question.categories.length > 0) { %>
+                      <% question.categories.forEach((cat, index) => { %>
+                        <a href="<%= cat.link %>" class="text-primary" style="text-decoration: none;"><%= cat.title %></a><%= index < question.categories.length - 1 ? ', ' : '' %>
+                      <% }) %>
+                    <% } else { %>
+                      None
+                    <% } %>
+                  </p>
+
+                  <!-- Meta Info -->
+                  <p class="mb-0 small text-muted">
+                    <i class="fa-regular fa-eye"></i> <%= question.view_count %> Views |
+                    <%= question.answer_count %> Answers
+                  </p>
+                </div>
+              </div>
+            </a>
+          </div>
+        <% }) %>
+      <% } else { %>
+        <p class="text-center">No questions available at the moment.</p>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<script>
+const searchInput = document.getElementById('searchInput');
+
+searchInput?.addEventListener('input', () => {
+  const query = searchInput.value.toLowerCase();
+
+  // Select all question columns
+  document.querySelectorAll('.questions-list .row > .col-md-4').forEach(col => {
+    const title = col.querySelector('.card-title')?.innerText.toLowerCase() || '';
+    const desc = col.querySelector('.card-text')?.innerText.toLowerCase() || '';
+
+    col.style.display = (title.includes(query) || desc.includes(query)) ? 'block' : 'none';
+  });
+});
+</script>
+
+<!-- Pagination -->
+<nav aria-label="Question pagination" class="mt-4">
+  <ul class="pagination justify-content-center" id="questionsPagination"></ul>
+</nav>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const questionsPerPage = 15;
+  const paginationContainer = document.getElementById('questionsPagination');
+  const searchInput = document.getElementById('searchInput');
+  let currentPage = 1;
+
+  const questionsRow = document.querySelector('.questions-list .row');
+
+  // Get all question columns
+  function getQuestionCols() {
+    return Array.from(questionsRow.querySelectorAll('.col-md-4'));
+  }
+
+  // Filter questions by search query
+  function filterQuestions(query) {
+    return getQuestionCols().filter(col => {
+      const title = col.querySelector('.card-title')?.innerText.toLowerCase() || '';
+      const desc = col.querySelector('.card-text')?.innerText.toLowerCase() || '';
+      return title.includes(query) || desc.includes(query);
+    });
+  }
+
+  // Show page for filtered columns with smooth transition
+  function showPage(page, filteredCols) {
+    const start = (page - 1) * questionsPerPage;
+    const end = start + questionsPerPage;
+
+    // Fade out
+    questionsRow.classList.add('fade-out');
+
+    setTimeout(() => {
+      filteredCols.forEach((col, index) => {
+        col.style.display = (index >= start && index < end) ? 'block' : 'none';
+      });
+
+      // Fade in
+      questionsRow.classList.remove('fade-out');
+      questionsRow.classList.add('fade-in');
+
+      setTimeout(() => questionsRow.classList.remove('fade-in'), 400);
+
+      currentPage = page;
+      renderPagination(filteredCols);
+    }, 200);
+  }
+
+  // Render pagination buttons
+  function renderPagination(filteredCols) {
+    const totalPages = Math.ceil(filteredCols.length / questionsPerPage);
+    paginationContainer.innerHTML = '';
+    if (totalPages <= 1) return;
+
+    const createPageItem = (text, disabled, page) => {
+      const li = document.createElement('li');
+      li.className = `page-item ${disabled ? 'disabled' : ''} ${currentPage === page ? 'active' : ''}`;
+      li.innerHTML = `<a class="page-link" href="#">${text}</a>`;
+      li.addEventListener('click', e => {
+        e.preventDefault();
+        if (!disabled) showPage(page, filteredCols);
+      });
+      return li;
+    };
+
+    // Previous button
+    paginationContainer.appendChild(createPageItem('«', currentPage === 1, currentPage - 1));
+
+    // Page numbers
+    const maxVisible = 5;
+    let startPage = Math.max(currentPage - 2, 1);
+    let endPage = Math.min(startPage + maxVisible - 1, totalPages);
+    if (endPage - startPage < maxVisible - 1) startPage = Math.max(endPage - maxVisible + 1, 1);
+
+    for (let i = startPage; i <= endPage; i++) {
+      paginationContainer.appendChild(createPageItem(i, false, i));
+    }
+
+    // Next button
+    paginationContainer.appendChild(createPageItem('»', currentPage === totalPages, currentPage + 1));
+  }
+
+  // Initial display
+  const allCols = getQuestionCols();
+  showPage(1, allCols);
+
+  // Live search
+  searchInput?.addEventListener('input', () => {
+    const query = searchInput.value.toLowerCase();
+    const filteredCols = filterQuestions(query);
+    showPage(1, filteredCols);
+  });
+});
+</script>
+
+
+
+<style>
+/* Pagination styling */
+.pagination .page-item .page-link {
+  color: #4a148c;
+  border-radius: 50%;
+  margin: 0 4px;
+  min-width: 38px;
+  height: 38px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.pagination .page-item.active .page-link {
+  background-color: #4a148c;
+  color: #fff;
+}
+
+.pagination .page-item.disabled .page-link {
+  color: #ccc;
+  cursor: not-allowed;
+}
+
+.pagination .page-link:hover:not(.active) {
+  background-color: #f0e6ff;
+  transform: scale(1.1);
+}
+
+@media (max-width: 576px) {
+  .pagination .page-item .page-link {
+    min-width: 32px;
+    height: 32px;
+    font-size: 0.85rem;
+  }
+}
+</style>
+
+</section>
+
+<!-- Post Question Modal -->
+<div id="postQuestionModal">
+  <div class="modal-box">
+    <span id="closeModal" class="close-btn">&times;</span>
+    <h3 class="text-center mb-3">Post Your Question</h3>
+    <form id="postQuestionForm" method="POST">
+      <input type="text" name="title" placeholder="Title" required class="form-control mb-2">
+      <textarea name="description" placeholder="Write your question..." required class="form-control mb-2"></textarea>
+      <input typr="emai" name="email" placeholder="Write your emai..." require class="form-control mb-2">
+      <select name="category" required class="form-control mb-2">
+  <option value="">Select category</option>
+  <% categories.forEach(cat => { %>
+    <option value="<%= cat.id %>"><%= cat.title %></option>
+  <% }) %>
+</select>
+      <button type="submit" class="btn btn-warning w-100">Submit Question</button>
+    </form>
+  </div>
+</div>
+
+<div id="feedbackMessageBox" class="feedback-message" style="display:none"></div>
+<style>
+/* Feedback message box inside modal */
+.feedback-message {
+  display: none;
+  padding: 12px 20px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
+
+/* Success message */
+.feedback-message.success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+/* Error message */
+.feedback-message.error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* Warning message */
+.feedback-message.warning {
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeeba;
+}
+</style>
+
+<%- include('partials/footer') %>
+<style>
+ .feedback-section {
+  padding: 50px 20px;
+  background: #f9f9f9;
+  text-align: center;
+}
+
+.feedback-section h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.feedback-container {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-behavior: smooth;
+}
+
+.feedback-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.feedback-container::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.feedback-container::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.feedback-item {
+  flex: 0 0 300px;
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feedback-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.feedback-message {
+  font-style: italic;
+  font-size: 1rem;
+  color: #444;
+  margin-bottom: 15px;
+}
+
+.feedback-rating {
+  color: #f5b50a; /* gold star color */
+  margin-bottom: 10px;
+}
+
+.feedback-rating i {
+  margin-right: 2px;
+}
+
+.feedback-author {
+  font-weight: bold;
+  color: #222;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .feedback-item {
+    flex: 0 0 250px;
+  }
+}
+
+@media (max-width: 576px) {
+  .feedback-item {
+    flex: 0 0 200px;
+  }
+}
+
+</style>
+
+
+<style>
+  /* Modal styling */
+  #postQuestionModal { display: none; position: fixed; inset:0; background: rgba(0,0,0,0.6); z-index:15000; align-items:center; justify-content:center; }
+  #postQuestionModal.active { display:flex; }
+  .modal-box { background:#fff; width:90%; max-width:520px; border-radius:10px; padding:20px; position:relative; box-shadow:0 6px 18px rgba(0,0,0,0.25); }
+  .modal-box input, .modal-box textarea, .modal-box select { width:100%; margin:6px 0; padding:8px; border-radius:6px; border:1px solid #ccc; }
+  .close-btn { position:absolute; right:12px; top:8px; font-size:26px; background:none; border:none; cursor:pointer; }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const questionItems = document.querySelectorAll('.question-item');
+
+  questionItems.forEach(item => {
+    const desc = item.querySelector('.question-desc');
+
+    if (!desc) return;
+
+    // Create "See More" button
+    const seeMoreBtn = document.createElement('span');
+    seeMoreBtn.className = 'see-more';
+    seeMoreBtn.textContent = 'See more';
+    seeMoreBtn.style.display = 'none'; // default hidden
+
+    desc.after(seeMoreBtn);
+
+    // Check if text overflows
+    const clone = desc.cloneNode(true);
+    clone.style.cssText = `
+      display:block;
+      -webkit-line-clamp: unset;
+      line-clamp: unset;
+      -webkit-box-orient: unset;
+      max-height: none;
+      position: absolute;
+      visibility: hidden;
+    `;
+    document.body.appendChild(clone);
+    const fullHeight = clone.scrollHeight;
+    document.body.removeChild(clone);
+
+    if (fullHeight > desc.clientHeight) {
+      seeMoreBtn.style.display = 'inline';
+    }
+
+    seeMoreBtn.addEventListener('click', () => {
+      const expanded = desc.classList.toggle('expanded');
+      if (expanded) {
+        desc.style.webkitLineClamp = 'unset';
+        desc.style.lineClamp = 'unset';
+        seeMoreBtn.textContent = 'See less';
+      } else {
+        desc.style.webkitLineClamp = '5';
+        desc.style.lineClamp = '5';
+        seeMoreBtn.textContent = 'See more';
+      }
+    });
+  });
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const postQuestionBtn = document.getElementById("postQuestionBtn");
+  const postQuestionModal = document.getElementById("postQuestionModal");
+  const closeModalBtn = document.getElementById("closeModal");
+  const postQuestionForm = document.getElementById("postQuestionForm");
+  const questionsList = document.querySelector(".questions-list .row");
+
+  // ✅ Create toast container (once per page)
+  let toastContainer = document.getElementById("toastContainer");
+  if (!toastContainer) {
+    toastContainer = document.createElement("div");
+    toastContainer.id = "toastContainer";
+    toastContainer.style.position = "fixed";
+    toastContainer.style.top = "20px";
+    toastContainer.style.right = "20px";
+    toastContainer.style.zIndex = "20000";
+    document.body.appendChild(toastContainer);
+  }
+
+  // ✅ Show toast message
+  function showToast(msg, type = "success") {
+    const toast = document.createElement("div");
+    toast.className = `toast-msg ${type}`;
+    toast.textContent = msg;
+    toast.style.background =
+      type === "success" ? "#28a745" :
+      type === "error" ? "#dc3545" :
+      type === "warning" ? "#ffc107" : "#007bff";
+    toast.style.color = type === "warning" ? "#333" : "#fff";
+    toast.style.padding = "10px 18px";
+    toast.style.marginTop = "8px";
+    toast.style.borderRadius = "6px";
+    toast.style.fontWeight = "500";
+    toast.style.boxShadow = "0 4px 12px rgba(0,0,0,0.15)";
+    toast.style.transition = "opacity 0.3s ease";
+    toastContainer.appendChild(toast);
+
+    setTimeout(() => (toast.style.opacity = "0"), 2500);
+    setTimeout(() => toast.remove(), 3000);
+  }
+
+  // Show / hide modal
+  postQuestionBtn?.addEventListener("click", () => postQuestionModal.classList.add("active"));
+  closeModalBtn?.addEventListener("click", () => postQuestionModal.classList.remove("active"));
+  window.addEventListener("click", e => {
+    if (e.target === postQuestionModal) postQuestionModal.classList.remove("active");
+  });
+
+  // Submit new question
+  postQuestionForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const title = postQuestionForm.title.value.trim();
+    const description = postQuestionForm.description.value.trim();
+    const category = postQuestionForm.category.value;
+    const email = postQuestionForm.email.value.trim();
+
+    if (!title || !description || !category || !email) {
+      showToast("⚠️ All fields are required!", "warning");
+      return;
+    }
+
+    try {
+      const res = await fetch("/questions/submit-question", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title, description, category, email })
+      });
+
+      const data = await res.json();
+
+      if (data.success) {
+        postQuestionForm.reset();
+        postQuestionModal.classList.remove("active");
+
+        // Create new card dynamically
+        const colDiv = document.createElement("div");
+        colDiv.className = "col-md-4";
+
+        colDiv.innerHTML = `
+          <a href="/questions/${data.insertId}" class="text-decoration-none text-dark">
+            <div class="card h-100 shadow-sm">
+              <div class="card-body">
+                <div class="d-flex align-items-center mb-2">
+                  <img src="${data.profilePic || '/images/default-avatar.png'}" 
+                       alt="${data.username || 'Anonymous'}" 
+                       class="rounded-circle me-2" style="width:40px; height:40px; object-fit:cover;">
+                  <strong>${data.username || 'Anonymous'}</strong>
+                </div>
+                <h5 class="card-title mt-2">${title}</h5>
+                <p class="card-text text-truncate" style="max-height: 60px; overflow:hidden;">
+                  ${description}
+                </p>
+                <p class="mb-1"><strong>Category:</strong> 
+                  <a href="#" class="text-primary">${data.categoryName || 'None'}</a>
+                </p>
+                <p class="mb-0 small text-muted">
+                  <i class="fa-regular fa-eye"></i> 0 Views | 0 Answers
+                </p>
+              </div>
+            </div>
+          </a>
+        `;
+
+        // Insert new question at the top
+        questionsList.prepend(colDiv);
+
+        // ✅ Success message
+        showToast("✅ Question posted successfully!", "success");
+      } else {
+        showToast(data.message || "❌ Failed to submit question.", "error");
+      }
+    } catch (err) {
+      console.error(err);
+      showToast("⚠️ Server error while submitting question.", "error");
+    }
+  });
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

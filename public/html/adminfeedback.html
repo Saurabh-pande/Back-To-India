@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Feedback - Back To India</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+<body>
+  <!-- Top Navbar -->
+  <nav class="navbar navbar-dark bg-dark w-100 shadow-sm fixed-top" style="z-index: 1100;">
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+      <button class="btn btn-dark d-lg-none" id="sidebarToggle" type="button">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <span class="navbar-brand fw-bold text-center mx-auto d-lg-none" style="pointer-events: none;">
+        Back To India - Admin
+      </span>
+      <span class="navbar-brand fw-bold d-none d-lg-block">
+        Back To India - Admin
+      </span>
+
+      <ul class="navbar-nav ms-auto d-flex flex-row">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="fa-solid fa-user-shield"></i> Admin
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="adminprofile.html"><i class="fa fa-user me-2"></i> Profile</a></li>
+            <li><a class="dropdown-item" href="adminsettings.html"><i class="fa fa-cog me-2"></i> Settings</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="adminlogin.html"><i class="fa fa-sign-out-alt me-2"></i> Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="admin-container d-flex">
+    <!-- Sidebar -->
+    <nav class="sidebar bg-dark text-light p-3" style="z-index: 1000;">
+      <ul class="nav flex-column">
+        <li class="nav-item mb-2">
+          <a href="admin.html" class="nav-link">
+            <i class="fa-solid fa-gauge"></i> Dashboard
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="adminmanage.html" class="nav-link">
+            <i class="fa-solid fa-users"></i> Users
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="adminquestions.html" class="nav-link">
+            <i class="fa-solid fa-question"></i> Questions
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="admincategories.html" class="nav-link">
+            <i class="fa-solid fa-tags"></i> Categories
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="adminfeedback.html" class="nav-link active">
+            <i class="fa-solid fa-comments"></i> Feedback
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="cms.html" class="nav-link">
+            <i class="fa-solid fa-file-lines"></i> CMS
+          </a>
+        </li>
+        <li class="nav-item mt-auto">
+          <a href="login.html" class="nav-link">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <main class="flex-grow-1 p-4">
+      <!-- Header + Filter + Quick List -->
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h1 class="mb-4 text-light" style="font-size: x-large;">
+          <i class="bi bi-chat-dots-fill"></i>
+          <span style="color: #2563eb;">Feedback Management</span>
+        </h1>
+
+        <div class="d-flex filter-container position-relative">
+          <!-- Filter Button -->
+          <div class="me-2 position-relative">
+            <button id="filterBtn" class="btn btn-warning">
+              <i class="fa-solid fa-filter"></i> Filter
+            </button>
+            <div id="filterPanel" class="filter-panel position-absolute end-0 mt-2 bg-white shadow rounded p-3" style="display: none; z-index: 100;">
+              <div class="filter-item mb-2">
+                <label>User Name / Email</label>
+                <input type="text" id="filterUser" class="form-control" placeholder="Search user or email">
+              </div>
+              <div class="filter-item mb-2">
+                <label>Status</label>
+                <select id="filterStatus" class="form-select">
+                  <option value="">All</option>
+                  <option value="Resolved">Resolved</option>
+                  <option value="Pending">Pending</option>
+                </select>
+              </div>
+              <button id="applyFilter" class="btn btn-primary w-100">Apply Filter</button>
+            </div>
+          </div>
+
+          <!-- Quick List -->
+          <div class="position-relative ms-2">
+            <button id="quickListBtn" class="btn btn-info">Quick List <i class="fa fa-caret-down"></i></button>
+            <div id="quickSubButtons" class="position-absolute mt-2 d-none" style="right:0; z-index:100;">
+              <button id="acceptedList" class="btn btn-success w-100 mb-1">Accepted List</button>
+              <button id="rejectedList" class="btn btn-danger w-100">Rejected List</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-responsive bg-white rounded shadow-sm p-3">
+        <table class="table table-hover align-middle" id="feedbackTable">
+          <thead class="table-dark">
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">User</th>
+              <th scope="col">Email</th>
+              <th scope="col">Feedback</th>
+              <th scope="col">Date</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1</th>
+              <td>Ramesh Kumar</td>
+              <td>ramesh@example.com</td>
+              <td>Great platform, really helpful!</td>
+              <td>2025-08-05</td>
+              <td><span class="badge bg-success">Resolved</span></td>
+              <td class="text-center">
+                <button class="btn btn-sm btn-success me-1 status-btn" title="Mark as Resolved"><i class="fa fa-check"></i></button>
+                <button class="btn btn-sm btn-danger delete-btn" title="Delete Feedback"><i class="fa fa-trash"></i></button>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">2</th>
+              <td>Priya Singh</td>
+              <td>priya@example.com</td>
+              <td>Need more info on tax rules.</td>
+              <td>2025-08-04</td>
+              <td><span class="badge bg-danger">Pending</span></td>
+              <td class="text-center">
+                <button class="btn btn-sm btn-success me-1 status-btn" title="Mark as Resolved"><i class="fa fa-check"></i></button>
+                <button class="btn btn-sm btn-danger delete-btn" title="Delete Feedback"><i class="fa fa-trash"></i></button>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">3</th>
+              <td>Amit Patel</td>
+              <td>amit@example.com</td>
+              <td>Could improve UI responsiveness.</td>
+              <td>2025-08-02</td>
+              <td><span class="badge bg-danger">Pending</span></td>
+              <td class="text-center">
+                <button class="btn btn-sm btn-success me-1 status-btn" title="Mark as Resolved"><i class="fa fa-check"></i></button>
+                <button class="btn btn-sm btn-danger delete-btn" title="Delete Feedback"><i class="fa fa-trash"></i></button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <div style="background-color: #212529; position: fixed; bottom: 0px; width: 100%; color: #fcd34e;">
+    <h5 style="float: right; font-size: x-small; padding: 12px;">
+      Developed By Nyxora Technology Pvt. ltd
+    </h5>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const sidebar = document.querySelector('.sidebar');
+    const toggleBtn = document.getElementById('sidebarToggle');
+    toggleBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
+
+    // Filter panel
+    const filterBtn = document.getElementById('filterBtn');
+    const filterPanel = document.getElementById('filterPanel');
+    const applyFilter = document.getElementById('applyFilter');
+
+    filterBtn.addEventListener('click', () => {
+      filterPanel.style.display = filterPanel.style.display === 'block' ? 'none' : 'block';
+    });
+
+    applyFilter.addEventListener('click', () => {
+      const user = document.getElementById('filterUser').value.toLowerCase();
+      const status = document.getElementById('filterStatus').value;
+      document.querySelectorAll('#feedbackTable tbody tr').forEach(row => {
+        const rowUser = row.cells[1].innerText.toLowerCase();
+        const rowEmail = row.cells[2].innerText.toLowerCase();
+        const rowStatus = row.cells[5].innerText;
+        const matchesUser = rowUser.includes(user) || rowEmail.includes(user);
+        const matchesStatus = status === "" || rowStatus === status;
+        row.style.display = matchesUser && matchesStatus ? '' : 'none';
+      });
+      filterPanel.style.display = 'none';
+      currentQuickFilter = '';
+    });
+
+    document.addEventListener('click', e => {
+      if (!filterPanel.contains(e.target) && !filterBtn.contains(e.target)) filterPanel.style.display = 'none';
+    });
+
+    // Action Buttons
+    let currentQuickFilter = '';
+    document.querySelectorAll('.status-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('tr');
+        const statusCell = row.cells[5].querySelector('span');
+        if (statusCell.classList.contains('bg-success')) {
+          statusCell.classList.replace('bg-success','bg-danger');
+          statusCell.textContent = 'Pending';
+        } else {
+          statusCell.classList.replace('bg-danger','bg-success');
+          statusCell.textContent = 'Resolved';
+        }
+        if(currentQuickFilter){
+          row.style.display = statusCell.textContent === currentQuickFilter ? '' : 'none';
+        }
+      });
+    });
+
+    document.querySelectorAll('.delete-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if(confirm('Are you sure you want to delete this feedback?')) btn.closest('tr').remove();
+      });
+    });
+
+    // Quick List
+    const quickListBtn = document.getElementById('quickListBtn');
+    const quickSubButtons = document.getElementById('quickSubButtons');
+
+    quickListBtn.addEventListener('click', () => quickSubButtons.classList.toggle('d-none'));
+
+    document.addEventListener('click', e => {
+      if(!quickListBtn.contains(e.target) && !quickSubButtons.contains(e.target)){
+        quickSubButtons.classList.add('d-none');
+      }
+    });
+
+    document.getElementById('acceptedList').addEventListener('click', () => {
+      currentQuickFilter = 'Resolved';
+      document.querySelectorAll('#feedbackTable tbody tr').forEach(row => {
+        row.style.display = row.cells[5].innerText === 'Resolved' ? '' : 'none';
+      });
+      quickSubButtons.classList.add('d-none');
+    });
+
+    document.getElementById('rejectedList').addEventListener('click', () => {
+      currentQuickFilter = 'Pending';
+      document.querySelectorAll('#feedbackTable tbody tr').forEach(row => {
+        row.style.display = row.cells[5].innerText === 'Pending' ? '' : 'none';
+      });
+      quickSubButtons.classList.add('d-none');
+    });
+  </script>
+</body>
+</html>
